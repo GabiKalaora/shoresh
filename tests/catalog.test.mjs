@@ -54,6 +54,17 @@ test('The access token only travels in a header to the selected GitHub API', asy
   await assert.rejects(client.request('https://evil.example'), /outside/);
   assert.equal(calls.length, 1);
 });
+test('The default fetch keeps its browser-global receiver', async () => {
+  const original = globalThis.fetch;
+  globalThis.fetch = function () {
+    assert.equal(this, globalThis);
+    return Promise.resolve(response({ login: 'GabiKalaora' }));
+  };
+  try {
+    const client = new GitHubCatalog(settings, 'test-token');
+    assert.equal((await client.request('/user')).login, 'GabiKalaora');
+  } finally { globalThis.fetch = original; }
+});
 async function connectedClient(snapshot, calls) {
   const client = new GitHubCatalog(settings, 'test-token', async (url, options) => {
     calls.push({ url, options, body: options.body ? JSON.parse(options.body) : null });

@@ -12,7 +12,7 @@ export class GitHubCatalog {
   #token;
   #connected = false;
   #author = null;
-  constructor(settings, token, fetcher = fetch) {
+  constructor(settings, token, fetcher = (url, options) => globalThis.fetch(url, options)) {
     if (!/^[a-zA-Z0-9-]+$/.test(settings.owner) || !/^[a-zA-Z0-9._-]+$/.test(settings.repository)
       || settings.branch !== 'main' || settings.catalogPath !== 'content/products.json') throw new Error('Invalid studio settings');
     this.settings = settings;

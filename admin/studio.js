@@ -174,7 +174,7 @@ $('product-form').addEventListener('submit', async event => {
     state.catalog = saved.catalog; openProduct(saved.product, false);
     status('editor-status', product.published ? 'Saved to GitHub. Your published product will appear after the automatic site build.' : 'Draft saved to GitHub. It is not shown in the storefront.', 'success');
     const message = $('studio-status'); status('studio-status', 'Saved successfully. ' + (product.published ? 'Follow the automatic site build: ' : 'Your draft is ready for another day.'), 'success');
-    if (product.published) { const link = document.createElement('a'); link.href = 'https://github.com/' + settings.owner + '/' + settings.repository + '/actions'; link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'View builds ↗'; message.append(link); }
+    if (product.published) { const link = document.createElement('a'); link.href = 'https://github.com/' + settings.owner + '/' + settings.repository + '/commit/' + saved.commit + '/checks'; link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'View deployment status ↗'; message.append(link); }
   } catch (error) { status('editor-status', error.message || 'Could not save this product.', 'error'); }
   finally { setBusy(false); }
 });

@@ -29,6 +29,8 @@ h3 { letter-spacing: -.015em; }
 .button { min-height: 52px; padding-inline: 25px; }
 .button-orange { box-shadow: 0 5px 16px #ad604412; }
 .button-orange:hover { background: #97553e; }
+.nav-left a:hover, .mobile-menu a:hover, .text-link:hover, .footer-top nav a:hover, .footer-policy:hover { color: #8f5037; border-color: #8f5037; }
+.nationwide-delivery .text-link:hover { color: #e4bb9b; border-color: #e4bb9b; }
 .button-green:hover { background: #3b5745; }
 .header-order { padding-inline: 19px; border-color: #aab5a0; }
 .language-switch, .mobile-menu-toggle, .dialog-close { border-radius: 50%; }

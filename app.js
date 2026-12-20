@@ -164,6 +164,19 @@ orderForm.addEventListener('submit', event => {
 });
 document.querySelectorAll('[data-close-dialog]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
 document.querySelectorAll('dialog').forEach(dialog => {
+  dialog.addEventListener('keydown', event => {
+    if (event.key !== 'Tab' || !dialog.open) return;
+    const focusable = [...dialog.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])')]
+      .filter(element => element.tabIndex >= 0 && element.getClientRects().length > 0 && !element.hidden);
+    if (!focusable.length) { event.preventDefault(); dialog.focus(); return; }
+    const first = focusable[0]; const last = focusable[focusable.length - 1];
+    const outside = !dialog.contains(document.activeElement);
+    if (event.shiftKey && (document.activeElement === first || outside)) {
+      event.preventDefault(); last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || outside)) {
+      event.preventDefault(); first.focus();
+    }
+  });
   dialog.addEventListener('close', () => document.body.classList.remove('dialog-open'));
   dialog.addEventListener('click', event => {
     const bounds = dialog.getBoundingClientRect();

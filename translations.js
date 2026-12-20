@@ -107,6 +107,7 @@ export const english = {
 };
 
 export const dynamicEnglish = {
+  announcementRegion: 'Delivery announcement',
   pantryEyebrow: 'FROM THE APIARY, THE GROVE & THE VINEYARD',
   pantryTitle1: 'Good for the pantry.', pantryTitle2: 'Lovely on the table.',
   pantryIntro: 'A few more good things from the hills. Honey, olive oil, and local wines to enjoy on their own or alongside your weekly box.',
@@ -148,6 +149,7 @@ export const dynamicEnglish = {
   accessibilityBody3: 'If you encounter a barrier, contact the business using the available contact link. A dedicated accessibility contact will be added before launch. This statement describes the design; it does not claim independent accessibility certification.',
 };
 export const hebrew = {
+  announcementRegion: 'הודעת משלוחים',
   pantryEyebrow: 'מהמכוורת, מבית הבד ומהכרם',
   pantryTitle1: 'טוב למזווה.', pantryTitle2: 'יפה על השולחן.',
   pantryIntro: 'עוד כמה דברים טובים מההרים. דבש, שמן זית ויינות מקומיים, בפני עצמם או לצד המארז השבועי שלכם.',
