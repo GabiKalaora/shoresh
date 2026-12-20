@@ -1,8 +1,11 @@
 import { storeConfig } from './config.js';
 import { products } from './catalog-data.js';
+import { getBrandedUrl } from './branded-url.js';
 import { getDeliverySchedule, isCheckoutReady } from './schedule.js';
 import { english, dynamicEnglish, hebrew } from './translations.js';
 Object.assign(english, dynamicEnglish);
+const brandedUrl = getBrandedUrl(window.location, storeConfig.publicOrigin);
+if (brandedUrl) window.location.replace(brandedUrl);
 storeConfig.products = Object.fromEntries(products.map(product => [product.id, product]));
 let language = storeConfig.defaultLanguage === 'he' ? 'he' : 'en';
 try {

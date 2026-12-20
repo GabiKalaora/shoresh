@@ -2,6 +2,7 @@
 export const storeConfig = {
   brand: 'shoresh',
   brandHebrew: 'שורש',
+  publicOrigin: 'https://shoresh-israel.pages.dev',
   defaultLanguage: 'he',
   sampleMode: true, // Packages and prices are illustrative until you confirm them.
   timeZone: 'Asia/Jerusalem',

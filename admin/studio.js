@@ -1,5 +1,10 @@
 import { normalizeProduct } from '../catalog-model.js';
 import { GitHubCatalog } from './github.js';
+import { storeConfig } from '../config.js';
+import { getBrandedUrl } from '../branded-url.js';
+
+const brandedUrl = getBrandedUrl(window.location, storeConfig.publicOrigin);
+if (brandedUrl) window.location.replace(brandedUrl);
 
 const $ = id => document.getElementById(id);
 const settings = await fetch('./settings.json', { cache: 'no-store' }).then(response => {

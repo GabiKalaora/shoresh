@@ -1,5 +1,7 @@
 # שורש / SHORESH
 
+Public storefront: **https://shoresh-israel.pages.dev/**. Owner studio: **https://shoresh-israel.pages.dev/admin/**. Cloudflare Pages is connected to GabiKalaora/shoresh and automatically builds the main branch. Legacy GitHub Pages links redirect to this branded address; localhost previews remain local.
+
 A fast, bilingual static storefront for weekly produce and deli packages from Mateh Yehuda, with planned delivery across Israel. Inspired by hardgraft’s quiet editorial design and Ofaimme’s local food offering. No frameworks, runtime dependencies, backend, or paid hosting requirements.
 
 ## Preview
@@ -54,4 +56,4 @@ Select an existing product to edit it, or choose **Add product**. Upload a JPEG,
 
 Drafts are excluded from the deployed site and published catalog. This repository is public, so draft source data and uploaded photos can still be read on GitHub. Do not use product fields for confidential information. Protect the GitHub account and keep repository write access restricted to trusted owners.
 
-The studio uses GitHub’s API directly; no paid CMS, database, or authentication server is required. Its repository and branch are configured in **admin/settings.json**. Product images and HTML fallback copy come from the same catalog, so future products need no HTML or JavaScript edits.
+The studio uses GitHub’s API directly; no paid CMS, database, or authentication server is required. Its repository and branch are configured in **admin/settings.json**. The public address is configured in **config.js**. Product images and HTML fallback copy come from the same catalog, so future products need no HTML or JavaScript edits.

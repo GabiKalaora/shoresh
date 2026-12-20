@@ -1,9 +1,9 @@
-import { mkdir, copyFile, cp, rm, readFile } from 'node:fs/promises';
+import { mkdir, copyFile, cp, rm, readFile, writeFile } from 'node:fs/promises';
 import { storeConfig } from '../config.js';
 import { isCheckoutReady } from '../schedule.js';
 import { syncFallbackCopy } from './sync-copy.mjs';
 await syncFallbackCopy();
-const files = ['index.html', 'styles.css', 'theme.css', 'font.css', 'app.js', 'catalog-data.js', 'catalog-model.js', 'config.js', 'schedule.js', 'translations.js'];
+const files = ['index.html', 'styles.css', 'theme.css', 'font.css', 'app.js', 'branded-url.js', 'catalog-data.js', 'catalog-model.js', 'config.js', 'schedule.js', 'translations.js'];
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
 for (const file of files) await copyFile(file, 'dist/' + file);
@@ -11,6 +11,14 @@ await cp('assets', 'dist/assets', { recursive: true, filter: file => !file.endsW
 await cp('admin', 'dist/admin', { recursive: true });
 await copyFile('_headers', 'dist/_headers');
 await copyFile('LICENSE-PHOTOS.md', 'dist/LICENSE-PHOTOS.md');
+if (storeConfig.publicOrigin) {
+  const origin = new URL(storeConfig.publicOrigin);
+  if (origin.protocol !== 'https:' || origin.username || origin.password) throw new Error('Use a public HTTPS storefront URL');
+  const canonical = origin.origin + '/';
+  const html = await readFile('dist/index.html', 'utf8');
+  const metadata = '<link rel="canonical" href="' + canonical + '">\n  <meta property="og:url" content="' + canonical + '">';
+  await writeFile('dist/index.html', html.replace('</head>', metadata + '\n</head>'));
+}
 console.log('Static site built in dist/ — no runtime dependencies.');
 const catalog = JSON.parse(await readFile('content/products.json', 'utf8'));
 for (const product of catalog.products.filter(product => product.published)) {
