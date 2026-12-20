@@ -9,6 +9,7 @@ await mkdir('dist', { recursive: true });
 for (const file of files) await copyFile(file, 'dist/' + file);
 await cp('assets', 'dist/assets', { recursive: true, filter: file => !file.endsWith('.jpg') });
 await cp('admin', 'dist/admin', { recursive: true });
+await copyFile('_headers', 'dist/_headers');
 await copyFile('LICENSE-PHOTOS.md', 'dist/LICENSE-PHOTOS.md');
 console.log('Static site built in dist/ — no runtime dependencies.');
 const catalog = JSON.parse(await readFile('content/products.json', 'utf8'));
