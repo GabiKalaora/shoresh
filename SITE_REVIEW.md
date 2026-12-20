@@ -1,10 +1,10 @@
 # SHORESH design comparison — 20 December 2026
 
 - [Before: original design with functional fixes](https://before-review.shoresh-israel.pages.dev/)
-- [After: proposed readability improvements](https://after-review.shoresh-israel.pages.dev/)
-- [Production storefront](https://shoresh-israel.pages.dev/) retains the Before design.
+- [After: accepted readability improvements](https://after-review.shoresh-israel.pages.dev/)
+- [Production storefront](https://shoresh-israel.pages.dev/) now uses the accepted After design.
 
-The original source is preserved by the Git tag `before-site-review-2026-12-20`. Its exact deployment is https://20e62159.shoresh-israel.pages.dev/. The proposed visual changes are on `review-after`; they have not been merged into `main`. Comparison previews are marked noindex. Both previews share the same products; their owner studios, once authenticated, manage the real main catalog.
+The owner accepted the After version, and its visual changes have been merged into `main`. The comparison branch `review-after` and both preview links remain available. The original source is preserved by the Git tag `before-site-review-2026-12-20`. Its exact deployment is https://20e62159.shoresh-israel.pages.dev/. Comparison previews are marked noindex; the production storefront remains indexable. Both previews share the same products; their owner studios, once authenticated, manage the real main catalog.
 
 ## Dynamic dates
 
