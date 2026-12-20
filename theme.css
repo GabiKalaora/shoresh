@@ -132,3 +132,86 @@ html[dir=rtl] .map-caption { font-size: 24px; letter-spacing: -.02em; }
   .dialog-inner { padding-inline: 22px; }
   html[dir=rtl] .map-caption { font-size: 22px; }
 }
+
+/* After preview: readable details, a clearer weekly schedule, and quiet depth. */
+.announcement { min-height: 38px; height: auto; padding: 8px 20px; font-size: 12px; text-align: center; }
+.nav-left, .header-order, .language-switch { font-size: 13px; }
+.language-switch { min-height: 44px; min-width: 44px; justify-content: center; }
+.eyebrow, .hero .eyebrow, .story-copy .eyebrow,
+.delivery-copy .eyebrow, .closing-section > .eyebrow { font-size: 11px; }
+.hero-description, html[dir=rtl] .hero-description { font-size: 16px; max-width: 380px; line-height: 1.9; }
+.hero h1 { margin-bottom: 24px; }
+.hero-note { font-size: 12px; line-height: 1.7; }
+.hero-bottom > span { font-size: 10px; letter-spacing: 1px; }
+.button { font-size: 13px; }
+.photo-caption { font-size: 12px; line-height: 1.6; padding: 16px 23px; }
+.promise-strip > div { font-size: 12px; line-height: 1.65; }
+.section-intro, .pantry-heading > p, .story-copy > p:not(.eyebrow),
+.step p, .faq-intro, .faq-list details > p { font-size: 14px; line-height: 1.9; }
+.sample-badge { font-size: 12px; letter-spacing: .2px; padding: 10px 16px; margin-bottom: 18px; }
+.weekly-status {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  padding: 24px 28px; margin-bottom: 32px;
+  border: 1px solid #d6decb; border-radius: 24px;
+  background: linear-gradient(115deg, #edf0e5, #f4f5ed);
+}
+.weekly-status > .schedule-delivery { display: flex; align-items: center; gap: 18px; }
+.schedule-icon { width: 48px; height: 48px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #fffdf8; border: 1px solid #dfe4d6; }
+.schedule-label { margin: 0 0 6px; color: var(--muted); font-size: 11px; letter-spacing: 1px; line-height: 1.6; }
+#delivery-status { margin: 0; font-size: 20px; line-height: 1.5; font-weight: 400; }
+.weekly-status > .schedule-cutoff { display: block; padding-inline-start: 24px; border-inline-start: 1px solid #d3dcc7; }
+#cutoff-status { margin: 0 0 8px; font-size: 13px; line-height: 1.7; color: var(--green); }
+.schedule-cutoff a { display: inline-block; font-size: 12px; line-height: 1.7; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
+.schedule-cutoff a:hover { color: #8f5037; }
+.product-card { box-shadow: 0 8px 30px #2c443707; }
+.product-label { font-size: 10px; line-height: 1.5; letter-spacing: .7px; }
+.product-info > p, .pantry-card .product-info > p, html[dir=rtl] .pantry-card .product-info > p { font-size: 14px; }
+.price, .pantry-card .product-title-row .price { font-size: 15px; font-weight: 500; color: var(--green); }
+.product-footer, .pantry-card .product-footer { flex-wrap: wrap; gap: 12px; }
+.product-footer > span, .pantry-card .product-footer > span { font-size: 12px; line-height: 1.7; }
+.text-link, .pantry-card .text-link { font-size: 13px; min-height: 44px; }
+.collection-note { font-size: 12px; max-width: 780px; margin-inline: auto; line-height: 1.9; }
+.story-image-label { font-size: 11px; }
+.nationwide-delivery .delivery-copy > p:not(.eyebrow) { font-size: 14px; line-height: 1.9; }
+.nationwide-delivery .delivery-copy .delivery-note { font-size: 12px !important; }
+.nationwide-delivery .delivery-areas > span { font-size: 12px; line-height: 1.5; }
+.map-footnote { font-size: 11px; line-height: 1.7; }
+.faq-list summary { font-size: 14px; }
+.footer-top > p, .footer-top nav, .footer-policy { font-size: 12px; }
+.footer-top nav a, .footer-policy { display: inline-flex; align-items: center; min-height: 44px; }
+.footer-bottom { font-size: 11px; line-height: 1.7; }
+.box-options small, .field-label, select, .order-summary, .order-message { font-size: 13px; }
+.payment-preview > p, .checkout-note { font-size: 12px; }
+.dialog-inner > .eyebrow { font-size: 11px; }
+
+@media (min-width: 601px) and (max-width: 850px) {
+  .hero-copy { padding-inline: 7%; }
+  .hero-description, html[dir=rtl] .hero-description { font-size: 14px; }
+  .hero .eyebrow { font-size: 10px; }
+  .weekly-status { gap: 18px; padding: 22px; }
+  #delivery-status { font-size: 18px; }
+  .pantry-grid { grid-template-columns: 1fr 1fr; }
+  .pantry-card .product-image { height: 250px; }
+}
+@media (max-width: 600px) {
+  .hero-copy { padding-block: 34px 30px; }
+  .hero .eyebrow { font-size: 11px; }
+  .hero-description, html[dir=rtl] .hero-description { font-size: 15px; }
+  .hero .button { font-size: 13px; gap: 18px; }
+  .hero-note { font-size: 12px; }
+  .photo-caption { border-radius: 20px; font-size: 12px; padding: 13px 16px; }
+  .promise-strip { gap: 16px; padding: 20px 7%; }
+  .promise-strip > div { font-size: 11px; gap: 10px; }
+  .section-heading { margin-bottom: 26px; }
+  .weekly-status { grid-template-columns: 1fr; gap: 16px; padding: 22px 20px; border-radius: 22px; }
+  .weekly-status > .schedule-delivery { gap: 14px; }
+  .schedule-icon { width: 42px; height: 42px; }
+  #delivery-status { font-size: 18px; }
+  .weekly-status > .schedule-cutoff { border-inline-start: 0; border-top: 1px solid #d3dcc7; padding: 15px 0 0; }
+  .pantry-card .product-title-row { align-items: flex-start; flex-wrap: wrap; gap: 6px 12px; }
+  .pantry-card .product-title-row .price { margin-bottom: 14px; }
+  .product-label { inset-inline-start: 14px; top: 14px; }
+  .nationwide-delivery .delivery-areas > span { padding: 10px 13px; }
+  .footer-top nav { gap: 8px 22px; }
+  .footer-top { gap: 22px; }
+}

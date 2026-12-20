@@ -89,7 +89,7 @@ export const english = {
   "selectBox": "Select a package",
   "deliveryAreaLabel": "Your delivery region",
   "deliveryAreaPlaceholder": "Choose your region",
-  "total": "Example total, including delivery",
+  "total": "Example product price",
   "checkoutCta": "Continue to secure payment",
   "paymentsLabel": "Payment options — coming soon",
   "checkoutNote": "Payment is inactive. No charge or order will be made.",
@@ -107,6 +107,8 @@ export const english = {
 };
 
 export const dynamicEnglish = {
+  weeklySchedule: 'THE PLANNED WEEKLY SCHEDULE',
+  scheduleAreas: 'Nationwide delivery coming soon · View regions',
   announcementRegion: 'Delivery announcement',
   pantryEyebrow: 'FROM THE APIARY, THE GROVE & THE VINEYARD',
   pantryTitle1: 'Good for the pantry.', pantryTitle2: 'Lovely on the table.',
@@ -149,6 +151,8 @@ export const dynamicEnglish = {
   accessibilityBody3: 'If you encounter a barrier, contact the business using the available contact link. A dedicated accessibility contact will be added before launch. This statement describes the design; it does not claim independent accessibility certification.',
 };
 export const hebrew = {
+  weeklySchedule: 'לוח המשלוחים המתוכנן',
+  scheduleAreas: 'משלוחים לכל הארץ — בקרוב · לאזורי המשלוח',
   announcementRegion: 'הודעת משלוחים',
   pantryEyebrow: 'מהמכוורת, מבית הבד ומהכרם',
   pantryTitle1: 'טוב למזווה.', pantryTitle2: 'יפה על השולחן.',
@@ -222,7 +226,7 @@ export const hebrew = {
   footerDescription: 'דברים טובים ממטה יהודה. צומחים לבתים בכל הארץ.', footerQuestions: 'שאלות ותשובות', privacy: 'פרטיות', accessibility: 'נגישות',
   footerRights: '. כל הזכויות שמורות.', footerLocation: 'מטה יהודה · ישראל',
   close: 'סגירה', orderEyebrow: 'יום השישי הטוב הבא שלכם', orderTitle: 'בוחרים מארז.', selectBox: 'בחירת מארז',
-  deliveryAreaLabel: 'האזור שלכם למשלוח', deliveryAreaPlaceholder: 'בחרו את האזור שלכם', total: 'סה״כ לדוגמה, כולל משלוח',
+  deliveryAreaLabel: 'האזור שלכם למשלוח', deliveryAreaPlaceholder: 'בחרו את האזור שלכם', total: 'מחיר המוצר לדוגמה',
   checkoutCta: 'להמשיך לתשלום מאובטח', checkoutNote: 'התשלום לא פעיל כרגע. לא יבוצע חיוב או תישלח הזמנה.',
   priceSoon: 'המחיר יפורסם בקרוב', deliveryOn: 'משלוח: {date}', cutoffOn: 'מזמינים עד {date}, {time} · שעון ישראל',
   rolledOver: 'ההזמנות לשישי הקרוב נסגרו. כעת מזמינים למשלוח ב־{date}.',
