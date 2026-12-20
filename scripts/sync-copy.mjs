@@ -1,0 +1,38 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { hebrew } from '../translations.js';
+import { storeConfig } from '../config.js';
+import { writeCatalogPages } from './render-catalog.mjs';
+
+const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+  .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+
+export async function syncFallbackCopy() {
+  await writeCatalogPages();
+  const file = new URL('../index.html', import.meta.url);
+  let html = await readFile(file, 'utf8');
+  html = html.replace(/(<([a-z0-9]+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>)([\s\S]*?)(<\/\2>)/g,
+    (match, start, tag, key, content, end) => {
+      if (!hebrew[key]) throw new Error('Missing Hebrew fallback: ' + key);
+      return start + escape(hebrew[key]) + end;
+    });
+  html = html.replace(/<[^>]+>/g, tag => {
+    for (const [suffix, attribute] of [['alt', 'alt'], ['aria', 'aria-label']]) {
+      const key = tag.match(new RegExp('data-i18n-' + suffix + '="([^"]+)"'))?.[1];
+      if (!key) continue;
+      if (!hebrew[key]) throw new Error('Missing Hebrew attribute: ' + key);
+      tag = tag.replace(new RegExp(' ' + attribute + '="[^"]*"'), ' ' + attribute + '="' + escape(hebrew[key]) + '"');
+    }
+    return tag;
+  });
+  const chips = storeConfig.deliveryAreas.map(area => '<span>' + escape(area.he) + '</span>').join('');
+  html = html.replace(/(<div class="delivery-areas" id="delivery-area-chips">)[\s\S]*?(<\/div>)/,
+    (match, start, end) => start + chips + end);
+  const options = '<option value="">' + escape(hebrew.deliveryAreaPlaceholder) + '</option>'
+    + storeConfig.deliveryAreas.map(area => '<option value="' + escape(area.id) + '">' + escape(area.he) + '</option>').join('');
+  html = html.replace(/(<select id="delivery-area"[^>]*>)[\s\S]*?(<\/select>)/,
+    (match, start, end) => start + options + end);
+  await writeFile(file, html);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) await syncFallbackCopy();

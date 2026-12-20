@@ -1,0 +1,17 @@
+import { mkdir, copyFile, cp, rm, readFile } from 'node:fs/promises';
+import { storeConfig } from '../config.js';
+import { isCheckoutReady } from '../schedule.js';
+import { syncFallbackCopy } from './sync-copy.mjs';
+await syncFallbackCopy();
+const files = ['index.html', 'styles.css', 'theme.css', 'font.css', 'app.js', 'catalog-data.js', 'catalog-model.js', 'config.js', 'schedule.js', 'translations.js'];
+await rm('dist', { recursive: true, force: true });
+await mkdir('dist', { recursive: true });
+for (const file of files) await copyFile(file, 'dist/' + file);
+await cp('assets', 'dist/assets', { recursive: true, filter: file => !file.endsWith('.jpg') });
+await cp('admin', 'dist/admin', { recursive: true });
+await copyFile('LICENSE-PHOTOS.md', 'dist/LICENSE-PHOTOS.md');
+console.log('Static site built in dist/ — no runtime dependencies.');
+const catalog = JSON.parse(await readFile('content/products.json', 'utf8'));
+for (const product of catalog.products.filter(product => product.published)) {
+  if (!isCheckoutReady(product, storeConfig)) console.log(product.id + ': preview mode; configure payment and delivery collection before launch.');
+}

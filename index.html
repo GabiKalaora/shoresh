@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#243d2d">
+  <meta name="description" content="SHORESH: seasonal produce, deli packages, apiary honey, olive oil, and wines from Mateh Yehuda. Nationwide delivery across Israel is planned; products and prices are illustrative.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SHORESH — Good things, from the hills">
+  <meta property="og:description" content="Seasonal produce, deli, honey, olive oil & wines from Mateh Yehuda. Growing across Israel — nationwide delivery coming soon.">
+  <meta name="color-scheme" content="light">
+  <title>שורש — דברים טובים מהשורש</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preload" as="image" href="./assets/hero.webp" fetchpriority="high">
+  <link rel="stylesheet" href="./font.css">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./theme.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">דילוג לתוכן</a>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 20c1-7 5-12 13-16M6 16C0 8 10 3 20 3c1 11-5 18-14 13Z"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v11l-9 4-9-4V7Zm0 0 9 4 9-4M12 11v11M8 5l9 4v4"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 16V5h11v11M14 9h4l3 4v3h-3M7 16h7M3 16h1"/><circle cx="6" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="i-sprig" viewBox="0 0 70 90"><path d="M30 85C35 61 40 37 51 9"/><path d="M38 58C20 60 12 44 14 38c18 1 25 8 24 20ZM44 40C28 39 24 23 27 18c16 3 20 12 17 22ZM48 29C62 27 68 14 65 9 52 12 47 18 48 29ZM34 73C48 77 61 63 59 57 44 56 35 62 34 73Z"/></symbol>
+  </svg>
+
+  <div class="announcement"><span data-i18n="announcement">עם שורשים במטה יהודה. צומחים לכל הארץ.</span><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></div>
+  <header class="site-header">
+    <nav class="nav-left" aria-label="ניווט ראשי" data-i18n-aria="mainNav">
+      <a href="#boxes" data-i18n="navBoxes">המארזים שלנו</a>
+      <a href="#story" data-i18n="navStory">השורשים שלנו</a>
+      <a href="#how-it-works" data-i18n="navHow">איך זה עובד</a>
+    </nav>
+    <button class="mobile-menu-toggle icon-button" aria-expanded="false" aria-controls="mobile-menu" aria-label="פתיחת תפריט ניווט" data-i18n-aria="openMenu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="#" aria-label="שורש — עמוד הבית" data-i18n-aria="brandHome"><span data-brand>שורש</span><span class="brand-dot">.</span><span class="brand-tagline" data-i18n="brandTagline">כל הטוב, בכל שבוע</span></a>
+    <div class="nav-right">
+      <button class="language-switch" type="button" aria-label="Switch to English">EN <span aria-hidden="true">↗</span></button>
+      <button class="header-order" data-order="produce" aria-label="בחירת מארז" data-i18n-aria="navOrder"><span data-i18n="navOrder">בחירת מארז</span><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></button>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" hidden aria-label="ניווט במכשיר נייד" data-i18n-aria="mobileNav">
+      <a href="#boxes" data-i18n="navBoxes">המארזים שלנו</a><a href="#story" data-i18n="navStory">השורשים שלנו</a><a href="#how-it-works" data-i18n="navHow">איך זה עובד</a><a href="#delivery" data-i18n="navDelivery">אזורי משלוח</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="tiny-line"></span><span data-i18n="heroEyebrow">עם שורשים במטה יהודה</span></p>
+        <h1 id="hero-title"><span data-i18n="heroTitle1">דברים טובים.</span><br><em data-i18n="heroTitle2">מהשורש.</em></h1>
+        <p class="hero-description" data-i18n="heroDescription">תוצרת עונתית. מעדנים מקומיים. מארז מלא בכל הטוב של הרי יהודה, בדרך לבתים בכל רחבי הארץ.</p>
+        <a class="button button-orange" href="#boxes"><span data-i18n="heroCta">למצוא את מארז השישי שלכם</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="hero-note"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><span data-i18n="heroNote">מזמינים עד רביעי. פותחים בשישי.</span></p>
+        <div class="hero-bottom"><span data-i18n="heroBottom">קצת יותר קרוב למקור.</span><svg class="sprig" aria-hidden="true"><use href="#i-sprig"/></svg></div>
+      </div>
+      <div class="hero-visual">
+        <img src="./assets/hero.webp" width="960" height="1200" alt="סידור רענן של עלים ירוקים, מלפפון, תפוח ולימון" data-i18n-alt="heroAlt" fetchpriority="high">
+        <div class="origin-stamp" aria-label="From the Judean Hills"><span data-i18n="stampTop">מהלב של</span><svg class="icon" aria-hidden="true"><use href="#i-sprig"/></svg><span data-i18n="stampBottom">הרי יהודה</span></div>
+        <div class="photo-caption"><span>01 /</span><span data-i18n="photoCaption">מרכיבים פשוטים. ימי שישי מיוחדים.</span></div>
+      </div>
+    </section>
+
+    <div class="promise-strip">
+      <div><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg><span data-i18n="promise1">עונתי, באופן טבעי</span></div>
+      <div><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg><span data-i18n="promise2">נארז עם מחשבה</span></div>
+      <div><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg><span data-i18n="promise3">משלוח עד הדלת בשישי</span></div>
+      <div><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><span data-i18n="promise4">בלי מנוי. פשוט אוכל טוב.</span></div>
+    </div>
+
+    <section class="boxes-section section-space" id="boxes" aria-labelledby="boxes-title">
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="boxesEyebrow">הקולקציה השבועית</p><h2 id="boxes-title"><span data-i18n="boxesTitle1">קצת מהשדה.</span><br><em data-i18n="boxesTitle2">הרבה שמחה בבית.</em></h2></div><p class="section-intro" data-i18n="boxesIntro">שתי דרכים טעימות להביא את הרי יהודה הביתה. בוחרים מארז, מפנים קצת מקום על השולחן, ואת השאר משאירים לנו.</p></div>
+      <p class="sample-badge" data-i18n="sampleBadge">תצוגה מקדימה · מארזים ומחירים לדוגמה</p><div class="weekly-status"><div><span class="status-dot" aria-hidden="true"></span><span id="delivery-status">המשלוח הבא: יום שישי</span></div><span id="cutoff-status">ההזמנות נסגרות ברביעי בשעה 20:00</span></div>
+      <!-- catalog:boxes:start -->
+<div class="product-grid"><article class="product-card"><button class="product-image" data-order="produce" data-product-aria="produce" aria-label="מארז התוצרת השבועי"><img src="./assets/vegetables.webp" width="840" height="700" loading="lazy" alt="מבחר עונתי צבעוני של עגבניות, גזרים, צנוניות וירקות עליים" data-product-image="produce"><span class="product-label" data-product-id="produce" data-product-text="label">הטוב של היומיום</span><span class="image-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></button><div class="product-info"><div class="product-title-row"><h3 data-product-id="produce" data-product-text="title">מארז התוצרת השבועי</h3><span class="price" data-price="produce">‏129 ‏₪</span></div><p data-product-id="produce" data-product-text="description">לדוגמה: עגבניות, מלפפונים, גזר, ירקות עליים, פירות העונה ועשבי תיבול. לבישולי השבוע, לשולחן השישי ולכל מה שביניהם.</p><div class="product-footer"><span data-product-id="produce" data-product-text="details">טרי · עונתי · מלא אפשרויות</span><button class="text-link" data-order="produce"><span data-i18n="chooseBox">לגלות את המארז</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div></article>
+<article class="product-card"><button class="product-image" data-order="deli" data-product-aria="deli" aria-label="מארז מעדני הרי יהודה"><img src="./assets/deli.webp" width="840" height="700" loading="lazy" alt="ארוחת בוקר עם לחם קלוי, פירות טריים וטעמים מקומיים" data-product-image="deli"><span class="product-label" data-product-id="deli" data-product-text="label">הפינוק של שישי</span><span class="image-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></button><div class="product-info"><div class="product-title-row"><h3 data-product-id="deli" data-product-text="title">מארז מעדני הרי יהודה</h3><span class="price" data-price="deli">‏189 ‏₪</span></div><p data-product-id="deli" data-product-text="description">לדוגמה: גבינה מקומית, לחם מחמצת, זיתים, ממרח עונתי ושמן זית. מבחר טעמים מהאזור לסוף שבוע רגוע וטעים יותר.</p><div class="product-footer"><span data-product-id="deli" data-product-text="details">טעמים מקומיים · לסוף השבוע</span><button class="text-link" data-order="deli"><span data-i18n="chooseBox">לגלות את המארז</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div></article></div>
+<!-- catalog:boxes:end -->
+<div class="pantry-heading" id="pantry"><div><p class="eyebrow" data-i18n="pantryEyebrow">מהמכוורת, מבית הבד ומהכרם</p><h2><span data-i18n="pantryTitle1">טוב למזווה.</span><br><em data-i18n="pantryTitle2">יפה על השולחן.</em></h2></div><p data-i18n="pantryIntro">עוד כמה דברים טובים מההרים. דבש, שמן זית ויינות מקומיים, בפני עצמם או לצד המארז השבועי שלכם.</p></div>
+      <!-- catalog:pantry:start -->
+<div class="pantry-grid"><article class="product-card pantry-card"><button class="product-image" data-order="honey" data-product-aria="honey" aria-label="דבש מהכוורת"><img src="./assets/honey.webp" width="840" height="700" loading="lazy" alt="צנצנת דבש זהוב עם פרחים ופירות הדר" data-product-image="honey"><span class="product-label" data-product-id="honey" data-product-text="label">קצת מתיקות מקומית</span><span class="image-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></button><div class="product-info"><div class="product-title-row"><h3 data-product-id="honey" data-product-text="title">דבש מהכוורת</h3><span class="price" data-price="honey">‏45 ‏₪</span></div><p data-product-id="honey" data-product-text="description">לדוגמה: דבש פרחי בר ממכוורת מקומית. זהוב, ריחני ונהדר על לחם חם או בכוס התה של הבוקר.</p><div class="product-footer"><span data-product-id="honey" data-product-text="details">צנצנת 350 גרם · מוצר לדוגמה</span><button class="text-link" data-order="honey"><span data-i18n="exploreProduct">לגלות את הטוב הזה</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div></article>
+<article class="product-card pantry-card"><button class="product-image" data-order="oliveOil" data-product-aria="oliveOil" aria-label="שמן זית מהרי יהודה"><img src="./assets/olive-oil.webp" width="840" height="700" loading="lazy" alt="שמן זית עם זיתים טריים וענפי זית" data-product-image="oliveOil"><span class="product-label" data-product-id="oliveOil" data-product-text="label">כל הטוב מבית הבד</span><span class="image-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></button><div class="product-info"><div class="product-title-row"><h3 data-product-id="oliveOil" data-product-text="title">שמן זית מהרי יהודה</h3><span class="price" data-price="oliveOil">‏65 ‏₪</span></div><p data-product-id="oliveOil" data-product-text="description">לדוגמה: שמן זית מקומי כתית מעולה. לזילוף נדיב על ירקות טריים, לטבילת לחם ולכל מה שמגיע אחר כך.</p><div class="product-footer"><span data-product-id="oliveOil" data-product-text="details">בקבוק 500 מ״ל · מוצר לדוגמה</span><button class="text-link" data-order="oliveOil"><span data-i18n="exploreProduct">לגלות את הטוב הזה</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div></article>
+<article class="product-card pantry-card"><button class="product-image" data-order="wine" data-product-aria="wine" aria-label="יין מהכרם"><img src="./assets/wine.webp" width="840" height="700" loading="lazy" alt="כוסות יין אדום בהרמת כוסית משותפת" data-product-image="wine"><span class="product-label" data-product-id="wine" data-product-text="label">לחיי סוף השבוע</span><span class="image-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></button><div class="product-info"><div class="product-title-row"><h3 data-product-id="wine" data-product-text="title">יין מהכרם</h3><span class="price" data-price="wine">‏89 ‏₪</span></div><p data-product-id="wine" data-product-text="description">לדוגמה: יין אדום או לבן מיקב בהרי יהודה. בקבוק לפתוח בנחת, לחלוק סביב השולחן ולקבל איתו את סוף השבוע.</p><div class="product-footer"><span data-product-id="wine" data-product-text="details">בקבוק 750 מ״ל · לגילאי 18+</span><button class="text-link" data-order="wine"><span data-i18n="exploreProduct">לגלות את הטוב הזה</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div></article></div>
+<!-- catalog:pantry:end -->
+<p class="collection-note" data-i18n="collectionNote">המארזים והמחירים המוצגים הם דוגמאות בלבד. התמונות להמחשה; התכולה והמחיר הסופיים יפורסמו לפני פתיחת ההזמנות.</p>
+    </section>
+
+    <section class="story-section" id="story" aria-labelledby="story-title">
+      <div class="story-visual"><img src="./assets/produce.webp" alt="מבחר עשיר של תוצרת טרייה בשוק" data-i18n-alt="storyAlt" width="900" height="1100" loading="lazy"><span class="story-image-label" data-i18n="storyImageLabel">לאוכל טוב יש שורשים.</span></div>
+      <div class="story-copy"><svg class="sprig" aria-hidden="true"><use href="#i-sprig"/></svg><p class="eyebrow" data-i18n="storyEyebrow">דרך קצרה. סיפור טוב.</p><h2 id="story-title"><span data-i18n="storyTitle1">מההרים שלנו</span><br><em data-i18n="storyTitle2">לבית שלכם.</em></h2><p data-i18n="storyParagraph1">ממש ליד ירושלים, להרי יהודה יש קצב משלהם. העונות מתחלפות, התוצרת משתנה, ותמיד יש משהו טוב להביא לשולחן.</p><p data-i18n="storyParagraph2">שורש צומחת עם רעיון פשוט: להביא קצת מהקצב הזה לבתים בכל הארץ. תוצרת טרייה ומעדנים ממטה יהודה, במארז שבועי אחד שנארז עם מחשבה.</p><a class="text-link" href="#boxes"><span data-i18n="storyCta">להביא את ההרים הביתה</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </section>
+
+    <section class="how-section section-space" id="how-it-works" aria-labelledby="how-title"><p class="eyebrow" data-i18n="howEyebrow">השבוע שלכם, קצת יותר רענן</p><h2 id="how-title" data-i18n="howTitle">אוכל טוב. פשוט ככה.</h2><div class="steps-grid">
+      <div class="step"><div class="step-top"><span>01</span><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></div><h3 data-i18n="step1Title">בוחרים את הדברים הטובים</h3><p data-i18n="step1Description">בוחרים מארז תוצרת או מארז מעדנים. הזמנה חד־פעמית, מתי שמתחשק.</p></div>
+      <div class="step"><div class="step-top"><span>02</span><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></div><h3 data-i18n="step2Title">קובעים דייט ליום רביעי</h3><p data-i18n="step2Description">מזמינים עד יום רביעי בשעה 20:00, לפי שעון ישראל, למשלוח באותו יום שישי.</p></div>
+      <div class="step"><div class="step-top"><span>03</span><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg></div><h3 data-i18n="step3Title">שלום, שישי בבוקר</h3><p data-i18n="step3Description">מארז טרי עד הדלת, מוכן לסוף השבוע. מסלולי המשלוח ושעות ההגעה בשישי יאושרו לכל אזור לפני פתיחת ההזמנות.</p></div>
+    </div></section>
+
+    <section class="delivery-section nationwide-delivery" id="delivery" aria-labelledby="delivery-title">
+      <div class="delivery-copy">
+        <p class="eyebrow" data-i18n="deliveryEyebrow">ממטה יהודה, עד אליכם</p>
+        <h2 id="delivery-title"><span data-i18n="deliveryTitle1">טוב מקומי.</span><br><em data-i18n="deliveryTitle2">בכל הארץ.</em></h2>
+        <p data-i18n="deliveryDescription">השורשים שלנו בהרי יהודה. הפרק הבא שלנו — בכל הארץ. אנחנו מתכננים מסלולי משלוח באזורים האלה:</p>
+        <div class="delivery-areas" id="delivery-area-chips"><span>ירושלים והרי יהודה</span><span>תל אביב והמרכז</span><span>השרון ומישור החוף</span><span>חיפה והצפון</span><span>באר שבע והדרום</span></div>
+        <p class="delivery-note" data-i18n="deliveryNote">משלוחים ברחבי הארץ — בקרוב. היישובים, שעות ההגעה ועלויות המשלוח יאושרו לפני פתיחת ההזמנות בכל אזור.</p>
+        <a class="text-link contact-link" href="#faq"><span data-i18n="deliveryCta">כמה תשובות שימושיות</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="delivery-map-panel" role="img" aria-label="מפת משלוחים מאוירת ממטה יהודה לאזורים ברחבי ישראל" data-i18n-aria="mapTitle">
+        <div class="map-panel-top"><span data-i18n="mapEyebrow">מקור אחד. הרבה הגעות טובות.</span><svg class="sprig" aria-hidden="true"><use href="#i-sprig"/></svg></div>
+        <svg class="israel-map" viewBox="0 0 400 420" aria-hidden="true">
+          <defs><radialGradient id="map-glow"><stop stop-color="#c7d7b0" stop-opacity=".16"/><stop offset="1" stop-color="#c7d7b0" stop-opacity="0"/></radialGradient></defs>
+          <ellipse cx="200" cy="205" rx="177" ry="192" fill="url(#map-glow)" stroke="none"/>
+          <path class="map-land" d="M214 22 237 34 244 59 237 79 249 105 239 131 246 159 237 187 245 212 228 240 222 270 217 302 201 337 186 369 172 396 164 373 158 348 147 319 135 292 120 269 137 241 155 214 165 185 173 156 184 126 192 96 198 69 201 43Z"/>
+          <path class="map-contour" d="M207 58c25 42-7 83 8 126s-10 83-15 111M189 101c24 33-13 74 7 111s-8 87-23 131M176 154c20 28 3 58-2 77s12 57 1 79"/>
+          <path class="map-coast" d="M153 63c-17 19-10 46-29 63s-12 44-25 66M143 86c-14 19-10 41-21 54"/>
+          <path class="map-route" d="M196 218C179 173 197 109 227 76M196 218C157 209 139 184 170 157M196 218C214 210 217 212 222 215M196 218C211 249 185 266 176 290"/>
+          <circle class="map-pin-ring" cx="227" cy="76" r="9"/><circle class="map-pin" cx="227" cy="76" r="3"/>
+          <circle class="map-pin-ring" cx="170" cy="157" r="9"/><circle class="map-pin" cx="170" cy="157" r="3"/>
+          <circle class="map-pin-ring" cx="222" cy="215" r="9"/><circle class="map-pin" cx="222" cy="215" r="3"/>
+          <circle class="map-pin-ring" cx="176" cy="290" r="9"/><circle class="map-pin" cx="176" cy="290" r="3"/>
+          <circle class="map-origin-halo" cx="196" cy="218" r="20"/><circle class="map-origin-ring" cx="196" cy="218" r="10"/><circle class="map-origin" cx="196" cy="218" r="4"/>
+          <path class="map-label-line" d="M242 76h28M156 157h-38M237 215h33M191 290h41M178 224l-17 19h-45"/>
+          <text x="303" y="80" text-anchor="middle" data-i18n="mapNorth">הצפון</text>
+          <text x="86" y="161" text-anchor="middle" data-i18n="mapCenter">המרכז</text>
+          <text x="308" y="219" text-anchor="middle" data-i18n="mapJerusalem">ירושלים</text>
+          <text x="267" y="294" text-anchor="middle" data-i18n="mapSouth">הדרום</text>
+          <text class="map-origin-label" x="94" y="264" text-anchor="middle" data-i18n="mapOrigin">מטה יהודה</text>
+        </svg>
+        <p class="map-caption" data-i18n="mapCaption">שורשים בהרים. צומחים לכל הארץ.</p>
+        <p class="map-footnote" data-i18n="mapFootnote">המסלולים להמחשה · משלוחים לכל הארץ בקרוב</p>
+      </div>
+    </section>
+
+    <section class="faq-section section-space" id="faq" aria-labelledby="faq-title"><div><p class="eyebrow" data-i18n="faqEyebrow">כמה תשובות שימושיות</p><h2 id="faq-title"><span data-i18n="faqTitle1">לפני שפותחים</span><br><em data-i18n="faqTitle2">את המארז.</em></h2><p class="faq-intro" data-i18n="faqIntro">קצת בהירות עושה אוכל טוב אפילו טוב יותר.</p></div><div class="faq-list">
+      <details><summary data-i18n="faq1Question">מה יש במארז שלי?</summary><p data-i18n="faq1Answer">כרגע המארזים והמחירים הם דוגמאות להמחשה. בהמשך, מארז התוצרת ישתנה לפי העונה ומארז המעדנים לפי המבחר השבועי. הפריטים והכמויות המדויקים יאושרו לפני פתיחת ההזמנות.</p></details>
+      <details><summary data-i18n="faq2Question">מתי נסגרות ההזמנות?</summary><p data-i18n="faq2Answer">מועד ההזמנות המתוכנן הוא יום רביעי בשעה 20:00, לפי שעון ישראל, למשלוח ביום שישי. אחרי מועד הסגירה, העמוד מציג את יום השישי הבא. המסלולים ושעות ההגעה יאושרו לכל אזור לפני פתיחת ההזמנות.</p></details>
+      <details><summary data-i18n="faq3Question">צריך להתחייב למנוי?</summary><p data-i18n="faq3Answer">לא. כל מארז הוא הזמנה נפרדת וחד־פעמית. אפשר לחזור ולהזמין מתי שמתחשק.</p></details>
+      <details><summary data-i18n="faq4Question">איך מתבצעים התשלום והמשלוח?</summary><p data-i18n="faq4Answer">התשלום עדיין לא מחובר. בעתיד, משלמים בעמוד המאובטח של ספק התשלום ושם מזינים שם, טלפון וכתובת מלאה למשלוח. הכפתורים כרגע הם לתצוגה בלבד ואינם מבצעים רכישה.</p></details>
+      <details><summary data-i18n="faq5Question">מה לגבי אלרגיות, כשרות או שינויים?</summary><p data-i18n="faq5Answer">יש לאשר את המרכיבים, האלרגנים, תעודת הכשרות ותנאי הביטול של המארז השבועי לפני הרכישה. אם יש לכם דרישות תזונתיות, צרו קשר לפני ההזמנה. אין בעמוד זה הבטחה לכשרות.</p></details>
+    </div></section>
+
+    <section class="closing-section"><svg class="sprig" aria-hidden="true"><use href="#i-sprig"/></svg><p class="eyebrow" data-i18n="closingEyebrow">פחות למהר. יותר דברים טובים.</p><h2><span data-i18n="closingTitle1">לפנות מקום</span> <em data-i18n="closingTitle2">לשישי טוב.</em></h2><a class="button button-orange" href="#boxes"><span data-i18n="closingCta">לבחור את המארז השבועי</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-top"><a class="brand" href="#"><span data-brand>שורש</span><span class="brand-dot">.</span></a><p data-i18n="footerDescription">דברים טובים ממטה יהודה. צומחים לבתים בכל הארץ.</p><nav aria-label="ניווט בתחתית העמוד" data-i18n-aria="footerNav"><a href="#boxes" data-i18n="navBoxes">המארזים שלנו</a><a href="#delivery" data-i18n="navDelivery">אזורי משלוח</a><a href="#faq" data-i18n="footerQuestions">שאלות ותשובות</a><button class="footer-policy" data-policy="privacy" data-i18n="privacy">פרטיות</button><button class="footer-policy" data-policy="accessibility" data-i18n="accessibility">נגישות</button></nav></div><div class="footer-bottom"><span>© <span id="year">2026</span> <span data-brand>שורש</span><span data-i18n="footerRights">. כל הזכויות שמורות.</span></span><span data-i18n="footerLocation">מטה יהודה · ישראל</span></div></footer>
+
+  <dialog id="order-dialog" aria-labelledby="order-title"><div class="dialog-inner"><button class="dialog-close icon-button" data-close-dialog aria-label="סגירה" data-i18n-aria="close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button><p class="eyebrow" data-i18n="orderEyebrow">יום השישי הטוב הבא שלכם</p><h2 id="order-title" data-i18n="orderTitle">בוחרים מארז.</h2><form id="order-form"><fieldset class="box-options"><legend class="sr-only" data-i18n="selectBox">בחירת מארז</legend><label><input type="radio" name="package" value="produce" checked><span><strong data-product-id="produce" data-product-text="title">מארז התוצרת השבועי</strong><small data-price="produce">‏129 ‏₪</small></span><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></label><label><input type="radio" name="package" value="deli"><span><strong data-product-id="deli" data-product-text="title">מארז מעדני הרי יהודה</strong><small data-price="deli">‏189 ‏₪</small></span><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></label><label><input type="radio" name="package" value="honey"><span><strong data-product-id="honey" data-product-text="title">דבש מהכוורת</strong><small data-price="honey">‏45 ‏₪</small></span><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></label><label><input type="radio" name="package" value="oliveOil"><span><strong data-product-id="oliveOil" data-product-text="title">שמן זית מהרי יהודה</strong><small data-price="oliveOil">‏65 ‏₪</small></span><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></label><label><input type="radio" name="package" value="wine"><span><strong data-product-id="wine" data-product-text="title">יין מהכרם</strong><small data-price="wine">‏89 ‏₪</small></span><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></label></fieldset><label class="field-label" for="delivery-area" data-i18n="deliveryAreaLabel">האזור שלכם למשלוח</label><select id="delivery-area" name="deliveryArea" required><option value="">בחרו את האזור שלכם</option><option value="jerusalem">ירושלים והרי יהודה</option><option value="center">תל אביב והמרכז</option><option value="sharon">השרון ומישור החוף</option><option value="north">חיפה והצפון</option><option value="south">באר שבע והדרום</option></select><div class="order-summary"><div><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg><span id="order-delivery"></span></div><div><span data-i18n="total">סה״כ לדוגמה, כולל משלוח</span><strong id="order-total"></strong></div></div><p id="order-message" class="order-message" role="status" aria-live="polite"></p><button type="submit" id="checkout-button" class="button button-green" disabled><span data-i18n="checkoutCta">להמשיך לתשלום מאובטח</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><div class="payment-preview"><p data-i18n="paymentsLabel">אפשרויות תשלום — יחוברו בהמשך</p><div class="payment-buttons"><button class="pay-stripe" type="button" disabled aria-label="Stripe — not connected">stripe</button><button class="pay-paypal" type="button" disabled aria-label="PayPal — not connected">PayPal</button><button class="pay-bit" type="button" disabled aria-label="Bit — not connected">bit</button></div></div><p class="checkout-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="checkoutNote">התשלום לא פעיל כרגע. לא יבוצע חיוב או תישלח הזמנה.</span></p><a id="order-contact" class="text-link" hidden></a></form></div></dialog>
+  <dialog id="policy-dialog" aria-labelledby="policy-title"><div class="dialog-inner"><button class="dialog-close icon-button" data-close-dialog aria-label="סגירה" data-i18n-aria="close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button><p class="eyebrow" data-i18n="brandTagline">כל הטוב, בכל שבוע</p><h2 id="policy-title"></h2><div id="policy-content" class="policy-content"></div></div></dialog>
+  <noscript><p class="noscript-note">העמוד זמין ללא JavaScript. בחירת מארז ותאריכי משלוח חיים דורשים JavaScript. ההזמנות עדיין לא פתוחות.</p></noscript>
+</body>
+</html>

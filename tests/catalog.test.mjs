@@ -1,0 +1,83 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { normalizeCatalog, normalizeProduct, visibleProducts } from '../catalog-model.js';
+import { escapeHtml } from '../scripts/render-catalog.mjs';
+import { GitHubCatalog, encodeUtf8, decodeUtf8 } from '../admin/github.js';
+
+const seed = JSON.parse(await readFile(new URL('../content/products.json', import.meta.url), 'utf8'));
+const settings = { owner: 'GabiKalaora', repository: 'shoresh', branch: 'main', catalogPath: 'content/products.json' };
+const product = normalizeCatalog(seed).products[0];
+const response = data => new Response(JSON.stringify(data), { status: 200, headers: { 'Content-Type': 'application/json' } });
+
+test('Drafts are excluded from the customer catalog', () => {
+  const draft = { ...product, id: 'private-draft', published: false, image: { src: '', alt: product.title } };
+  assert.deepEqual(visibleProducts({ version: 1, products: [product, draft] }).map(item => item.id), [product.id]);
+});
+test('Catalog rejects duplicate IDs and unsafe image or payment URLs', () => {
+  assert.throws(() => normalizeCatalog({ version: 1, products: [product, product] }), /Duplicate/);
+  for (const src of ['./assets/../private.jpg', 'https://evil.example/photo.jpg', './assets/photo.svg']) {
+    assert.throws(() => normalizeProduct({ ...product, image: { ...product.image, src } }), /image/);
+  }
+  for (const paymentUrl of ['javascript:alert(1)', 'http://example.com', 'https://user:password@example.com']) {
+    assert.throws(() => normalizeProduct({ ...product, paymentUrl }), /HTTPS/);
+  }
+});
+test('Published products need a photo; drafts can be saved without one', () => {
+  assert.throws(() => normalizeProduct({ ...product, image: { src: '', alt: product.title } }), /photo/);
+  assert.equal(normalizeProduct({ ...product, published: false, image: { src: '', alt: product.title } }).published, false);
+});
+test('Hebrew catalog content survives UTF-8 encoding and is escaped in HTML', () => {
+  const text = 'דבש <script>alert("x")</script> & olive oil';
+  assert.equal(decodeUtf8(encodeUtf8(text)), text);
+  assert.ok(escapeHtml(text).includes('&lt;script&gt;'));
+  assert.ok(!escapeHtml(text).includes('<script>'));
+});
+test('Owner login rejects a different GitHub account before loading products', async () => {
+  const urls = [];
+  const client = new GitHubCatalog(settings, 'test-token', async url => { urls.push(url); return response({ login: 'different-owner' }); });
+  await assert.rejects(client.connect(), /GabiKalaora/);
+  assert.deepEqual(urls, ['https://api.github.com/user']);
+  await assert.rejects(client.saveProduct(product), /Connect/);
+});
+test('The access token only travels in a header to the selected GitHub API', async () => {
+  const calls = [];
+  const client = new GitHubCatalog(settings, 'test-token', async (url, options) => { calls.push({ url, options }); return response({ login: 'GabiKalaora' }); });
+  await client.request('/user');
+  assert.equal(calls[0].options.headers.Authorization, 'Bearer test-token');
+  assert.equal(calls[0].options.redirect, 'error');
+  assert.ok(!calls[0].url.includes('test-token'));
+  await assert.rejects(client.request('https://evil.example'), /outside/);
+  assert.equal(calls.length, 1);
+});
+async function connectedClient(snapshot, calls) {
+  const client = new GitHubCatalog(settings, 'test-token', async (url, options) => {
+    calls.push({ url, options, body: options.body ? JSON.parse(options.body) : null });
+    if (url.endsWith('/user')) return response({ login: 'GabiKalaora' });
+    if (url.endsWith('/GabiKalaora/shoresh')) return response({ permissions: { push: true } });
+    return response({ sha: 'new-sha' });
+  });
+  client.readSnapshot = async () => snapshot;
+  await client.connect(); calls.length = 0;
+  return client;
+}
+test('Saving rejects concurrent changes to the same product before writing', async () => {
+  const calls = [];
+  const changed = { ...product, price: product.price + 10 };
+  const client = await connectedClient({ head: 'head', tree: 'tree', catalog: { version: 1, products: [changed] } }, calls);
+  await assert.rejects(client.saveProduct(product, { original: product }), /edited elsewhere/);
+  assert.equal(calls.length, 0);
+});
+test('A product save preserves other products and updates the branch without force', async () => {
+  const calls = [];
+  const other = { ...product, id: 'another-product', price: 99 };
+  const client = await connectedClient({ head: 'head', tree: 'tree', catalog: { version: 1, products: [product, other] } }, calls);
+  await client.saveProduct({ ...product, price: 149 }, { original: product });
+  const blob = calls.find(call => call.url.endsWith('/git/blobs'));
+  const saved = JSON.parse(decodeUtf8(blob.body.content));
+  assert.equal(saved.products[0].price, 149);
+  assert.equal(saved.products[1].price, 99);
+  const ref = calls.find(call => call.options.method === 'PATCH');
+  assert.equal(ref.body.force, false);
+  assert.equal(calls.find(call => call.url.endsWith('/git/commits')).body.parents[0], 'head');
+});

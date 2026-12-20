@@ -1,0 +1,55 @@
+# שורש / SHORESH
+
+A fast, bilingual static storefront for weekly produce and deli packages from Mateh Yehuda, with planned delivery across Israel. Inspired by hardgraft’s quiet editorial design and Ofaimme’s local food offering. No frameworks, runtime dependencies, backend, or paid hosting requirements.
+
+## Preview
+
+Run **npm run dev** and open http://localhost:5173. Run **npm test** for scheduling and checkout checks. Run **npm run build** to create the deployable **dist/** folder. The build also syncs the Hebrew fallback HTML from translations.js and the regional settings. You can also serve the root folder with any ordinary static HTTP server; opening index.html directly as a file does not support JavaScript modules.
+
+Hebrew is the default. The English switch remembers the choice on the same browser. Packages and prices are explicitly illustrative: ₪129 for a seasonal produce box and ₪189 for a deli package. Stripe, PayPal, and Bit buttons are intentionally inactive. No order is collected or payment made.
+
+## Change the business settings
+
+Use the **owner studio** to manage product names, descriptions, prices, photos, and payment links. Product data lives in **content/products.json**. Edit **config.js** for business names, language, contact details, delivery regions, Wednesday cutoff hour, and checkout settings. Edit **translations.js** for general English and Hebrew page text. Run **npm run sync-copy** to update the Hebrew fallback and published catalog; the production build and local preview do this automatically.
+
+The current Wednesday cutoff is 20:00 in Asia/Jerusalem. Orders after the cutoff show the next Friday, including across daylight-saving changes. Dates update on the open page. The scheduling display is informational: a purely static site cannot enforce a cutoff, validate inventory, or confirm payment server-side.
+
+## Connect payment later
+
+1. Create a business account and a hosted checkout link with a provider available to your business. PayPal or a suitable business Bit setup may be practical in Israel. Verify current Stripe country eligibility before choosing it.
+2. Create a separate, fixed-price checkout link for each package. Include delivery and applicable tax in the total. Configure the provider to collect the buyer’s full name, phone number, and shipping address and send a merchant notification and customer receipt. The region selection on this page does not transfer the delivery address to the provider.
+3. Enter each public checkout URL and provider in the product’s extra fields in the owner studio. Never add private API keys to product data or static website files.
+4. Confirm actual contents, quantities, final prices, delivery coverage, food details, and cancellation terms. Change sampleMode to false and checkoutCollectsDeliveryDetails to true after verifying the checkout configuration. The main checkout button then activates for a listed region. The three small provider buttons are preview-only visual placeholders; remove any provider you do not actually accept.
+5. Test each provider using its test mode before sharing the live purchase link. Manage weekly order cutoffs and delivery dates with provider settings and your merchant order list. A previously copied checkout URL can bypass this page; the static page is not the authority on payment or inventory.
+
+Payment-processing fees are separate from free website hosting. No subscriptions are created by this site.
+
+## Free public hosting
+
+**Recommended for the actual shop: Cloudflare Pages.** Its free plan provides a public HTTPS address ending in pages.dev. Create a Pages project, connect the GitHub repository, use build command **npm run build** and output directory **dist**, or upload the contents of dist through Pages Direct Upload. No paid domain is required. Creating the hosting account and accepting its terms are owner steps.
+
+**GitHub Pages: preview only.** GitHub says Pages is not intended or allowed as free hosting for an online business, e-commerce site, or a site primarily facilitating commercial transactions. See [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). The included manual GitHub Pages workflow is for this inactive design preview. Use Cloudflare Pages for the production purchasing site rather than assuming an external payment link removes GitHub’s restriction.
+
+The inactive preview deploys automatically when the main branch changes, including when the owner studio saves a product. GitHub Pages must be configured to use GitHub Actions. The “Publish design preview” workflow can also be run manually. It refuses to deploy when sample mode is off. Static assets use relative paths, so the preview works under a repository URL.
+
+## Before advertising the purchase link
+
+Replace sample packages and prices with real offers and photos; connect checkout; add a public business contact and accurate consumer terms; verify mobile and keyboard use; publish the live purchasing site to a suitable host. Add an absolute social-preview image URL and canonical URL once the public address is known.
+
+## Nationwide collection
+
+The delivery regions are planning examples covering Jerusalem and the Judean Hills, Central Israel, the Sharon, the North, and the South. Confirm towns, arrival times, and fees before opening orders. The expanded sample collection includes apiary honey (₪45), olive oil (₪65), and wine (₪89). All products and payments remain in preview mode. Wine is presented for adults aged 18 and above.
+
+## Owner studio — manage from any computer
+
+Open **/admin/** on the published SHORESH site. There is no customer-facing management link. The login page is public, while the product editor is hidden until the studio verifies the GabiKalaora GitHub identity and repository access. GitHub enforces every write permission; this is not a hidden front-end password.
+
+Create a **fine-grained personal access token** in [GitHub settings](https://github.com/settings/personal-access-tokens/new). Choose GabiKalaora as resource owner, select only the **shoresh** repository, and grant **Contents: read and write**. Paste it into the studio. The token stays in memory in that browser tab and is sent only in an Authorization header to api.github.com. It is never stored in GitHub files or browser storage. Refreshing or closing the tab disconnects it. Do not paste a token into chat or share it with customers.
+
+Select an existing product to edit it, or choose **Add product**. Upload a JPEG, PNG, or WebP image; the studio resizes it to a maximum edge of 1400 pixels and converts it to WebP. Add the Hebrew name and optional English translation, description, price, and collection. Extra fields include image labels, sizes, accessibility descriptions, and an optional hosted payment link.
+
+**Save as draft** keeps the product off the storefront. **Publish product** or **Update published product** saves the catalog and photo to GitHub in one commit and triggers an automatic site build. A save preserves unrelated product changes and refuses to overwrite another computer’s edits to the same product. Publishing does not turn on checkout while sample mode remains true.
+
+Drafts are excluded from the deployed site and published catalog. This repository is public, so draft source data and uploaded photos can still be read on GitHub. Do not use product fields for confidential information. Protect the GitHub account and keep repository write access restricted to trusted owners.
+
+The studio uses GitHub’s API directly; no paid CMS, database, or authentication server is required. Its repository and branch are configured in **admin/settings.json**. Product images and HTML fallback copy come from the same catalog, so future products need no HTML or JavaScript edits.

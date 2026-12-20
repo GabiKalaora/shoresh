@@ -1,0 +1,132 @@
+/* Softer typography and rounded surfaces for the SHORESH storefront. */
+:root {
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Heebo', Arial, sans-serif;
+  --green: #2c4437;
+  --muted: #626c60;
+  --orange: #ad6044;
+  --paper: #fffdf8;
+  --sage: #ebeee3;
+  --line: #dde2d5;
+}
+
+body { font-weight: 400; }
+h1, h2, h3, .brand, .box-options strong {
+  font-family: var(--serif);
+  font-weight: 400;
+}
+h1 { font-size: clamp(62px, 6.3vw, 94px); line-height: 1.02; letter-spacing: -.035em; }
+h2 { letter-spacing: -.025em; line-height: 1.12; }
+h3 { letter-spacing: -.015em; }
+.brand { font-weight: 400; letter-spacing: -.045em; font-size: 58px; }
+.brand-tagline { font-family: var(--sans); letter-spacing: 1.7px; }
+.eyebrow { font-weight: 500; }
+.hero { padding: 0 3% 24px; gap: 20px; }
+.hero-copy { padding-top: 64px; }
+.hero-visual { border-radius: 36px; }
+.hero-description { font-size: 14px; line-height: 1.95; }
+.button, .header-order { border-radius: 999px; font-weight: 500; }
+.button { min-height: 52px; padding-inline: 25px; }
+.button-orange { box-shadow: 0 5px 16px #ad604412; }
+.button-orange:hover { background: #97553e; }
+.button-green:hover { background: #3b5745; }
+.header-order { padding-inline: 19px; border-color: #aab5a0; }
+.language-switch, .mobile-menu-toggle, .dialog-close { border-radius: 50%; }
+.photo-caption { border-radius: 999px; background: #fffdf8ec; }
+.product-card {
+  border-radius: 26px;
+  background: var(--paper);
+  border: 1px solid #dde2d580;
+  padding: 10px 10px 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 6px 24px #2c443704;
+}
+.product-image { border-radius: 18px; }
+.product-label, .story-image-label, .sample-badge { border-radius: 999px; }
+.product-label { padding-inline: 15px; }
+.product-info { padding: 23px 14px 24px; display: flex; flex-direction: column; flex: 1; }
+.product-info > p { font-size: 13px; line-height: 1.95; }
+.product-footer { margin-top: auto; }
+.pantry-card .product-info { padding: 23px 13px 24px; }
+.pantry-card .product-title-row h3 { font-size: 25px; }
+.pantry-card .product-info > p { font-size: 13px; }
+.story-section { margin: 0 3%; border-radius: 36px; overflow: hidden; }
+.how-section { margin-top: 25px; }
+.nationwide-delivery {
+  border-radius: 36px;
+  background: linear-gradient(140deg, #304b3b, #273e31);
+  box-shadow: 0 18px 55px #2c443709;
+}
+.delivery-map-panel { border-radius: 28px; border-color: #b8c7a838; background: #edf2df04; }
+.nationwide-delivery .delivery-areas > span { border-radius: 999px; padding: 10px 16px; background: #fffdf807; border-color: #a5b69580; }
+.map-land { stroke-opacity: .65; }
+.map-caption { font-family: var(--serif); font-size: 27px; font-weight: 400; }
+.map-footnote { color: #b0bda3; }
+.closing-section { margin: 0 3%; border-radius: 36px; }
+dialog { border-radius: 28px; border: 1px solid #e1e5d7; box-shadow: 0 25px 90px #182d2140; }
+.box-options > label { border-radius: 16px; border-color: #d9dfd0; }
+.box-options > label:has(input:checked) { border-color: #85987a; }
+select { border-radius: 14px; border-color: #aab69e; }
+.order-message { border-radius: 16px; }
+.payment-buttons button { border-radius: 13px; }
+.skip-link { border-radius: 14px; }
+
+html[dir=rtl] h1, html[dir=rtl] h2, html[dir=rtl] h3,
+html[dir=rtl] .brand, html[dir=rtl] .box-options strong,
+html[dir=rtl] .map-caption {
+  font-family: var(--sans);
+  font-weight: 300;
+}
+html[dir=rtl] h1 { font-size: clamp(54px, 5.4vw, 82px); line-height: 1.2; letter-spacing: -.035em; }
+html[dir=rtl] h2 { letter-spacing: -.025em; line-height: 1.25; }
+html[dir=rtl] h3 { letter-spacing: -.018em; }
+html[dir=rtl] .brand { font-size: 52px; font-weight: 400; letter-spacing: -.055em; }
+html[dir=rtl] .brand-tagline { font-weight: 400; letter-spacing: .6px; }
+html[dir=rtl] .product-title-row h3,
+html[dir=rtl] .pantry-card .product-title-row h3 { font-size: 25px; font-weight: 400; }
+html[dir=rtl] .hero-description { font-size: 15px; line-height: 1.95; }
+html[dir=rtl] .box-options strong { font-weight: 400; }
+html[dir=rtl] .map-caption { font-size: 24px; letter-spacing: -.02em; }
+.nationwide-delivery .delivery-copy h2 { font-weight: 300; }
+
+@media (max-width: 1150px) {
+  h1 { font-size: 74px; }
+  .brand { font-size: 52px; }
+  .hero-copy { padding-top: 54px; }
+}
+@media (max-width: 850px) {
+  h1 { font-size: 61px; }
+  html[dir=rtl] h1 { font-size: 54px; }
+  .brand { font-size: 48px; }
+  html[dir=rtl] .brand { font-size: 46px; }
+  html[dir=rtl] .hero-description { font-size: 14px; }
+  .hero { gap: 14px; padding-inline: 2%; }
+  .hero-visual, .story-section, .nationwide-delivery, .closing-section { border-radius: 28px; }
+  .pantry-card .product-info { padding-inline: 8px; }
+  html[dir=rtl] .pantry-card .product-title-row h3 { font-size: 22px; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 0 0 18px; gap: 0; }
+  .hero-copy { padding: 37px 7% 31px; }
+  .hero-visual { margin: 0 4%; height: 400px; }
+  .hero h1 { font-size: clamp(60px, 15.5vw, 78px); line-height: 1.02; letter-spacing: -.035em; }
+  html[dir=rtl] .hero h1 { font-size: clamp(47px, 12.5vw, 66px); line-height: 1.2; letter-spacing: -.035em; }
+  .brand { font-size: 44px; }
+  html[dir=rtl] .brand { font-size: 40px; }
+  .hero .button { border-radius: 999px; padding-inline: 22px; }
+  .photo-caption { padding: 13px 15px; inset-inline: 13px; font-size: 9px; }
+  .product-card { border-radius: 24px; padding: 8px 8px 0; }
+  .product-image { border-radius: 17px; }
+  .product-info, .pantry-card .product-info { padding: 21px 12px 22px; }
+  .product-label { padding-inline: 13px; }
+  .story-section, .closing-section { margin-inline: 4%; }
+  .story-section, .nationwide-delivery, .closing-section { border-radius: 28px; }
+  .delivery-map-panel { border-radius: 23px; }
+  .nationwide-delivery .delivery-areas > span { padding: 9px 12px; }
+  html[dir=rtl] .product-title-row h3,
+  html[dir=rtl] .pantry-card .product-title-row h3 { font-size: 25px; }
+  .dialog-inner { padding-inline: 22px; }
+  html[dir=rtl] .map-caption { font-size: 22px; }
+}
