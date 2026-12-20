@@ -11,6 +11,7 @@ export const encodeUtf8 = value => {
 export class GitHubCatalog {
   #token;
   #connected = false;
+  #author = null;
   constructor(settings, token, fetcher = fetch) {
     if (!/^[a-zA-Z0-9-]+$/.test(settings.owner) || !/^[a-zA-Z0-9._-]+$/.test(settings.repository)
       || settings.branch !== 'main' || settings.catalogPath !== 'content/products.json') throw new Error('Invalid studio settings');
@@ -19,7 +20,7 @@ export class GitHubCatalog {
     this.fetcher = fetcher;
     this.#token = token;
   }
-  disconnect() { this.#token = ''; this.#connected = false; }
+  disconnect() { this.#token = ''; this.#connected = false; this.#author = null; }
   async request(path, method = 'GET', body) {
     if (!this.#token) throw new Error('Connect to GitHub first');
     if (path !== '/user' && path !== this.base && !path.startsWith(this.base + '/')) throw new Error('Request outside the selected repository');
@@ -47,6 +48,7 @@ export class GitHubCatalog {
     const repo = await this.request(this.base);
     if (repo.permissions?.push === false) throw new Error('This account cannot edit the SHORESH repository.');
     const snapshot = await this.readSnapshot();
+    if (Number.isSafeInteger(user.id)) this.#author = { name: user.login, email: user.id + '+' + user.login + '@users.noreply.github.com' };
     this.#connected = true;
     return { login: user.login, snapshot };
   }
@@ -91,6 +93,7 @@ export class GitHubCatalog {
     const commit = await this.request(this.base + '/git/commits', 'POST', {
       message: (existing ? 'Update product: ' : 'Add product: ') + (product.title.en || product.title.he).replace(/[\r\n]/g, ' '),
       tree: tree.sha, parents: [snapshot.head],
+      ...(this.#author ? { author: this.#author, committer: this.#author } : {}),
     });
     await this.request(this.base + '/git/refs/heads/main', 'PATCH', { sha: commit.sha, force: false });
     return { catalog: next, product, commit: commit.sha };

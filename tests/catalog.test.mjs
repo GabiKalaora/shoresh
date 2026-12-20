@@ -53,7 +53,7 @@ test('The access token only travels in a header to the selected GitHub API', asy
 async function connectedClient(snapshot, calls) {
   const client = new GitHubCatalog(settings, 'test-token', async (url, options) => {
     calls.push({ url, options, body: options.body ? JSON.parse(options.body) : null });
-    if (url.endsWith('/user')) return response({ login: 'GabiKalaora' });
+    if (url.endsWith('/user')) return response({ login: 'GabiKalaora', id: 123 });
     if (url.endsWith('/GabiKalaora/shoresh')) return response({ permissions: { push: true } });
     return response({ sha: 'new-sha' });
   });
@@ -80,4 +80,5 @@ test('A product save preserves other products and updates the branch without for
   const ref = calls.find(call => call.options.method === 'PATCH');
   assert.equal(ref.body.force, false);
   assert.equal(calls.find(call => call.url.endsWith('/git/commits')).body.parents[0], 'head');
+  assert.equal(calls.find(call => call.url.endsWith('/git/commits')).body.author.email, '123+GabiKalaora@users.noreply.github.com');
 });
