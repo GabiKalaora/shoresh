@@ -1,13 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import { normalizeCatalog, normalizeProduct, visibleProducts } from '../catalog-model.js';
 import { escapeHtml } from '../scripts/render-catalog.mjs';
 import { GitHubCatalog, encodeUtf8, decodeUtf8 } from '../admin/github.js';
 
-const seed = JSON.parse(await readFile(new URL('../content/products.json', import.meta.url), 'utf8'));
 const settings = { owner: 'GabiKalaora', repository: 'shoresh', branch: 'main', catalogPath: 'content/products.json' };
-const product = normalizeCatalog(seed).products[0];
+const product = normalizeProduct({
+  id: 'produce', group: 'boxes', title: { he: 'מארז תוצרת', en: 'Produce box' },
+  description: { he: 'תוצרת עונתית', en: 'Seasonal produce' },
+  label: { he: 'טרי', en: 'Fresh' }, details: { he: 'מארז שבועי', en: 'Weekly box' },
+  image: { src: './assets/vegetables.webp', alt: { he: 'ירקות טריים', en: 'Fresh vegetables' } },
+  price: 129, paymentUrl: '', provider: 'PayPal', published: true,
+});
 const response = data => new Response(JSON.stringify(data), { status: 200, headers: { 'Content-Type': 'application/json' } });
 
 test('Drafts are excluded from the customer catalog', () => {
