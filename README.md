@@ -1,5 +1,7 @@
 # שורש / SHORESH
 
+This checkout is the **waitlist review version**, not the live main branch. See [REVIEW_WAITLIST.md](REVIEW_WAITLIST.md) for the before/after comparison and [WAITLIST_SETUP.md](WAITLIST_SETUP.md) for private capture setup. The review has email-first customer interest and producer-pilot forms; real submissions remain disabled until separate private storage, anti-abuse and email services are configured. It does not enable ordering or payment.
+
 Public storefront: **https://shoresh-israel.pages.dev/**. Owner studio: **https://shoresh-israel.pages.dev/admin/**. Cloudflare Pages is connected to GabiKalaora/shoresh and automatically builds the main branch. Legacy GitHub Pages links redirect to this branded address; localhost previews remain local.
 
 The market now has independent category pages and one shared cart. Examples: [Cheese](https://shoresh-israel.pages.dev/categories/cheese/), [Baskets & Boxes](https://shoresh-israel.pages.dev/categories/baskets-boxes/), [All products](https://shoresh-israel.pages.dev/shop/) and [Cart](https://shoresh-israel.pages.dev/cart/). Category pages include all published products in their category, with product-type and maker filters and search. The homepage focuses on category navigation and the Friday Box; product cards are shown on category pages and the all-products page.

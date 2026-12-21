@@ -392,7 +392,7 @@ test('Confirmation and unsubscribe GETs have accessible bilingual forms and NEVE
     assert.equal(response.status, 200); assert.ok(html.includes('method="post"')); assert.ok(html.includes('<label for="token">'));
     assert.ok(html.includes('lang="he"')); assert.ok(html.includes('location.hash')); assert.ok(html.includes('history.replaceState'));
     assert.ok(!html.includes(token)); assert.ok(!html.includes('fetch(')); assert.ok(!html.includes('.submit('));
-    assert.equal(response.headers.get('referrer-policy'), 'no-referrer'); assert.equal(response.headers.get('cache-control'), 'no-store');
+    assert.equal(response.headers.get('referrer-policy'), 'strict-origin'); assert.equal(response.headers.get('cache-control'), 'no-store');
     assert.ok(response.headers.get('content-security-policy').includes("frame-ancestors 'none'"));
   }
   assert.equal(f.db.calls.length, count); assert.equal(f.rows()[0].state, 'pending');

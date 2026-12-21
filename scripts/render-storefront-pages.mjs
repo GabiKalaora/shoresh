@@ -34,10 +34,13 @@ export async function writeStorefrontPages() {
     const canonical=storeConfig.publicOrigin+'/'+path;
     html=html.replace(/<meta name="description"[^>]*>/,'<meta name="description" content="'+e(category.he+' — השוק המקומי של שורש. '+(category.description?.he||hebrew.categoryPageIntro))+'">');
     html=html.replace(/<meta property="og:title"[^>]*>/,'<meta property="og:title" content="'+e(category.he+' — שורש / SHORESH')+'">');
-    html=html.replace('</head>','<link rel="canonical" href="'+canonical+'">\n<meta property="og:url" content="'+canonical+'">\n</head>');
+    html=html.replace('</head>',(storeConfig.interest?.reviewMode?'<meta name="robots" content="noindex,nofollow">':'<link rel="canonical" href="'+canonical+'">\n<meta property="og:url" content="'+canonical+'">')+'\n</head>');
     const folder=new URL(path,generated);await mkdir(folder,{recursive:true});await writeFile(new URL('index.html',folder),html);
   }
   let cart=source.replace(/<main id="main">[\s\S]*?<\/main>/,()=>cartMain());
+  cart=cart.replace(/<button\b[^>]*id="checkout-button"[\s\S]*?<\/button>/,'<button type="button" id="interest-cart-button" class="button button-green" data-interest="customer" data-i18n="interestOpen">'+label('interestOpen')+'</button>');
+  cart=cart.replace(/<div class="payment-preview">[\s\S]*?<\/div><\/div>/,'');
   cart=cart.replace('<body data-page="home">','<body data-page="cart">').replace('<head>','<head>\n<base href="../">\n<meta name="robots" content="noindex,follow">').replace('href="#main"','href="./cart/#main"').replace(/<title>[\s\S]*?<\/title>/,'<title>'+label('cartTitle')+' — שורש / SHORESH</title>');
+  if(storeConfig.interest?.reviewMode)cart=cart.replace('noindex,follow','noindex,nofollow');
   const folder=new URL('cart/',generated);await mkdir(folder,{recursive:true});await writeFile(new URL('index.html',folder),cart);
 }

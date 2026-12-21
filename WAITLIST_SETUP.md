@@ -16,7 +16,7 @@ tags:
 
 This backend captures email-first customer interest and producer inquiries. It does not place orders, collect payment, send SMS, or send scheduled/bulk availability notifications. Only explicit email confirmation activates an interest. All database access is private through Pages Functions; there is no public lead, count, export, or administration endpoint.
 
-The implementation branch is `review-waitlist-api`. Integrate its commit into the separate UI/config review worktree, not main. The UI workstream must include `waitlist-model.js` in the static build and attach the Pages Functions directory from the repository root. Share a Cloudflare **review branch** deployment before any merge. This backend work does not deploy, push, create resources, or change production/main.
+The integrated review branch is `review-waitlist`; backend development was isolated on `review-waitlist-api`. The static build includes `waitlist-model.js`, and Pages Functions are attached from the repository root. Share the Cloudflare **review branch** deployment before any merge. Main and production remain unchanged.
 
 Preview capture defaults to disabled: absent `CAPTURE_ENABLED`, `false`, or any value other than the literal string `true` disables capture. A disabled preview can still show the interest UI but must truthfully explain that it cannot save or send requests. Do not bind a production database or production email credentials to a review deployment. Preview deployments must never inherit production capture settings implicitly.
 
@@ -108,7 +108,7 @@ For producer inquiries use `kind: 'producer'`, `boxId: 'any'`, required `busines
 | `storage_unavailable` | 503 | D1 read/write failure; no provider call after failed storage |
 | `email_unavailable` | 202 with `ok: true` | Pending row genuinely saved, but provider acceptance could not be verified |
 
-Error responses otherwise use `{ok: false, error}`. No response reveals whether an email already exists or the current subscription state. Unsupported methods return `Allow: GET, POST`. All API responses are `no-store`, `no-referrer`, `nosniff`, and `noindex`; forms also have restrictive CSP and cannot be framed. Only explicit POST changes confirmation/subscription state, including for email scanners. Action forms provide manual code entry if JavaScript is unavailable.
+Error responses otherwise use `{ok: false, error}`. No response reveals whether an email already exists or the current subscription state. Unsupported methods return `Allow: GET, POST`. API responses are `no-store`, `no-referrer`, `nosniff`, and `noindex`; action forms use `strict-origin` so native POSTs retain their origin without disclosing paths or tokens. Forms also have restrictive CSP and cannot be framed. Only explicit POST changes confirmation/subscription state, including for email scanners. Action forms provide manual code entry if JavaScript is unavailable.
 
 ## Data, Deduplication, and Abuse Limits
 

@@ -117,6 +117,7 @@ function actionPage(action, completed = false) {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SHORESH - ${title}</title></head>
     <body><main><h1>${title}</h1><h2 lang="he" dir="rtl">${heTitle}</h2>${completed ? `<p role="status">${message}</p><p lang="he" dir="rtl">${heMessage}</p>` : form}<p><a href="/">SHORESH</a></p></main></body></html>`;
   return new Response(html, { headers: { ...securityHeaders, 'Content-Type': 'text/html; charset=utf-8',
+    'Referrer-Policy': 'strict-origin',
     'Content-Security-Policy': `default-src 'none'; script-src 'nonce-${nonce}'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'` } });
 }
 

@@ -6,6 +6,7 @@ export const storeConfig = {
   publicOrigin: 'https://shoresh-israel.pages.dev',
   defaultLanguage: 'he',
   sampleMode: true, // Packages and prices are illustrative until you confirm them.
+  interest: { enabled: true, reviewMode: true, endpoint: './api/waitlist' },
   timeZone: 'Asia/Jerusalem',
   orderCutoffHour: 20, // Wednesday at 20:00, Jerusalem time.
   deliveryWindow: { en: 'Sunday–Friday', he: 'ראשון–שישי' },

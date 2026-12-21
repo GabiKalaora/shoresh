@@ -3,7 +3,7 @@ import { storeConfig } from '../config.js';
 import { isCheckoutReady } from '../schedule.js';
 import { syncFallbackCopy } from './sync-copy.mjs';
 await syncFallbackCopy();
-const files = ['index.html', 'styles.css', 'theme.css', 'font.css', 'app.js', 'market.js', 'cart-model.js', 'branded-url.js', 'catalog-data.js', 'catalog-model.js', 'config.js', 'schedule.js', 'translations.js'];
+const files = ['index.html', 'styles.css', 'theme.css', 'font.css', 'app.js', 'interest.js', 'waitlist-model.js', 'market.js', 'cart-model.js', 'branded-url.js', 'catalog-data.js', 'catalog-model.js', 'config.js', 'schedule.js', 'translations.js'];
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
 for (const file of files) await copyFile(file, 'dist/' + file);
@@ -17,7 +17,7 @@ if (storeConfig.publicOrigin) {
   if (origin.protocol !== 'https:' || origin.username || origin.password) throw new Error('Use a public HTTPS storefront URL');
   const canonical = origin.origin + '/';
   const html = await readFile('dist/index.html', 'utf8');
-  const metadata = '<link rel="canonical" href="' + canonical + '">\n  <meta property="og:url" content="' + canonical + '">';
+  const metadata = storeConfig.interest?.reviewMode ? '<meta name="robots" content="noindex,nofollow">' : '<link rel="canonical" href="' + canonical + '">\n  <meta property="og:url" content="' + canonical + '">';
   await writeFile('dist/index.html', html.replace('</head>', metadata + '\n</head>'));
 }
 console.log('Static site built in dist/ — no runtime dependencies.');

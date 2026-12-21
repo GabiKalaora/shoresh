@@ -5,6 +5,7 @@ import { getDeliverySchedule } from './schedule.js';
 import { categories, producers, categoryPath } from './market.js';
 import { CART_KEY, normalizeCart, addCartItem, updateCartItem, cartSummary, cartDeliveryDates } from './cart-model.js';
 import { english, dynamicEnglish, hebrew } from './translations.js';
+import { initInterest } from './interest.js';
 Object.assign(english, dynamicEnglish);
 const redirect = getBrandedUrl(window.location,storeConfig.publicOrigin);
 if (redirect) window.location.replace(redirect);
@@ -83,7 +84,12 @@ function renderCart() {
   }));
   $('cart-empty').hidden=summary.lines.length>0;$('cart-layout').hidden=!summary.lines.length;
   text('cart-page-count',t('cartItemCount',{count:summary.count}));text('cart-subtotal',money(summary.subtotal));
-  renderDates();$('checkout-button').disabled=true;
+  renderDates();
+  const interestButton=$('interest-cart-button');
+  if(interestButton){
+    interestButton.dataset.interestBox=summary.lines.find(line=>line.id==='friday-box')?.id||summary.lines.find(line=>line.product.group==='boxes')?.id||'any';
+    interestButton.dataset.interestArea=storeConfig.deliveryCities.find(city=>city.id===cart.cityId)?.[language]||'';
+  }
   if(restore){
     const controls=[...$('cart-items').querySelectorAll('[data-cart-action]')];
     const target=controls.find(el=>el.dataset.cartAction===restore.action&&el.dataset.cartId===restore.id&&!el.disabled)||controls.find(el=>el.dataset.cartAction==='quantity'&&el.dataset.cartId===restore.id)||controls.find(el=>el.dataset.cartAction==='remove')||$('cart-empty').querySelector('a');
@@ -122,6 +128,7 @@ function renderModal() {
   const quantity=Number($('order-quantity').value);
   text('order-product-title',product.title[language]);text('order-product-description',product.description[language]);text('order-product-details',product.details[language]);
   $('order-image').src=product.image.src;$('order-image').alt=product.image.alt[language];$('order-image').hidden=false;
+  if($('interest-product-button'))$('interest-product-button').dataset.interestBox=product.group==='boxes'?product.id:'any';
   text('order-total',money(Number.isFinite(product.price)?product.price*quantity:null));
   $('modal-add-button').disabled=!$('order-quantity').validity.valid||!Number.isInteger(quantity);
 }
@@ -168,7 +175,7 @@ function renderLanguage() {
   document.querySelectorAll('.payment-buttons button').forEach(el=>{el.setAttribute('aria-label',t('paymentNotConnected',{provider:el.textContent}));});
   const title=document.body.dataset.page==='cart'?t('cartTitle'):document.body.dataset.page==='category'?(pageCategory==='all'?t('categoryAllTitle'):categories.find(item=>item.id===pageCategory)?.[language]):t('siteTitle');
   document.title=title+' — '+storeConfig.brandHebrew+' / SHORESH';
-  renderCatalogControls();renderCart();renderModal();renderHomeSchedule();renderPolicy();
+  renderCatalogControls();renderCart();renderModal();renderHomeSchedule();renderPolicy();interest?.render();
 }
 document.querySelector('.language-switch').addEventListener('click',()=>{language=language==='he'?'en':'he';try{localStorage.setItem('shoresh-language',language);}catch{}renderLanguage();});
 document.addEventListener('click',event=>{
@@ -202,7 +209,7 @@ document.querySelectorAll('dialog').forEach(dialog=>{
     if(event.shiftKey&&(document.activeElement===first||outside)){event.preventDefault();last.focus();}
     else if(!event.shiftKey&&(document.activeElement===last||outside)){event.preventDefault();first.focus();}
   });
-  dialog.addEventListener('close',()=>document.body.classList.remove('dialog-open'));
+  dialog.addEventListener('close',()=>document.body.classList.toggle('dialog-open',Boolean(document.querySelector('dialog[open]'))));
   dialog.addEventListener('click',event=>{const bounds=dialog.getBoundingClientRect();if(event.target===dialog&&(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom))dialog.close();});
 });
 document.querySelectorAll('[data-policy]').forEach(button=>button.addEventListener('click',()=>{activePolicy=button.dataset.policy;renderPolicy();$('policy-dialog').showModal();document.body.classList.add('dialog-open');}));
@@ -211,4 +218,5 @@ function closeMenu(){menu.hidden=true;toggle.setAttribute('aria-expanded','false
 toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden));});
 menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();});
 function refresh(){renderHomeSchedule();if(reconcileDate()){saveCart();renderCart();text('cart-status',t('cartDateChanged'));}else if($('cart-items'))renderDates();}
+const interest=initInterest({t,getLanguage:()=>language});
 text('year',new Date().getFullYear());if(reconcileDate())saveCart();renderLanguage();setInterval(refresh,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
