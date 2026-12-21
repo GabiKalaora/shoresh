@@ -1,0 +1,33 @@
+// Public directory references. These businesses are research examples, not confirmed SHORESH partners.
+export const categories = [
+  { id: 'all', he: 'הכול', en: 'All' },
+  { id: 'boxes', he: 'מארזים', en: 'Boxes & Deli' },
+  { id: 'produce', he: 'מהשדה', en: 'Produce' },
+  { id: 'cheese', he: 'גבינות', en: 'Cheese' },
+  { id: 'bread', he: 'לחמים', en: 'Bread' },
+  { id: 'honey', he: 'דבש', en: 'Honey' },
+  { id: 'oliveOil', he: 'שמן זית', en: 'Olive Oil' },
+  { id: 'wine', he: 'יינות', en: 'Wine' },
+  { id: 'pantry', he: 'למזווה', en: 'Pantry' },
+];
+export const producers = [
+  { id: 'havivian', name: { he: 'משק חביביאן', en: 'Havivian Farm' }, location: { he: 'נחם', en: 'Naham' }, type: { he: 'מהשדה', en: 'Seasonal produce' }, description: { he: 'משק משפחתי המגדל ירקות עונתיים ומפעיל שוק מקומי לצד השדות.', en: 'A family farm growing seasonal vegetables, with a local market beside the fields.' }, source: 'https://tour-yehuda.org.il/business/628/' },
+  { id: 'iza', name: { he: 'עיזה פזיזה', en: 'Iza Pziza Dairy' }, location: { he: 'טל שחר', en: 'Tal Shahar' }, type: { he: 'מהמחלבה', en: 'Goat dairy' }, description: { he: 'מחלבת בוטיק משפחתית עם גבינות עיזים טריות ובשלות, מעדנייה ומרכז מבקרים.', en: 'A family boutique dairy making fresh and matured goat cheeses, with a deli and visitor centre.' }, source: 'https://tour-yehuda.org.il/business/681/' },
+  { id: 'ishlechem', name: { he: 'אישלחם', en: 'Ishlechem Bakery' }, location: { he: 'תעוז', en: 'Taoz' }, type: { he: 'מהמאפייה', en: 'Sourdough bakery' }, description: { he: 'מאפיית בוטיק המתמחה בלחמי מחמצת, ובהם כוסמין, שיפון ולחמים כפריים.', en: 'A boutique bakery specialising in sourdough, including spelt, rye and rustic loaves.' }, source: 'https://tour-yehuda.org.il/business/990/' },
+  { id: 'mashroom', name: { he: 'מאשרום', en: 'Mashroom Farm' }, location: { he: 'צפרירים', en: 'Tzafririm' }, type: { he: 'פטריות גורמה', en: 'Gourmet mushrooms' }, description: { he: 'חווה לגידול פטריות גורמה למאכל, עם מארזים טריים וערכות לגידול ביתי.', en: 'A gourmet mushroom farm offering fresh mushroom packs and home-growing kits.' }, source: 'https://tour-yehuda.org.il/business/מאשרום-חווה-לגידול-פטריות-גורמה-ומרפא/' },
+  { id: 'bodida', name: { he: 'בודידה', en: 'Bodida Olive Press' }, location: { he: 'לוזית', en: 'Luzit' }, type: { he: 'מבית הבד', en: 'Olive press' }, description: { he: 'בית בד בעמק האלה המייצר שמן מזיתים הגדלים באדמות לוזית, ובהם זן נאבאלי.', en: 'An Elah Valley olive press making oil from olives grown around Luzit, including Nabali olives.' }, source: 'https://tour-yehuda.org.il/business/736/' },
+  { id: 'agur', name: { he: 'יקב עגור', en: 'Agur Winery' }, location: { he: 'עגור', en: 'Agur' }, type: { he: 'מהכרם', en: 'Judean wine' }, description: { he: 'יקב מקומי המייצר יינות מכרמים בהרי ובעמקי יהודה, עם דגש על הביטוי של המקום.', en: 'A local winery making wines from the hills and valleys of Judea, with an emphasis on the character of the region.' }, source: 'https://tour-yehuda.org.il/business/103/' },
+  { id: 'ikar', name: { he: 'איכר הארץ', en: 'Ikar Haaretz Deli' }, location: { he: 'בית נקופה', en: 'Beit Nekofa' }, type: { he: 'מהמעדנייה', en: 'Regional deli' }, description: { he: 'מעדניית בוטיק עם ירקות, פירות, גבינות, מאפים ומבחר טעמים אזוריים.', en: 'A boutique deli with vegetables, fruit, cheeses, baked goods and regional flavours.' }, source: 'https://tour-yehuda.org.il/business/1030/' },
+];
+export const deliveryCities = [
+  { id: 'jerusalem', region: 'jerusalem', he: 'ירושלים', en: 'Jerusalem' },
+  { id: 'beit-shemesh', region: 'jerusalem', he: 'בית שמש', en: 'Beit Shemesh' },
+  { id: 'modiin', region: 'center', he: 'מודיעין', en: 'Modiin' },
+  { id: 'tel-aviv', region: 'center', he: 'תל אביב–יפו', en: 'Tel Aviv–Yafo' },
+  { id: 'ramat-gan', region: 'center', he: 'רמת גן', en: 'Ramat Gan' },
+  { id: 'rishon', region: 'center', he: 'ראשון לציון', en: 'Rishon LeZion' },
+  { id: 'petah-tikva', region: 'center', he: 'פתח תקווה', en: 'Petah Tikva' },
+  { id: 'netanya', region: 'sharon', he: 'נתניה', en: 'Netanya' },
+  { id: 'haifa', region: 'north', he: 'חיפה', en: 'Haifa' },
+  { id: 'beer-sheva', region: 'south', he: 'באר שבע', en: 'Beer Sheva' },
+].map(city => ({ ...city, days: [0, 1, 2, 3, 4, 5] }));

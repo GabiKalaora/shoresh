@@ -1,3 +1,4 @@
+import { deliveryCities } from './market.js';
 // Public storefront settings. Never put API keys, passwords, or customer data here.
 export const storeConfig = {
   brand: 'shoresh',
@@ -7,7 +8,11 @@ export const storeConfig = {
   sampleMode: true, // Packages and prices are illustrative until you confirm them.
   timeZone: 'Asia/Jerusalem',
   orderCutoffHour: 20, // Wednesday at 20:00, Jerusalem time.
-  deliveryWindow: { en: 'Friday morning', he: 'ביום שישי בבוקר' },
+  deliveryWindow: { en: 'Sunday–Friday', he: 'ראשון–שישי' },
+  deliveryCities, // Illustrative city routes for the farm-owner presentation.
+  deliveryLeadDays: 2, // Preparation days, excluding Saturday.
+  deliveryHorizonDays: 21,
+  deliveryPausedDates: [], // YYYY-MM-DD dates in Israel time; add holidays or paused routes here.
   // The payment provider must collect name, telephone, and full delivery address.
   // Set this to true only after configuring and verifying those checkout fields.
   checkoutCollectsDeliveryDetails: false,

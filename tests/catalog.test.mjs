@@ -18,6 +18,13 @@ test('Drafts are excluded from the customer catalog', () => {
   const draft = { ...product, id: 'private-draft', published: false, image: { src: '', alt: product.title } };
   assert.deepEqual(visibleProducts({ version: 1, products: [product, draft] }).map(item => item.id), [product.id]);
 });
+test('Category, producer and delivery metadata survive owner catalog updates', () => {
+  const enriched = normalizeProduct({ ...product, category: 'bread', producerId: 'ishlechem', fulfillment: 'friday' });
+  assert.equal(enriched.category, 'bread'); assert.equal(enriched.producerId, 'ishlechem'); assert.equal(enriched.fulfillment, 'friday');
+  assert.throws(() => normalizeProduct({ ...product, category: 'unknown' }), /category/);
+  assert.throws(() => normalizeProduct({ ...product, fulfillment: 'saturday' }), /schedule/);
+  assert.throws(() => normalizeProduct({ ...product, producerId: '<script>' }), /producer/);
+});
 test('Catalog rejects duplicate IDs and unsafe image or payment URLs', () => {
   assert.throws(() => normalizeCatalog({ version: 1, products: [product, product] }), /Duplicate/);
   for (const src of ['./assets/../private.jpg', 'https://evil.example/photo.jpg', './assets/photo.svg']) {

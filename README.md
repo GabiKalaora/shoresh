@@ -2,26 +2,26 @@
 
 Public storefront: **https://shoresh-israel.pages.dev/**. Owner studio: **https://shoresh-israel.pages.dev/admin/**. Cloudflare Pages is connected to GabiKalaora/shoresh and automatically builds the main branch. Legacy GitHub Pages links redirect to this branded address; localhost previews remain local.
 
-A fast, bilingual static storefront for weekly produce and deli packages from Mateh Yehuda, with planned delivery across Israel. Inspired by hardgraft’s quiet editorial design and Ofaimme’s local food offering. No frameworks, runtime dependencies, backend, or paid hosting requirements.
+A fast, bilingual static market for produce boxes, cheeses, breads, honey, olive oil and wines from Mateh Yehuda, with a dedicated Friday Box. The farm-owner presentation includes product categories, search, local producer references and planned Sunday–Friday delivery across Israel. No frameworks, runtime dependencies, backend, or paid hosting requirements.
 
 ## Preview
 
 Run **npm run dev** and open http://localhost:5173. Run **npm test** for scheduling and checkout checks. Run **npm run build** to create the deployable **dist/** folder. The build also syncs the Hebrew fallback HTML from translations.js and the regional settings. You can also serve the root folder with any ordinary static HTTP server; opening index.html directly as a file does not support JavaScript modules.
 
-Hebrew is the default. The English switch remembers the choice on the same browser. Packages and prices are explicitly illustrative: ₪129 for a seasonal produce box and ₪189 for a deli package. Stripe, PayPal, and Bit buttons are intentionally inactive. No order is collected or payment made.
+Hebrew is the default. The English switch remembers the choice on the same browser. The 16-product presentation collection has illustrative descriptions, pack sizes, prices and licensed stock photography. Stripe, PayPal, and Bit buttons remain inactive. No order is collected or payment made. Named businesses are independent directory references, not confirmed suppliers; see [PRODUCER_RESEARCH.md](PRODUCER_RESEARCH.md).
 
 ## Change the business settings
 
-Use the **owner studio** to manage product names, descriptions, prices, photos, and payment links. Product data lives in **content/products.json**. Edit **config.js** for business names, language, contact details, delivery regions, Wednesday cutoff hour, and checkout settings. Edit **translations.js** for general English and Hebrew page text. Run **npm run sync-copy** to update the Hebrew fallback and published catalog; the production build and local preview do this automatically.
+Use the **owner studio** to manage product names, descriptions, prices, photos, categories, producer references, delivery schedules and payment links. Product data lives in **content/products.json**. Edit **config.js** for business names, language, contact details, preparation time, paused dates and checkout settings. Edit **market.js** for directory references and proposed city routes. Edit **translations.js** for general English and Hebrew page text. Run **npm run sync-copy** to update the Hebrew fallback and published catalog; the production build and local preview do this automatically.
 
-The current Wednesday cutoff is 20:00 in Asia/Jerusalem. Orders after the cutoff show the next Friday, including across daylight-saving changes. Dates update on the open page. The scheduling display is informational: a purely static site cannot enforce a cutoff, validate inventory, or confirm payment server-side.
+Standard products offer proposed delivery dates Sunday–Friday, with two preparation days excluding Saturday. City route days and **deliveryPausedDates** restrict the date list. The Friday Box alone retains the Wednesday 20:00 cutoff in Asia/Jerusalem, rolling to the next Friday after cutoff, including across daylight-saving changes. Dates refresh on the open page; changing products clears an incompatible selected date. This schedule is informational and uses the visitor’s device clock. A future order service must enforce actual dates, inventory and cutoffs.
 
 ## Connect payment later
 
 1. Create a business account and a hosted checkout link with a provider available to your business. PayPal or a suitable business Bit setup may be practical in Israel. Verify current Stripe country eligibility before choosing it.
-2. Create a separate, fixed-price checkout link for each package. Include delivery and applicable tax in the total. Configure the provider to collect the buyer’s full name, phone number, and shipping address and send a merchant notification and customer receipt. The region selection on this page does not transfer the delivery address to the provider.
+2. Connect checkout that handles the selected product, quantity, city and delivery date, calculates delivery/tax, collects name, phone and full address, and sends order confirmation. The current presentation does not forward quantity, city or date to hosted payment links. A fixed-price link alone does not implement this flow.
 3. Enter each public checkout URL and provider in the product’s extra fields in the owner studio. Never add private API keys to product data or static website files.
-4. Confirm actual contents, quantities, final prices, delivery coverage, food details, and cancellation terms. Change sampleMode to false and checkoutCollectsDeliveryDetails to true after verifying the checkout configuration. The main checkout button then activates for a listed region. The three small provider buttons are preview-only visual placeholders; remove any provider you do not actually accept.
+4. Agree actual contents, quantities, final prices, delivery coverage, food details, supplier relationships and cancellation terms. Keep sampleMode true until the complete checkout flow has been implemented and verified. The three small provider buttons are preview-only visual placeholders.
 5. Test each provider using its test mode before sharing the live purchase link. Manage weekly order cutoffs and delivery dates with provider settings and your merchant order list. A previously copied checkout URL can bypass this page; the static page is not the authority on payment or inventory.
 
 Payment-processing fees are separate from free website hosting. No subscriptions are created by this site.
@@ -50,7 +50,7 @@ Open **/admin/** on the published SHORESH site. There is no customer-facing mana
 
 Create a **fine-grained personal access token** in [GitHub settings](https://github.com/settings/personal-access-tokens/new). Choose GabiKalaora as resource owner, select only the **shoresh** repository, and grant **Contents: read and write**. Paste it into the studio. The token stays in memory in that browser tab and is sent only in an Authorization header to api.github.com. It is never stored in GitHub files or browser storage. Refreshing or closing the tab disconnects it. Do not paste a token into chat or share it with customers.
 
-Select an existing product to edit it, or choose **Add product**. Upload a JPEG, PNG, or WebP image; the studio resizes it to a maximum edge of 1400 pixels and converts it to WebP. Add the Hebrew name and optional English translation, description, price, and collection. Extra fields include image labels, sizes, accessibility descriptions, and an optional hosted payment link.
+Select an existing product to edit it, or choose **Add product**. Upload a JPEG, PNG, or WebP image; the studio resizes it to a maximum edge of 1400 pixels and converts it to WebP. Add the Hebrew name, optional English translation, description, price, category, local maker reference and standard or Friday-only delivery schedule. Extra fields include image labels, sizes, accessibility descriptions and an optional hosted payment link.
 
 **Save as draft** keeps the product off the storefront. **Publish product** or **Update published product** saves the catalog and photo to GitHub in one commit and triggers an automatic site build. A save preserves unrelated product changes and refuses to overwrite another computer’s edits to the same product. Publishing does not turn on checkout while sample mode remains true.
 

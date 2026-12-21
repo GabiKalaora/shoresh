@@ -1,6 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { normalizeCatalog } from '../catalog-model.js';
 import { hebrew } from '../translations.js';
+import { producers } from '../market.js';
 
 export const escapeHtml = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
@@ -12,13 +13,16 @@ const arrow = '<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
 function card(product) {
   const id = escapeHtml(product.id);
   const cta = product.group === 'boxes' ? 'chooseBox' : 'exploreProduct';
-  return '<article class="product-card' + (product.group === 'pantry' ? ' pantry-card' : '') + '">'
+  const producer = producers.find(item => item.id === product.producerId);
+  return '<article class="product-card pantry-card" data-category="' + product.category + '" data-producer="' + product.producerId + '">'
     + '<button class="product-image" data-order="' + id + '" data-product-aria="' + id + '" aria-label="' + escapeHtml(product.title.he) + '">'
     + '<img src="' + escapeHtml(product.image.src) + '" width="840" height="700" loading="lazy" alt="' + escapeHtml(product.image.alt.he || product.title.he) + '" data-product-image="' + id + '">'
     + (product.label.he ? localized(product, 'label', 'span', 'product-label') : '')
     + '<span class="image-arrow">' + arrow + '</span></button>'
     + '<div class="product-info"><div class="product-title-row">' + localized(product, 'title', 'h3')
     + '<span class="price" data-price="' + id + '">' + escapeHtml(money(product.price)) + '</span></div>'
+    + (producer ? '<p class="producer-reference"><span data-i18n="producerInspiration">' + escapeHtml(hebrew.producerInspiration) + '</span> <span data-producer-name="' + producer.id + '">' + escapeHtml(producer.name.he) + '</span></p>' : '')
+    + (product.fulfillment === 'friday' ? '<p class="friday-only" data-i18n="fridayOnly">' + escapeHtml(hebrew.fridayOnly) + '</p>' : '')
     + localized(product, 'description', 'p') + '<div class="product-footer">' + localized(product, 'details', 'span')
     + '<button class="text-link" data-order="' + id + '"><span data-i18n="' + cta + '">' + escapeHtml(hebrew[cta]) + '</span>' + arrow + '</button></div></div></article>';
 }
@@ -28,19 +32,17 @@ export async function writeCatalogPages() {
   const products = catalog.products.filter(product => product.published);
   const file = new URL('../index.html', import.meta.url);
   let html = await readFile(file, 'utf8');
-  for (const group of ['boxes', 'pantry']) {
-    const className = group === 'boxes' ? 'product-grid' : 'pantry-grid';
-    const replacement = '<!-- catalog:' + group + ':start -->\n<div class="' + className + '">'
-      + products.filter(product => product.group === group).map(card).join('\n') + '</div>\n<!-- catalog:' + group + ':end -->';
-    const pattern = new RegExp('<!-- catalog:' + group + ':start -->[\\s\\S]*?<!-- catalog:' + group + ':end -->');
-    if (!pattern.test(html)) throw new Error('Missing catalog marker: ' + group);
-    html = html.replace(pattern, () => replacement);
-  }
-  const options = '<fieldset class="box-options"><legend class="sr-only" data-i18n="selectBox">' + escapeHtml(hebrew.selectBox) + '</legend>'
-    + products.map((product, index) => '<label><input type="radio" name="package" value="' + escapeHtml(product.id) + '"' + (index === 0 ? ' checked' : '') + '>'
-      + '<span>' + localized(product, 'title', 'strong') + '<small data-price="' + product.id + '">' + escapeHtml(money(product.price)) + '</small></span>'
-      + '<svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></label>').join('') + '</fieldset>';
-  html = html.replace(/<fieldset class="box-options">[\s\S]*?<\/fieldset>/, () => options);
+  const replacement = '<!-- catalog:shop:start -->\n<div class="shop-grid" id="catalog-grid">'
+    + products.map(card).join('\n') + '</div>\n<!-- catalog:shop:end -->';
+  const pattern = /<!-- catalog:shop:start -->[\s\S]*?<!-- catalog:shop:end -->/;
+  if (!pattern.test(html)) throw new Error('Missing shop catalog marker');
+  html = html.replace(pattern, () => replacement);
+  const options = products.map(product => '<option value="' + escapeHtml(product.id) + '">' + escapeHtml(product.title.he) + '</option>').join('');
+  html = html.replace(/(<select id="order-product"[^>]*>)[\s\S]*?(<\/select>)/, (match,start,end)=>start+options+end);
+  const profiles = producers.map(producer => '<article class="producer-card"><p class="eyebrow" data-maker="' + producer.id + '" data-maker-field="type">' + escapeHtml(producer.type.he) + '</p>'
+    + '<h3 data-maker="' + producer.id + '" data-maker-field="name">' + escapeHtml(producer.name.he) + '</h3><p class="producer-location" data-maker="' + producer.id + '" data-maker-field="location">' + escapeHtml(producer.location.he) + '</p>'
+    + '<p data-maker="' + producer.id + '" data-maker-field="description">' + escapeHtml(producer.description.he) + '</p><a class="text-link" target="_blank" rel="noopener" href="' + escapeHtml(producer.source) + '"><span data-i18n="producerDirectory">' + escapeHtml(hebrew.producerDirectory) + '</span> ↗</a></article>').join('\n');
+  html = html.replace(/<!-- producers:start -->[\s\S]*?<!-- producers:end -->/, () => '<!-- producers:start -->\n<div class="producers-grid">' + profiles + '</div>\n<!-- producers:end -->');
   await writeFile(file, html);
   await writeFile(new URL('../catalog-data.js', import.meta.url), 'export const products = ' + JSON.stringify(products, null, 2) + ';\n');
   return products;

@@ -51,3 +51,39 @@ export function isCheckoutReady(product, config) {
     return url.protocol === 'https:' && !url.username && !url.password;
   } catch { return false; }
 }
+
+const dateKey = wall => wall.toISOString().slice(0, 10);
+
+// Proposed city routes for the presentation. A future order service must enforce real availability.
+export function getAvailableDeliveryDates(now = new Date(), config = {}, { cityId, fulfillment = 'standard' } = {}) {
+  const city = config.deliveryCities?.find(item => item.id === cityId);
+  if (!city || !['standard', 'friday'].includes(fulfillment)) return [];
+  const timeZone = config.timeZone || 'Asia/Jerusalem';
+  const localNow = wallTime(now, timeZone);
+  const paused = new Set(config.deliveryPausedDates || []);
+  const allowedDays = new Set(city.days || [0, 1, 2, 3, 4, 5]);
+  const horizon = Math.min(60, Math.max(7, config.deliveryHorizonDays || 21));
+  const end = new Date(localNow); end.setUTCDate(end.getUTCDate() + horizon); end.setUTCHours(23, 59, 59, 999);
+  let first;
+  if (fulfillment === 'friday') {
+    first = wallTime(getDeliverySchedule(now, config).delivery, timeZone);
+  } else {
+    first = new Date(localNow);
+    if (first.getUTCHours() >= (config.orderCutoffHour ?? 20)) first.setUTCDate(first.getUTCDate() + 1);
+    first.setUTCHours(9, 0, 0, 0);
+    const leadDays = Math.max(1, Math.min(14, config.deliveryLeadDays ?? 2));
+    let prepared = 0;
+    while (prepared < leadDays) {
+      first.setUTCDate(first.getUTCDate() + 1);
+      if (first.getUTCDay() !== 6) prepared++;
+    }
+  }
+  first.setUTCHours(9, 0, 0, 0);
+  const dates = [];
+  for (const day = new Date(first); day <= end; day.setUTCDate(day.getUTCDate() + 1)) {
+    const weekday = day.getUTCDay(); const key = dateKey(day);
+    if (weekday === 6 || !allowedDays.has(weekday) || paused.has(key) || (fulfillment === 'friday' && weekday !== 5)) continue;
+    dates.push({ key, date: toInstant(day, timeZone) });
+  }
+  return dates;
+}

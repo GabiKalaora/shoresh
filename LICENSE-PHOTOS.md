@@ -3,12 +3,17 @@
 Photos are licensed under the [Unsplash License](https://unsplash.com/license). They are illustrative stock photography, not photographs of SHORESH products or the Judean Hills.
 
 - assets/hero.webp: Unsplash image ID photo-1543362906-acfc16c67564.
+- assets/share-market.webp: landscape crop of the same licensed hero photograph for link previews.
 - assets/vegetables.webp: Unsplash image ID photo-1518843875459-f738682238a6.
 - assets/deli.webp: Unsplash image ID photo-1484723091739-30a097e8f929.
 - assets/produce.webp: Unsplash image ID photo-1542838132-92c53300491e.
 - assets/honey.webp: Unsplash image ID photo-1471943311424-646960669fbc.
 - assets/olive-oil.webp: Unsplash image ID photo-1474979266404-7eaacbcd87c5.
 - assets/wine.webp: Unsplash image ID photo-1510812431401-41d2bd2722f3.
+- assets/bread.webp: Vicky Ng, Unsplash image ID photo-1620921592619-652411a0d01a, photo page JlwXPO7DStM.
+- assets/cheese-board.webp: Aliona Gumeniuk, Unsplash image ID photo-1589881133595-a3c085cb731d, photo page jeAjT87nbjM.
+- assets/fresh-cheese.webp: Zoe Richardson, Unsplash image ID photo-1624806992066-5ffcf7ca186b, photo page YFmkU2EOm-8.
+- assets/mushrooms.webp: Bryony Elena, Unsplash image ID photo-1552078115-61dc22459bff, photo page cD1fvHEdwwI.
 
 Images were resized and compressed to WebP. Replace them with your own product photographs before advertising actual packages. The delivery map is an original simplified illustration of planned routes; it is not a geographic coverage guarantee.
 

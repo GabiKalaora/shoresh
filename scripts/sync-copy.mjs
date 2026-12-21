@@ -28,9 +28,9 @@ export async function syncFallbackCopy() {
   const chips = storeConfig.deliveryAreas.map(area => '<span>' + escape(area.he) + '</span>').join('');
   html = html.replace(/(<div class="delivery-areas" id="delivery-area-chips">)[\s\S]*?(<\/div>)/,
     (match, start, end) => start + chips + end);
-  const options = '<option value="">' + escape(hebrew.deliveryAreaPlaceholder) + '</option>'
-    + storeConfig.deliveryAreas.map(area => '<option value="' + escape(area.id) + '">' + escape(area.he) + '</option>').join('');
-  html = html.replace(/(<select id="delivery-area"[^>]*>)[\s\S]*?(<\/select>)/,
+  const options = '<option value="">' + escape(hebrew.cityPlaceholder) + '</option>'
+    + storeConfig.deliveryCities.map(city => '<option value="' + escape(city.id) + '">' + escape(city.he) + '</option>').join('');
+  html = html.replace(/(<select id="delivery-city"[^>]*>)[\s\S]*?(<\/select>)/,
     (match, start, end) => start + options + end);
   await writeFile(file, html);
 }

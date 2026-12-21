@@ -2,6 +2,7 @@ import { normalizeProduct } from '../catalog-model.js';
 import { GitHubCatalog } from './github.js';
 import { storeConfig } from '../config.js';
 import { getBrandedUrl } from '../branded-url.js';
+import { categories, producers } from '../market.js';
 
 const brandedUrl = getBrandedUrl(window.location, storeConfig.publicOrigin);
 if (brandedUrl) window.location.replace(brandedUrl);
@@ -14,7 +15,13 @@ const settings = await fetch('./settings.json', { cache: 'no-store' }).then(resp
 const state = { client: null, catalog: null, selected: null, original: null, image: null,
   pendingPhoto: null, dirty: false, busy: false, filter: 'all', previewUrl: null };
 const fields = ['title-he', 'title-en', 'description-he', 'description-en', 'product-price', 'product-group',
-  'label-he', 'label-en', 'details-he', 'details-en', 'alt-he', 'alt-en', 'payment-url', 'payment-provider'];
+  'label-he', 'label-en', 'details-he', 'details-en', 'alt-he', 'alt-en', 'payment-url', 'payment-provider', 'product-category', 'product-producer', 'product-delivery'];
+for (const category of categories.filter(item => item.id !== 'all')) {
+  const option = document.createElement('option'); option.value = category.id; option.textContent = category.en; $('product-category').append(option);
+}
+for (const producer of producers) {
+  const option = document.createElement('option'); option.value = producer.id; option.textContent = producer.name.en; $('product-producer').append(option);
+}
 
 function status(id, message = '', type = '') {
   const element = $(id); element.textContent = message;
@@ -55,6 +62,7 @@ function openProduct(product = null, checkDirty = true) {
     'title-he': product?.title.he, 'title-en': product?.title.en,
     'description-he': product?.description.he, 'description-en': product?.description.en,
     'product-price': product?.price, 'product-group': product?.group || 'pantry',
+    'product-category': product?.category || 'pantry', 'product-producer': product?.producerId || '', 'product-delivery': product?.fulfillment || 'standard',
     'label-he': product?.label.he, 'label-en': product?.label.en,
     'details-he': product?.details.he, 'details-en': product?.details.en,
     'alt-he': product?.image.alt.he, 'alt-en': product?.image.alt.en,
@@ -95,7 +103,9 @@ function readProduct(published) {
   const title = pair('title');
   return normalizeProduct({
     id: state.selected, title, description: pair('description'), label: pair('label'), details: pair('details'),
-    group: $('product-group').value, price: $('product-price').value === '' ? null : Number($('product-price').value),
+    group: $('product-category').value === 'boxes' ? 'boxes' : 'pantry', category: $('product-category').value,
+    producerId: $('product-producer').value, fulfillment: $('product-delivery').value,
+    price: $('product-price').value === '' ? null : Number($('product-price').value),
     image: { src: state.image.src, alt: { he: $('alt-he').value || title.he, en: $('alt-en').value || title.en || title.he } },
     paymentUrl: $('payment-url').value, provider: $('payment-provider').value, published,
   });

@@ -1,4 +1,5 @@
 const groups = new Set(['boxes', 'pantry']);
+const categories = new Set(['boxes', 'produce', 'cheese', 'bread', 'honey', 'oliveOil', 'wine', 'pantry']);
 const providers = new Set(['PayPal', 'Stripe', 'Bit']);
 const text = (value, limit, field) => {
   if (typeof value !== 'string' || value.length > limit) throw new Error('Invalid ' + field);
@@ -16,6 +17,12 @@ export function normalizeProduct(input) {
   const id = text(input.id, 64, 'product ID');
   if (!/^[a-zA-Z][a-zA-Z0-9-]*$/.test(id) || ['constructor', 'prototype'].includes(id)) throw new Error('Invalid product ID');
   if (!groups.has(input.group)) throw new Error('Choose a product collection');
+  const category = input.category ?? (input.group === 'boxes' ? 'boxes' : 'pantry');
+  if (!categories.has(category)) throw new Error('Choose a product category');
+  const fulfillment = input.fulfillment ?? 'standard';
+  if (!['standard', 'friday'].includes(fulfillment)) throw new Error('Choose a delivery schedule');
+  const producerId = text(input.producerId ?? '', 64, 'producer');
+  if (producerId && !/^[a-z][a-z0-9-]*$/.test(producerId)) throw new Error('Invalid producer');
   const title = localized(input.title, 120, 'product name');
   if (!title.he) throw new Error('A Hebrew product name is required');
   const price = input.price;
@@ -37,7 +44,7 @@ export function normalizeProduct(input) {
   }
   if (input.published && !src) throw new Error('Add a photo before publishing this product');
   return {
-    id, group: input.group, title,
+    id, group: input.group, category, fulfillment, producerId, title,
     description: localized(input.description, 1600, 'description'),
     label: localized(input.label, 160, 'image label'),
     details: localized(input.details, 200, 'product details'),
