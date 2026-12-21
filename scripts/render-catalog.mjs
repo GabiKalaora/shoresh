@@ -41,13 +41,6 @@ export async function writeCatalogPages() {
       + '<span class="category-description" data-category-description="' + category.id + '">' + escapeHtml(category.description.he) + '</span></span></a>';
   }).join('\n');
   html = html.replace(/<!-- categories:start -->[\s\S]*?<!-- categories:end -->/, () => '<!-- categories:start -->\n<div class="category-overview" id="category-overview" role="group" aria-label="סינון מוצרים לפי קטגוריה" data-i18n-aria="catalogFilters">' + gallery + '</div>\n<!-- categories:end -->');
-  const featuredIds = ['produce','deli','oliveOil','goat-cheese','wine','honey'];
-  const featured = [...featuredIds.map(id=>products.find(product=>product.id===id)).filter(Boolean), ...products.filter(product=>!featuredIds.includes(product.id))].slice(0,6);
-  const replacement = '<!-- catalog:shop:start -->\n<div class="shop-grid" id="catalog-grid">'
-    + featured.map(renderProductCard).join('\n') + '</div>\n<!-- catalog:shop:end -->';
-  const pattern = /<!-- catalog:shop:start -->[\s\S]*?<!-- catalog:shop:end -->/;
-  if (!pattern.test(html)) throw new Error('Missing shop catalog marker');
-  html = html.replace(pattern, () => replacement);
   const shortcuts=categories.filter(category=>!category.featured&&(category.id==='all'||products.some(product=>product.category===category.id))).map(category=>'<a class="category-shortcut" href="'+categoryPath(category.id)+'"><span data-category-label="'+category.id+'">'+escapeHtml(category.he)+'</span><small>'+ (category.id==='all'?products.length:products.filter(product=>product.category===category.id).length)+'</small></a>').join('');
   html=html.replace(/(<div class="category-filters" id="category-filters"[^>]*>)[\s\S]*?(<\/div>)/,(match,start,end)=>start+shortcuts+end);
   const options = products.map(product => '<option value="' + escapeHtml(product.id) + '">' + escapeHtml(product.title.he) + '</option>').join('');
