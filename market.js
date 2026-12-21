@@ -6,8 +6,8 @@ export const categories = [
   { id: 'wine', he: 'יינות', en: 'Wine', featured: true, image: './assets/white-wine.webp', description: { he: 'אדום, לבן ורוזה מהאזור', en: 'Regional reds, whites and rosé' } },
   { id: 'produce', he: 'פירות וירקות', en: 'Fruit & Vegetables', featured: true, image: './assets/harvest-box.webp', description: { he: 'העונה בוחרת, אתם נהנים', en: 'Chosen by the season, enjoyed by you' } },
   { id: 'boxes', he: 'סלסלות ומארזים', en: 'Baskets & Boxes', featured: true, image: './assets/cheese-board.webp', description: { he: 'לשולחן, לפיקניק ולמתנה', en: 'For the table, a picnic or a gift' } },
-  { id: 'bread', he: 'לחמים', en: 'Bread' },
-  { id: 'honey', he: 'דבש', en: 'Honey' },
+  { id: 'bread', he: 'לחמים', en: 'Bread', featured: true, image: './assets/bread.webp', description: { he: 'מחמצת טובה, מהתנור לשולחן', en: 'Good sourdough, from oven to table' } },
+  { id: 'honey', he: 'דבש', en: 'Honey', featured: true, image: './assets/honey.webp', description: { he: 'מתיקות טבעית, מהפריחה לצנצנת', en: 'Natural sweetness, from blossom to jar' } },
   { id: 'pantry', he: 'למזווה', en: 'Pantry' },
 ];
 const slugs = { all: 'shop', oliveOil: 'oils', cheese: 'cheese', wine: 'wine', produce: 'fruit-vegetables', boxes: 'baskets-boxes', bread: 'bread', honey: 'honey', pantry: 'pantry' };

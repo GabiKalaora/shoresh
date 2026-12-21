@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { access } from 'node:fs/promises';
 import { normalizeCatalog, normalizeProduct, visibleProducts } from '../catalog-model.js';
 import { escapeHtml } from '../scripts/render-catalog.mjs';
+import { categories, categoryPath } from '../market.js';
 import { GitHubCatalog, encodeUtf8, decodeUtf8 } from '../admin/github.js';
 
 const settings = { owner: 'GabiKalaora', repository: 'shoresh', branch: 'main', catalogPath: 'content/products.json' };
@@ -25,6 +27,16 @@ test('Category, producer and delivery metadata survive owner catalog updates', (
   assert.throws(() => normalizeProduct({ ...product, category: 'unknown' }), /category/);
   assert.throws(() => normalizeProduct({ ...product, fulfillment: 'saturday' }), /schedule/);
   assert.throws(() => normalizeProduct({ ...product, producerId: '<script>' }), /producer/);
+});
+test('Bread and honey have complete homepage category cards', async () => {
+  for (const id of ['bread', 'honey']) {
+    const category = categories.find(item => item.id === id);
+    assert.equal(category.featured, true);
+    assert.equal(categoryPath(id), './categories/' + id + '/');
+    assert.ok(category.description.he);
+    assert.ok(category.description.en);
+    await access(new URL('../' + category.image, import.meta.url));
+  }
 });
 test('Catalog rejects duplicate IDs and unsafe image or payment URLs', () => {
   assert.throws(() => normalizeCatalog({ version: 1, products: [product, product] }), /Duplicate/);

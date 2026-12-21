@@ -353,7 +353,7 @@ html[dir=rtl] .category-title { font-family: var(--sans); font-weight: 300; font
 }
 
 /* Independent category pages and the shared shopping cart. */
-.category-overview { grid-template-columns: repeat(5,minmax(0,1fr)); }
+.category-overview { grid-template-columns: repeat(4,minmax(0,1fr)); }
 .category-photo { height: 180px; }
 .category-tile-copy { grid-template-columns: 1fr; }
 .category-count { font-size: 12px; }
