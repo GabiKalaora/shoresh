@@ -1,6 +1,8 @@
 # SHORESH design comparison — 20 December 2026
 
-The live site has since expanded into the farm-owner presentation market: 24 products, category and maker filters, quantity/city/date selection, and a separate Friday Box. The original comparison previews remain saved. Research and product assumptions are recorded in [PRODUCER_RESEARCH.md](PRODUCER_RESEARCH.md). The expanded delivery rules have 25 passing unit checks; browser review covers filters, language switching, Friday-only dates, keyboard focus and five responsive widths. All ordering remains inactive.
+The current site includes independent category pages, a main Baskets & Boxes category and a shared multi-product cart. Product-type filters and delivery selection for the whole cart are described in [COMMERCE_FEATURES.md](COMMERCE_FEATURES.md). The earlier comparison previews remain available.
+
+The live site has since expanded into the farm-owner presentation market: 25 products, category and maker filters, quantity/city/date selection, and a separate Friday Box. The original comparison previews remain saved. Research and product assumptions are recorded in [PRODUCER_RESEARCH.md](PRODUCER_RESEARCH.md). The expanded delivery rules have 25 passing unit checks; browser review covers filters, language switching, Friday-only dates, keyboard focus and five responsive widths. All ordering remains inactive.
 
 - [Before: original design with functional fixes](https://before-review.shoresh-israel.pages.dev/)
 - [After: accepted readability improvements](https://after-review.shoresh-israel.pages.dev/)

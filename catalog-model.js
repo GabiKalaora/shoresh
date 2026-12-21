@@ -19,6 +19,8 @@ export function normalizeProduct(input) {
   if (!groups.has(input.group)) throw new Error('Choose a product collection');
   const category = input.category ?? (input.group === 'boxes' ? 'boxes' : 'pantry');
   if (!categories.has(category)) throw new Error('Choose a product category');
+  const subcategory = text(input.subcategory ?? '', 64, 'product subcategory');
+  if (subcategory && !/^[a-z][a-z0-9-]*$/.test(subcategory)) throw new Error('Invalid product subcategory');
   const fulfillment = input.fulfillment ?? 'standard';
   if (!['standard', 'friday'].includes(fulfillment)) throw new Error('Choose a delivery schedule');
   const producerId = text(input.producerId ?? '', 64, 'producer');
@@ -44,7 +46,7 @@ export function normalizeProduct(input) {
   }
   if (input.published && !src) throw new Error('Add a photo before publishing this product');
   return {
-    id, group: input.group, category, fulfillment, producerId, title,
+    id, group: input.group, category, subcategory, fulfillment, producerId, title,
     description: localized(input.description, 1600, 'description'),
     label: localized(input.label, 160, 'image label'),
     details: localized(input.details, 200, 'product details'),

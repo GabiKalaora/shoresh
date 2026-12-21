@@ -3,6 +3,7 @@ export const products = [
     "id": "produce",
     "group": "boxes",
     "category": "boxes",
+    "subcategory": "harvest",
     "fulfillment": "standard",
     "producerId": "havivian",
     "title": {
@@ -37,6 +38,7 @@ export const products = [
     "id": "deli",
     "group": "boxes",
     "category": "boxes",
+    "subcategory": "deli",
     "fulfillment": "standard",
     "producerId": "ikar",
     "title": {
@@ -71,6 +73,7 @@ export const products = [
     "id": "friday-box",
     "group": "boxes",
     "category": "boxes",
+    "subcategory": "friday",
     "fulfillment": "friday",
     "producerId": "",
     "title": {
@@ -105,6 +108,7 @@ export const products = [
     "id": "family-harvest",
     "group": "boxes",
     "category": "boxes",
+    "subcategory": "harvest",
     "fulfillment": "standard",
     "producerId": "havivian",
     "title": {
@@ -139,6 +143,7 @@ export const products = [
     "id": "seasonal-greens",
     "group": "pantry",
     "category": "produce",
+    "subcategory": "vegetables",
     "fulfillment": "standard",
     "producerId": "havivian",
     "title": {
@@ -173,6 +178,7 @@ export const products = [
     "id": "gourmet-mushrooms",
     "group": "pantry",
     "category": "produce",
+    "subcategory": "mushrooms",
     "fulfillment": "standard",
     "producerId": "mashroom",
     "title": {
@@ -207,6 +213,7 @@ export const products = [
     "id": "goat-cheese",
     "group": "pantry",
     "category": "cheese",
+    "subcategory": "fresh",
     "fulfillment": "standard",
     "producerId": "iza",
     "title": {
@@ -241,6 +248,7 @@ export const products = [
     "id": "cheese-board",
     "group": "pantry",
     "category": "cheese",
+    "subcategory": "selection",
     "fulfillment": "standard",
     "producerId": "iza",
     "title": {
@@ -275,6 +283,7 @@ export const products = [
     "id": "sourdough",
     "group": "pantry",
     "category": "bread",
+    "subcategory": "rustic",
     "fulfillment": "standard",
     "producerId": "ishlechem",
     "title": {
@@ -309,6 +318,7 @@ export const products = [
     "id": "spelt-sourdough",
     "group": "pantry",
     "category": "bread",
+    "subcategory": "spelt",
     "fulfillment": "standard",
     "producerId": "ishlechem",
     "title": {
@@ -343,6 +353,7 @@ export const products = [
     "id": "honey",
     "group": "pantry",
     "category": "honey",
+    "subcategory": "wildflower",
     "fulfillment": "standard",
     "producerId": "",
     "title": {
@@ -377,6 +388,7 @@ export const products = [
     "id": "honey-large",
     "group": "pantry",
     "category": "honey",
+    "subcategory": "family",
     "fulfillment": "standard",
     "producerId": "",
     "title": {
@@ -411,6 +423,7 @@ export const products = [
     "id": "oliveOil",
     "group": "pantry",
     "category": "oliveOil",
+    "subcategory": "nabali",
     "fulfillment": "standard",
     "producerId": "bodida",
     "title": {
@@ -445,6 +458,7 @@ export const products = [
     "id": "olive-oil-large",
     "group": "pantry",
     "category": "oliveOil",
+    "subcategory": "kitchen",
     "fulfillment": "standard",
     "producerId": "bodida",
     "title": {
@@ -479,6 +493,7 @@ export const products = [
     "id": "wine",
     "group": "pantry",
     "category": "wine",
+    "subcategory": "red",
     "fulfillment": "standard",
     "producerId": "agur",
     "title": {
@@ -513,6 +528,7 @@ export const products = [
     "id": "wine-duo",
     "group": "pantry",
     "category": "wine",
+    "subcategory": "red",
     "fulfillment": "standard",
     "producerId": "agur",
     "title": {
@@ -547,6 +563,7 @@ export const products = [
     "id": "picual-oil",
     "group": "pantry",
     "category": "oliveOil",
+    "subcategory": "picual",
     "fulfillment": "standard",
     "producerId": "bodida",
     "title": {
@@ -581,6 +598,7 @@ export const products = [
     "id": "coratina-oil",
     "group": "pantry",
     "category": "oliveOil",
+    "subcategory": "coratina",
     "fulfillment": "standard",
     "producerId": "bodida",
     "title": {
@@ -615,6 +633,7 @@ export const products = [
     "id": "aged-goat-cheese",
     "group": "pantry",
     "category": "cheese",
+    "subcategory": "matured",
     "fulfillment": "standard",
     "producerId": "iza",
     "title": {
@@ -649,6 +668,7 @@ export const products = [
     "id": "white-cheese",
     "group": "pantry",
     "category": "cheese",
+    "subcategory": "fresh",
     "fulfillment": "standard",
     "producerId": "iza",
     "title": {
@@ -683,6 +703,7 @@ export const products = [
     "id": "white-wine",
     "group": "pantry",
     "category": "wine",
+    "subcategory": "white",
     "fulfillment": "standard",
     "producerId": "agur",
     "title": {
@@ -717,6 +738,7 @@ export const products = [
     "id": "rose-wine",
     "group": "pantry",
     "category": "wine",
+    "subcategory": "rose",
     "fulfillment": "standard",
     "producerId": "agur",
     "title": {
@@ -751,6 +773,7 @@ export const products = [
     "id": "seasonal-apples",
     "group": "pantry",
     "category": "produce",
+    "subcategory": "fruit",
     "fulfillment": "standard",
     "producerId": "havivian",
     "title": {
@@ -785,6 +808,7 @@ export const products = [
     "id": "clementines",
     "group": "pantry",
     "category": "produce",
+    "subcategory": "fruit",
     "fulfillment": "standard",
     "producerId": "havivian",
     "title": {
@@ -811,6 +835,41 @@ export const products = [
       }
     },
     "price": 12,
+    "paymentUrl": "",
+    "provider": "PayPal",
+    "published": true
+  },
+  {
+    "id": "picnic-basket",
+    "group": "boxes",
+    "category": "boxes",
+    "subcategory": "picnic",
+    "fulfillment": "standard",
+    "producerId": "iza",
+    "title": {
+      "he": "סלסלת הפיקניק",
+      "en": "The Picnic Basket"
+    },
+    "description": {
+      "he": "לחם מחמצת, מבחר גבינות, זיתים, דבש קטן וממרח עונתי. סלסלה לשניים, להפסקה בשדה או לארוחת צהריים בנחת.",
+      "en": "Sourdough, a cheese selection, olives, a small honey jar and a seasonal spread. A basket for two, for a pause in the fields or an unhurried lunch."
+    },
+    "label": {
+      "he": "יוצאים לנחת",
+      "en": "A LITTLE TIME OUTSIDE"
+    },
+    "details": {
+      "he": "ל־2 אנשים · 5 פריטים · מכיל חלב וגלוטן",
+      "en": "2 people · 5 items · Contains milk and gluten"
+    },
+    "image": {
+      "src": "./assets/cheese-board.webp",
+      "alt": {
+        "he": "מבחר גבינות על צלחת כהה לצד כוס יין",
+        "en": "A selection of cheeses on a dark plate beside a wine glass"
+      }
+    },
+    "price": 219,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true

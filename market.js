@@ -5,11 +5,23 @@ export const categories = [
   { id: 'cheese', he: 'גבינות', en: 'Cheese', featured: true, image: './assets/fresh-cheese.webp', description: { he: 'טריות, בשלות ומלאות אופי', en: 'Fresh, matured and full of character' } },
   { id: 'wine', he: 'יינות', en: 'Wine', featured: true, image: './assets/white-wine.webp', description: { he: 'אדום, לבן ורוזה מהאזור', en: 'Regional reds, whites and rosé' } },
   { id: 'produce', he: 'פירות וירקות', en: 'Fruit & Vegetables', featured: true, image: './assets/harvest-box.webp', description: { he: 'העונה בוחרת, אתם נהנים', en: 'Chosen by the season, enjoyed by you' } },
-  { id: 'boxes', he: 'מארזים', en: 'Boxes & Deli' },
+  { id: 'boxes', he: 'סלסלות ומארזים', en: 'Baskets & Boxes', featured: true, image: './assets/cheese-board.webp', description: { he: 'לשולחן, לפיקניק ולמתנה', en: 'For the table, a picnic or a gift' } },
   { id: 'bread', he: 'לחמים', en: 'Bread' },
   { id: 'honey', he: 'דבש', en: 'Honey' },
   { id: 'pantry', he: 'למזווה', en: 'Pantry' },
 ];
+const slugs = { all: 'shop', oliveOil: 'oils', cheese: 'cheese', wine: 'wine', produce: 'fruit-vegetables', boxes: 'baskets-boxes', bread: 'bread', honey: 'honey', pantry: 'pantry' };
+const subcategories = {
+  cheese: [{id:'fresh',he:'גבינות טריות',en:'Fresh cheeses'},{id:'matured',he:'גבינות בשלות',en:'Matured cheeses'},{id:'selection',he:'מבחרי גבינות',en:'Cheese selections'}],
+  oliveOil: [{id:'nabali',he:'נאבלי',en:'Nabali'},{id:'picual',he:'פיקואל',en:'Picual'},{id:'coratina',he:'קורטינה',en:'Coratina'},{id:'kitchen',he:'למטבח',en:'Kitchen bottles'}],
+  wine: [{id:'red',he:'יין אדום',en:'Red wine'},{id:'white',he:'יין לבן',en:'White wine'},{id:'rose',he:'רוזה',en:'Rosé'}],
+  produce: [{id:'vegetables',he:'ירקות ועלים',en:'Vegetables & greens'},{id:'fruit',he:'פירות העונה',en:'Seasonal fruit'},{id:'mushrooms',he:'פטריות',en:'Mushrooms'}],
+  boxes: [{id:'harvest',he:'מארזי שדה',en:'Harvest boxes'},{id:'deli',he:'מארזי מעדנייה',en:'Deli boxes'},{id:'picnic',he:'סלסלות פיקניק',en:'Picnic baskets'},{id:'friday',he:'מארז שישי',en:'Friday Box'}],
+  bread: [{id:'rustic',he:'מחמצת כפרית',en:'Rustic sourdough'},{id:'spelt',he:'כוסמין',en:'Spelt'}],
+  honey: [{id:'wildflower',he:'פרחי בר',en:'Wildflower'},{id:'family',he:'למזווה המשפחתי',en:'Family pantry'}],
+};
+for (const category of categories) { category.slug = slugs[category.id]; category.subcategories = subcategories[category.id] || []; }
+export const categoryPath = id => id === 'all' ? './shop/' : './categories/' + slugs[id] + '/';
 export const producers = [
   { id: 'havivian', name: { he: 'משק חביביאן', en: 'Havivian Farm' }, location: { he: 'נחם', en: 'Naham' }, type: { he: 'מהשדה', en: 'Seasonal produce' }, description: { he: 'משק משפחתי המגדל ירקות עונתיים ומפעיל שוק מקומי לצד השדות.', en: 'A family farm growing seasonal vegetables, with a local market beside the fields.' }, source: 'https://tour-yehuda.org.il/business/628/' },
   { id: 'iza', name: { he: 'עיזה פזיזה', en: 'Iza Pziza Dairy' }, location: { he: 'טל שחר', en: 'Tal Shahar' }, type: { he: 'מהמחלבה', en: 'Goat dairy' }, description: { he: 'מחלבת בוטיק משפחתית עם גבינות עיזים טריות ובשלות, מעדנייה ומרכז מבקרים.', en: 'A family boutique dairy making fresh and matured goat cheeses, with a deli and visitor centre.' }, source: 'https://tour-yehuda.org.il/business/681/' },

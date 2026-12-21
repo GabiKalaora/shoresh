@@ -33,7 +33,8 @@
       "price": 129,
       "paymentUrl": "",
       "provider": "PayPal",
-      "published": true
+      "published": true,
+      "subcategory": "harvest"
     },
     {
       "id": "deli",
@@ -67,7 +68,8 @@
       "price": 189,
       "paymentUrl": "",
       "provider": "PayPal",
-      "published": true
+      "published": true,
+      "subcategory": "deli"
     },
     {
       "id": "friday-box",
@@ -101,7 +103,8 @@
       "price": 229,
       "paymentUrl": "",
       "provider": "PayPal",
-      "published": true
+      "published": true,
+      "subcategory": "friday"
     },
     {
       "id": "family-harvest",
@@ -135,7 +138,8 @@
       "price": 169,
       "paymentUrl": "",
       "provider": "PayPal",
-      "published": true
+      "published": true,
+      "subcategory": "harvest"
     },
     {
       "id": "seasonal-greens",
@@ -169,7 +173,8 @@
       "price": 24,
       "paymentUrl": "",
       "provider": "PayPal",
-      "published": true
+      "published": true,
+      "subcategory": "vegetables"
     },
     {
       "id": "gourmet-mushrooms",
@@ -203,7 +208,8 @@
       "price": 38,
       "paymentUrl": "",
       "provider": "PayPal",
-      "published": true
+      "published": true,
+      "subcategory": "mushrooms"
     },
     {
       "id": "goat-cheese",
@@ -237,7 +243,8 @@
       "price": 32,
       "paymentUrl": "",
       "provider": "PayPal",
-      "published": true
+      "published": true,
+      "subcategory": "fresh"
     },
     {
       "id": "cheese-board",
@@ -271,7 +278,8 @@
       "price": 68,
       "paymentUrl": "",
       "provider": "PayPal",
-      "published": true
+      "published": true,
+      "subcategory": "selection"
     },
     {
       "id": "sourdough",
@@ -305,7 +313,8 @@
       "price": 32,
       "paymentUrl": "",
       "provider": "PayPal",
-      "published": true
+      "published": true,
+      "subcategory": "rustic"
     },
     {
       "id": "spelt-sourdough",
@@ -339,7 +348,8 @@
       "price": 38,
       "paymentUrl": "",
       "provider": "PayPal",
-      "published": true
+      "published": true,
+      "subcategory": "spelt"
     },
     {
       "id": "honey",
@@ -373,7 +383,8 @@
       "price": 45,
       "paymentUrl": "",
       "provider": "PayPal",
-      "published": true
+      "published": true,
+      "subcategory": "wildflower"
     },
     {
       "id": "honey-large",
@@ -407,7 +418,8 @@
       "price": 68,
       "paymentUrl": "",
       "provider": "PayPal",
-      "published": true
+      "published": true,
+      "subcategory": "family"
     },
     {
       "id": "oliveOil",
@@ -441,7 +453,8 @@
       "price": 65,
       "paymentUrl": "",
       "provider": "PayPal",
-      "published": true
+      "published": true,
+      "subcategory": "nabali"
     },
     {
       "id": "olive-oil-large",
@@ -475,7 +488,8 @@
       "price": 105,
       "paymentUrl": "",
       "provider": "PayPal",
-      "published": true
+      "published": true,
+      "subcategory": "kitchen"
     },
     {
       "id": "wine",
@@ -509,7 +523,8 @@
       "price": 89,
       "paymentUrl": "",
       "provider": "PayPal",
-      "published": true
+      "published": true,
+      "subcategory": "red"
     },
     {
       "id": "wine-duo",
@@ -543,7 +558,8 @@
       "price": 169,
       "paymentUrl": "",
       "provider": "PayPal",
-      "published": true
+      "published": true,
+      "subcategory": "red"
     },
     {
       "id": "picual-oil",
@@ -577,7 +593,8 @@
       },
       "paymentUrl": "",
       "provider": "PayPal",
-      "published": true
+      "published": true,
+      "subcategory": "picual"
     },
     {
       "id": "coratina-oil",
@@ -611,7 +628,8 @@
       },
       "paymentUrl": "",
       "provider": "PayPal",
-      "published": true
+      "published": true,
+      "subcategory": "coratina"
     },
     {
       "id": "aged-goat-cheese",
@@ -645,7 +663,8 @@
       },
       "paymentUrl": "",
       "provider": "PayPal",
-      "published": true
+      "published": true,
+      "subcategory": "matured"
     },
     {
       "id": "white-cheese",
@@ -679,7 +698,8 @@
       },
       "paymentUrl": "",
       "provider": "PayPal",
-      "published": true
+      "published": true,
+      "subcategory": "fresh"
     },
     {
       "id": "white-wine",
@@ -713,7 +733,8 @@
       },
       "paymentUrl": "",
       "provider": "PayPal",
-      "published": true
+      "published": true,
+      "subcategory": "white"
     },
     {
       "id": "rose-wine",
@@ -747,7 +768,8 @@
       },
       "paymentUrl": "",
       "provider": "PayPal",
-      "published": true
+      "published": true,
+      "subcategory": "rose"
     },
     {
       "id": "seasonal-apples",
@@ -781,7 +803,8 @@
       },
       "paymentUrl": "",
       "provider": "PayPal",
-      "published": true
+      "published": true,
+      "subcategory": "fruit"
     },
     {
       "id": "clementines",
@@ -813,6 +836,42 @@
           "en": "Citrus fruit with green leaves"
         }
       },
+      "paymentUrl": "",
+      "provider": "PayPal",
+      "published": true,
+      "subcategory": "fruit"
+    },
+    {
+      "id": "picnic-basket",
+      "group": "boxes",
+      "category": "boxes",
+      "subcategory": "picnic",
+      "producerId": "iza",
+      "fulfillment": "standard",
+      "title": {
+        "he": "סלסלת הפיקניק",
+        "en": "The Picnic Basket"
+      },
+      "description": {
+        "he": "לחם מחמצת, מבחר גבינות, זיתים, דבש קטן וממרח עונתי. סלסלה לשניים, להפסקה בשדה או לארוחת צהריים בנחת.",
+        "en": "Sourdough, a cheese selection, olives, a small honey jar and a seasonal spread. A basket for two, for a pause in the fields or an unhurried lunch."
+      },
+      "details": {
+        "he": "ל־2 אנשים · 5 פריטים · מכיל חלב וגלוטן",
+        "en": "2 people · 5 items · Contains milk and gluten"
+      },
+      "label": {
+        "he": "יוצאים לנחת",
+        "en": "A LITTLE TIME OUTSIDE"
+      },
+      "image": {
+        "src": "./assets/cheese-board.webp",
+        "alt": {
+          "he": "מבחר גבינות על צלחת כהה לצד כוס יין",
+          "en": "A selection of cheeses on a dark plate beside a wine glass"
+        }
+      },
+      "price": 219,
       "paymentUrl": "",
       "provider": "PayPal",
       "published": true

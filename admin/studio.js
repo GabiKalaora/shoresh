@@ -15,7 +15,7 @@ const settings = await fetch('./settings.json', { cache: 'no-store' }).then(resp
 const state = { client: null, catalog: null, selected: null, original: null, image: null,
   pendingPhoto: null, dirty: false, busy: false, filter: 'all', previewUrl: null };
 const fields = ['title-he', 'title-en', 'description-he', 'description-en', 'product-price', 'product-group',
-  'label-he', 'label-en', 'details-he', 'details-en', 'alt-he', 'alt-en', 'payment-url', 'payment-provider', 'product-category', 'product-producer', 'product-delivery'];
+  'label-he', 'label-en', 'details-he', 'details-en', 'alt-he', 'alt-en', 'payment-url', 'payment-provider', 'product-category', 'product-producer', 'product-delivery', 'product-subcategory'];
 for (const category of categories.filter(item => item.id !== 'all')) {
   const option = document.createElement('option'); option.value = category.id; option.textContent = category.en; $('product-category').append(option);
 }
@@ -27,6 +27,14 @@ function status(id, message = '', type = '') {
   const element = $(id); element.textContent = message;
   element.classList.toggle('error', type === 'error'); element.classList.toggle('success', type === 'success');
 }
+function renderSubcategories(selected='') {
+  const options=categories.find(category=>category.id===$('product-category').value)?.subcategories||[];
+  const blank=document.createElement('option');blank.value='';blank.textContent='Not specified';
+  $('product-subcategory').replaceChildren(blank,...options.map(subtype=>{const option=document.createElement('option');option.value=subtype.id;option.textContent=subtype.en;return option;}));
+  if(selected&&!options.some(option=>option.id===selected)){const option=document.createElement('option');option.value=selected;option.textContent=selected;$('product-subcategory').append(option);}
+  $('product-subcategory').value=selected;
+}
+$('product-category').addEventListener('change',()=>renderSubcategories());
 function setBusy(value) {
   state.busy = value;
   for (const id of ['save-draft', 'publish-product', 'new-product', 'reload-catalog', 'disconnect']) $(id).disabled = value;
@@ -69,6 +77,7 @@ function openProduct(product = null, checkDirty = true) {
     'payment-url': product?.paymentUrl, 'payment-provider': product?.provider || 'PayPal',
   };
   for (const id of fields) $(id).value = values[id] ?? '';
+  renderSubcategories(product?.subcategory||'');
   $('editor-state').textContent = product ? product.published ? 'PUBLISHED PRODUCT' : 'DRAFT PRODUCT' : 'NEW PRODUCT';
   $('editor-heading').textContent = product?.title.en || 'Something good to add.';
   $('product-id').textContent = product ? product.id : '';
@@ -105,6 +114,7 @@ function readProduct(published) {
     id: state.selected, title, description: pair('description'), label: pair('label'), details: pair('details'),
     group: $('product-category').value === 'boxes' ? 'boxes' : 'pantry', category: $('product-category').value,
     producerId: $('product-producer').value, fulfillment: $('product-delivery').value,
+    subcategory: $('product-subcategory').value,
     price: $('product-price').value === '' ? null : Number($('product-price').value),
     image: { src: state.image.src, alt: { he: $('alt-he').value || title.he, en: $('alt-en').value || title.en || title.he } },
     paymentUrl: $('payment-url').value, provider: $('payment-provider').value, published,

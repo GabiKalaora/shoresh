@@ -19,7 +19,8 @@ test('Drafts are excluded from the customer catalog', () => {
   assert.deepEqual(visibleProducts({ version: 1, products: [product, draft] }).map(item => item.id), [product.id]);
 });
 test('Category, producer and delivery metadata survive owner catalog updates', () => {
-  const enriched = normalizeProduct({ ...product, category: 'bread', producerId: 'ishlechem', fulfillment: 'friday' });
+  const enriched = normalizeProduct({ ...product, category: 'bread', subcategory: 'rustic', producerId: 'ishlechem', fulfillment: 'friday' });
+  assert.equal(enriched.subcategory,'rustic');
   assert.equal(enriched.category, 'bread'); assert.equal(enriched.producerId, 'ishlechem'); assert.equal(enriched.fulfillment, 'friday');
   assert.throws(() => normalizeProduct({ ...product, category: 'unknown' }), /category/);
   assert.throws(() => normalizeProduct({ ...product, fulfillment: 'saturday' }), /schedule/);

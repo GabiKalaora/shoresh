@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { normalizeCatalog } from '../catalog-model.js';
 import { hebrew } from '../translations.js';
-import { categories, producers } from '../market.js';
+import { categories, producers, categoryPath } from '../market.js';
 
 export const escapeHtml = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
@@ -10,11 +10,11 @@ const localized = (product, field, tag, className = '') => '<' + tag + (classNam
 const money = price => price === null ? hebrew.priceSoon : new Intl.NumberFormat('he-IL', { style: 'currency', currency: 'ILS', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(price);
 const arrow = '<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>';
 
-function card(product) {
+export function renderProductCard(product) {
   const id = escapeHtml(product.id);
   const cta = product.group === 'boxes' ? 'chooseBox' : 'exploreProduct';
   const producer = producers.find(item => item.id === product.producerId);
-  return '<article class="product-card pantry-card" data-category="' + product.category + '" data-producer="' + product.producerId + '">'
+  return '<article class="product-card pantry-card" data-product-id="' + id + '" data-category="' + product.category + '" data-producer="' + product.producerId + '">'
     + '<button class="product-image" data-order="' + id + '" data-product-aria="' + id + '" aria-label="' + escapeHtml(product.title.he) + '">'
     + '<img src="' + escapeHtml(product.image.src) + '" width="840" height="700" loading="lazy" alt="' + escapeHtml(product.image.alt.he || product.title.he) + '" data-product-image="' + id + '">'
     + (product.label.he ? localized(product, 'label', 'span', 'product-label') : '')
@@ -24,7 +24,7 @@ function card(product) {
     + (producer ? '<p class="producer-reference"><span data-i18n="producerInspiration">' + escapeHtml(hebrew.producerInspiration) + '</span> <span data-producer-name="' + producer.id + '">' + escapeHtml(producer.name.he) + '</span></p>' : '')
     + (product.fulfillment === 'friday' ? '<p class="friday-only" data-i18n="fridayOnly">' + escapeHtml(hebrew.fridayOnly) + '</p>' : '')
     + localized(product, 'description', 'p') + '<div class="product-footer">' + localized(product, 'details', 'span')
-    + '<button class="text-link" data-order="' + id + '"><span data-i18n="' + cta + '">' + escapeHtml(hebrew[cta]) + '</span>' + arrow + '</button></div></div></article>';
+    + '<button class="text-link add-cart-button" data-add-to-cart="' + id + '"><span data-i18n="addToCart">' + escapeHtml(hebrew.addToCart) + '</span>' + arrow + '</button></div></div></article>';
 }
 
 export async function writeCatalogPages() {
@@ -34,18 +34,22 @@ export async function writeCatalogPages() {
   let html = await readFile(file, 'utf8');
   const gallery = categories.filter(category => category.featured && products.some(product => product.category === category.id)).map(category => {
     const count = products.filter(product => product.category === category.id).length;
-    return '<button type="button" class="category-tile" data-category-filter="' + category.id + '" aria-pressed="false">'
+    return '<a class="category-tile" href="' + categoryPath(category.id) + '" data-category-link="' + category.id + '">'
       + '<span class="category-photo"><img src="' + category.image + '" width="840" height="700" loading="lazy" alt=""></span>'
       + '<span class="category-tile-copy"><span class="category-title" data-category-title="' + category.id + '">' + escapeHtml(category.he) + '</span>'
       + '<span class="category-count" data-category-count="' + category.id + '">' + count + ' מוצרים</span>'
-      + '<span class="category-description" data-category-description="' + category.id + '">' + escapeHtml(category.description.he) + '</span></span></button>';
+      + '<span class="category-description" data-category-description="' + category.id + '">' + escapeHtml(category.description.he) + '</span></span></a>';
   }).join('\n');
   html = html.replace(/<!-- categories:start -->[\s\S]*?<!-- categories:end -->/, () => '<!-- categories:start -->\n<div class="category-overview" id="category-overview" role="group" aria-label="סינון מוצרים לפי קטגוריה" data-i18n-aria="catalogFilters">' + gallery + '</div>\n<!-- categories:end -->');
+  const featuredIds = ['produce','deli','oliveOil','goat-cheese','wine','honey'];
+  const featured = [...featuredIds.map(id=>products.find(product=>product.id===id)).filter(Boolean), ...products.filter(product=>!featuredIds.includes(product.id))].slice(0,6);
   const replacement = '<!-- catalog:shop:start -->\n<div class="shop-grid" id="catalog-grid">'
-    + products.map(card).join('\n') + '</div>\n<!-- catalog:shop:end -->';
+    + featured.map(renderProductCard).join('\n') + '</div>\n<!-- catalog:shop:end -->';
   const pattern = /<!-- catalog:shop:start -->[\s\S]*?<!-- catalog:shop:end -->/;
   if (!pattern.test(html)) throw new Error('Missing shop catalog marker');
   html = html.replace(pattern, () => replacement);
+  const shortcuts=categories.filter(category=>!category.featured&&(category.id==='all'||products.some(product=>product.category===category.id))).map(category=>'<a class="category-shortcut" href="'+categoryPath(category.id)+'"><span data-category-label="'+category.id+'">'+escapeHtml(category.he)+'</span><small>'+ (category.id==='all'?products.length:products.filter(product=>product.category===category.id).length)+'</small></a>').join('');
+  html=html.replace(/(<div class="category-filters" id="category-filters"[^>]*>)[\s\S]*?(<\/div>)/,(match,start,end)=>start+shortcuts+end);
   const options = products.map(product => '<option value="' + escapeHtml(product.id) + '">' + escapeHtml(product.title.he) + '</option>').join('');
   html = html.replace(/(<select id="order-product"[^>]*>)[\s\S]*?(<\/select>)/, (match,start,end)=>start+options+end);
   const profiles = producers.map(producer => '<article class="producer-card"><p class="eyebrow" data-maker="' + producer.id + '" data-maker-field="type">' + escapeHtml(producer.type.he) + '</p>'

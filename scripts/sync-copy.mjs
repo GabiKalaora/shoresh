@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { hebrew } from '../translations.js';
 import { storeConfig } from '../config.js';
 import { writeCatalogPages } from './render-catalog.mjs';
+import { writeStorefrontPages } from './render-storefront-pages.mjs';
 
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -33,6 +34,7 @@ export async function syncFallbackCopy() {
   html = html.replace(/(<select id="delivery-city"[^>]*>)[\s\S]*?(<\/select>)/,
     (match, start, end) => start + options + end);
   await writeFile(file, html);
+  await writeStorefrontPages();
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) await syncFallbackCopy();
