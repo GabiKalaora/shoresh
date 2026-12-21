@@ -1,13 +1,13 @@
 // Public directory references. These businesses are research examples, not confirmed SHORESH partners.
 export const categories = [
   { id: 'all', he: 'הכול', en: 'All' },
+  { id: 'oliveOil', he: 'שמנים', en: 'Oils', featured: true, image: './assets/olive-oil.webp', description: { he: 'מהזית, אל המטבח שלכם', en: 'From the olive grove to your kitchen' } },
+  { id: 'cheese', he: 'גבינות', en: 'Cheese', featured: true, image: './assets/fresh-cheese.webp', description: { he: 'טריות, בשלות ומלאות אופי', en: 'Fresh, matured and full of character' } },
+  { id: 'wine', he: 'יינות', en: 'Wine', featured: true, image: './assets/white-wine.webp', description: { he: 'אדום, לבן ורוזה מהאזור', en: 'Regional reds, whites and rosé' } },
+  { id: 'produce', he: 'פירות וירקות', en: 'Fruit & Vegetables', featured: true, image: './assets/harvest-box.webp', description: { he: 'העונה בוחרת, אתם נהנים', en: 'Chosen by the season, enjoyed by you' } },
   { id: 'boxes', he: 'מארזים', en: 'Boxes & Deli' },
-  { id: 'produce', he: 'מהשדה', en: 'Produce' },
-  { id: 'cheese', he: 'גבינות', en: 'Cheese' },
   { id: 'bread', he: 'לחמים', en: 'Bread' },
   { id: 'honey', he: 'דבש', en: 'Honey' },
-  { id: 'oliveOil', he: 'שמן זית', en: 'Olive Oil' },
-  { id: 'wine', he: 'יינות', en: 'Wine' },
   { id: 'pantry', he: 'למזווה', en: 'Pantry' },
 ];
 export const producers = [

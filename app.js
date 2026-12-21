@@ -115,7 +115,8 @@ function renderMarket() {
   document.querySelectorAll('#catalog-grid .product-card').forEach(card => {
     const product = products.find(item => item.id === card.querySelector('[data-order]').dataset.order);
     const maker = producers.find(item => item.id === product.producerId);
-    const searchable = [product.title.he, product.title.en, product.description.he, product.description.en, maker?.name.he, maker?.name.en].join(' ').normalize('NFKC').toLocaleLowerCase();
+    const category = categories.find(item => item.id === product.category);
+    const searchable = [product.title.he, product.title.en, product.description.he, product.description.en, maker?.name.he, maker?.name.en, category?.he, category?.en].join(' ').normalize('NFKC').toLocaleLowerCase();
     const visible = (activeCategory === 'all' || product.category === activeCategory) && (!producer || producer === product.producerId) && (!query || searchable.includes(query));
     card.hidden = !visible; if (visible) count++;
   });
@@ -123,16 +124,29 @@ function renderMarket() {
     const active = button.dataset.categoryFilter === activeCategory; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active));
   });
   document.querySelector('#product-count').textContent = t('productCount', { count });
+  document.querySelector('#category-results-title').textContent = activeCategory === 'all' ? t('categoryAllTitle') : categories.find(category => category.id === activeCategory)?.[language] || '';
+  document.querySelector('#catalog-grid').classList.toggle('category-selection', categories.some(category => category.id === activeCategory && category.featured));
   document.querySelector('#catalog-empty').hidden = count > 0;
 }
 
 function renderMarketControls() {
   const selected = document.querySelector('#producer-filter').value;
-  document.querySelector('#category-filters').replaceChildren(...categories.filter(category => category.id === 'all' || products.some(product => product.category === category.id)).map(category => {
+  document.querySelector('#category-filters').replaceChildren(...categories.filter(category => !category.featured && (category.id === 'all' || products.some(product => product.category === category.id))).map(category => {
     const button = document.createElement('button'); button.type = 'button'; button.dataset.categoryFilter = category.id;
     const count = category.id === 'all' ? products.length : products.filter(product => product.category === category.id).length;
     button.textContent = category[language] + ' · ' + count; return button;
   }));
+  document.querySelectorAll('[data-category-title]').forEach(element => { element.textContent = categories.find(category => category.id === element.dataset.categoryTitle)?.[language] || ''; });
+  document.querySelectorAll('[data-category-description]').forEach(element => { element.textContent = categories.find(category => category.id === element.dataset.categoryDescription)?.description[language] || ''; });
+  document.querySelectorAll('[data-category-count]').forEach(element => {
+    const count = products.filter(product => product.category === element.dataset.categoryCount).length;
+    element.textContent = t('productCount', { count });
+  });
+  document.querySelectorAll('.category-tile').forEach(button => {
+    const category = categories.find(item => item.id === button.dataset.categoryFilter);
+    const count = products.filter(product => product.category === category.id).length;
+    button.setAttribute('aria-label', category[language] + ' · ' + t('productCount', { count }));
+  });
   const placeholder = document.createElement('option'); placeholder.value = ''; placeholder.textContent = t('allProducers');
   document.querySelector('#producer-filter').replaceChildren(placeholder, ...producers.filter(maker => products.some(product => product.producerId === maker.id)).map(maker => {
     const option = document.createElement('option'); option.value = maker.id; option.textContent = maker.name[language]; return option;
@@ -267,10 +281,11 @@ menuToggle.addEventListener('click', () => {
 });
 mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
 document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
-document.querySelector('#category-filters').addEventListener('click', event => {
+document.querySelectorAll('#category-filters, #category-overview').forEach(container => container.addEventListener('click', event => {
   const button = event.target.closest('[data-category-filter]'); if (!button) return;
   activeCategory = button.dataset.categoryFilter; renderMarket();
-});
+  if (button.classList.contains('category-tile')) document.querySelector('#market-results').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+}));
 document.querySelector('#market-search').addEventListener('input', renderMarket);
 document.querySelector('#producer-filter').addEventListener('change', renderMarket);
 document.querySelector('#clear-filters').addEventListener('click', () => {

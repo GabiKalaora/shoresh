@@ -22,10 +22,10 @@ export const products = [
       "en": "Approx. 5 kg · 2–3 people"
     },
     "image": {
-      "src": "./assets/vegetables.webp",
+      "src": "./assets/harvest-box.webp",
       "alt": {
-        "he": "מבחר ירקות עונתיים צבעוניים",
-        "en": "A colourful selection of seasonal vegetables"
+        "he": "מארזים של ירקות שורש ותוצרת עונתית",
+        "en": "Boxes of root vegetables and seasonal produce"
       }
     },
     "price": 129,
@@ -124,10 +124,10 @@ export const products = [
       "en": "Approx. 7 kg · 4–5 people"
     },
     "image": {
-      "src": "./assets/vegetables.webp",
+      "src": "./assets/harvest-box.webp",
       "alt": {
-        "he": "מבחר ירקות עונתיים צבעוניים",
-        "en": "A colourful selection of seasonal vegetables"
+        "he": "מארזים של ירקות שורש ותוצרת עונתית",
+        "en": "Boxes of root vegetables and seasonal produce"
       }
     },
     "price": 169,
@@ -539,6 +539,278 @@ export const products = [
       }
     },
     "price": 169,
+    "paymentUrl": "",
+    "provider": "PayPal",
+    "published": true
+  },
+  {
+    "id": "picual-oil",
+    "group": "pantry",
+    "category": "oliveOil",
+    "fulfillment": "standard",
+    "producerId": "bodida",
+    "title": {
+      "he": "שמן זית פיקואל",
+      "en": "Picual Olive Oil"
+    },
+    "description": {
+      "he": "שמן זית בעל אופי ירוק ונוכחות מורגשת. לסלט עגבניות, ללחם טוב ולמנה שרוצה טעם ברור של זית.",
+      "en": "An olive oil with a green character and a bold presence. For tomato salad, good bread and dishes that call for a distinct olive flavour."
+    },
+    "label": {
+      "he": "אופי ירוק",
+      "en": "GREEN CHARACTER"
+    },
+    "details": {
+      "he": "500 מ״ל",
+      "en": "500 ml"
+    },
+    "image": {
+      "src": "./assets/olive-oil.webp",
+      "alt": {
+        "he": "שמן זית לצד זיתים וענפי זית",
+        "en": "Olive oil beside olives and olive branches"
+      }
+    },
+    "price": 72,
+    "paymentUrl": "",
+    "provider": "PayPal",
+    "published": true
+  },
+  {
+    "id": "coratina-oil",
+    "group": "pantry",
+    "category": "oliveOil",
+    "fulfillment": "standard",
+    "producerId": "bodida",
+    "title": {
+      "he": "שמן זית קורטינה",
+      "en": "Coratina Olive Oil"
+    },
+    "description": {
+      "he": "שמן זית בסגנון עשיר ומלא אופי, עם סיומת פלפלית. לתבשילי ירקות, לקטניות ולזילוף אחרון לפני ההגשה.",
+      "en": "A rich, characterful olive oil with a peppery finish. For vegetables, pulses and a final drizzle before serving."
+    },
+    "label": {
+      "he": "טעם שנשאר",
+      "en": "A LASTING FLAVOUR"
+    },
+    "details": {
+      "he": "500 מ״ל",
+      "en": "500 ml"
+    },
+    "image": {
+      "src": "./assets/olive-oil.webp",
+      "alt": {
+        "he": "בקבוק שמן זית עם זיתים",
+        "en": "An olive oil bottle with olives"
+      }
+    },
+    "price": 74,
+    "paymentUrl": "",
+    "provider": "PayPal",
+    "published": true
+  },
+  {
+    "id": "aged-goat-cheese",
+    "group": "pantry",
+    "category": "cheese",
+    "fulfillment": "standard",
+    "producerId": "iza",
+    "title": {
+      "he": "גבינת עיזים בשלה",
+      "en": "Matured Goat Cheese"
+    },
+    "description": {
+      "he": "גבינת עיזים בסגנון בשל, לפרוסות דקות ולצלחת גבינות של ערב. נהדרת לצד פרי עונתי וכוס יין.",
+      "en": "A matured-style goat cheese for thin slices and an evening cheese plate. Lovely with seasonal fruit and a glass of wine."
+    },
+    "label": {
+      "he": "מלאת אופי",
+      "en": "FULL OF CHARACTER"
+    },
+    "details": {
+      "he": "180 גרם · מוצר חלבי",
+      "en": "180 g · Contains milk"
+    },
+    "image": {
+      "src": "./assets/cheese-board.webp",
+      "alt": {
+        "he": "מבחר גבינות על צלחת כהה",
+        "en": "A selection of cheeses on a dark plate"
+      }
+    },
+    "price": 42,
+    "paymentUrl": "",
+    "provider": "PayPal",
+    "published": true
+  },
+  {
+    "id": "white-cheese",
+    "group": "pantry",
+    "category": "cheese",
+    "fulfillment": "standard",
+    "producerId": "iza",
+    "title": {
+      "he": "גבינה לבנה בסגנון פטה",
+      "en": "Feta-style White Cheese"
+    },
+    "description": {
+      "he": "גבינה לבנה ומלוחה בעדינות, לשילוב בסלט קצוץ, על ירקות צלויים או לצד לחם ושמן זית.",
+      "en": "A gently salty white cheese for chopped salad, roasted vegetables or good bread and olive oil."
+    },
+    "label": {
+      "he": "לסלט ולשולחן",
+      "en": "FOR SALADS & SHARING"
+    },
+    "details": {
+      "he": "200 גרם · מוצר חלבי",
+      "en": "200 g · Contains milk"
+    },
+    "image": {
+      "src": "./assets/fresh-cheese.webp",
+      "alt": {
+        "he": "גבינות לבנות בעבודת יד על מגש",
+        "en": "Handmade white cheeses on a tray"
+      }
+    },
+    "price": 34,
+    "paymentUrl": "",
+    "provider": "PayPal",
+    "published": true
+  },
+  {
+    "id": "white-wine",
+    "group": "pantry",
+    "category": "wine",
+    "fulfillment": "standard",
+    "producerId": "agur",
+    "title": {
+      "he": "יין לבן מהרי יהודה",
+      "en": "Judean Hills White Wine"
+    },
+    "description": {
+      "he": "יין לבן בסגנון רענן ופירותי, להגיש צונן לצד גבינות, ירקות וארוחת ערב קלילה.",
+      "en": "A fresh, fruity-style white wine, served chilled with cheeses, vegetables and a lighter dinner."
+    },
+    "label": {
+      "he": "רעננות בכוס",
+      "en": "FRESHNESS IN A GLASS"
+    },
+    "details": {
+      "he": "750 מ״ל · לגילאי 18+",
+      "en": "750 ml · Adults 18+"
+    },
+    "image": {
+      "src": "./assets/white-wine.webp",
+      "alt": {
+        "he": "כוס יין לבן בגוון זהוב",
+        "en": "A glass of golden white wine"
+      }
+    },
+    "price": 95,
+    "paymentUrl": "",
+    "provider": "PayPal",
+    "published": true
+  },
+  {
+    "id": "rose-wine",
+    "group": "pantry",
+    "category": "wine",
+    "fulfillment": "standard",
+    "producerId": "agur",
+    "title": {
+      "he": "רוזה לשולחן",
+      "en": "Rosé for the Table"
+    },
+    "description": {
+      "he": "יין רוזה בסגנון יבש ועדין, למפגש בצהריים, לפיקניק או לערב שנפתח בנחת.",
+      "en": "A gentle, dry-style rosé for lunch with friends, a picnic or an unhurried evening."
+    },
+    "label": {
+      "he": "פותחים בנחת",
+      "en": "AN UNHURRIED POUR"
+    },
+    "details": {
+      "he": "750 מ״ל · לגילאי 18+",
+      "en": "750 ml · Adults 18+"
+    },
+    "image": {
+      "src": "./assets/rose-wine.webp",
+      "alt": {
+        "he": "יין רוזה נמזג לכוס",
+        "en": "Rosé wine being poured into a glass"
+      }
+    },
+    "price": 99,
+    "paymentUrl": "",
+    "provider": "PayPal",
+    "published": true
+  },
+  {
+    "id": "seasonal-apples",
+    "group": "pantry",
+    "category": "produce",
+    "fulfillment": "standard",
+    "producerId": "havivian",
+    "title": {
+      "he": "תפוחי עונה",
+      "en": "Seasonal Apples"
+    },
+    "description": {
+      "he": "תפוחים פריכים לאכילה כמו שהם, לסלט או לתבנית בתנור. הזן נבחר לפי העונה והזמינות.",
+      "en": "Crisp apples to enjoy fresh, add to salad or bake. The variety follows the season and availability."
+    },
+    "label": {
+      "he": "פריך ועונתי",
+      "en": "CRISP & SEASONAL"
+    },
+    "details": {
+      "he": "מארז 1 ק״ג",
+      "en": "1 kg pack"
+    },
+    "image": {
+      "src": "./assets/apples.webp",
+      "alt": {
+        "he": "תפוח אדום על רקע בהיר",
+        "en": "A red apple on a pale background"
+      }
+    },
+    "price": 14,
+    "paymentUrl": "",
+    "provider": "PayPal",
+    "published": true
+  },
+  {
+    "id": "clementines",
+    "group": "pantry",
+    "category": "produce",
+    "fulfillment": "standard",
+    "producerId": "havivian",
+    "title": {
+      "he": "קלמנטינות מהעונה",
+      "en": "Seasonal Clementines"
+    },
+    "description": {
+      "he": "קלמנטינות ריחניות שקל לקלף, לקערת הפירות, לקופסת האוכל ולמשהו מתוק באמצע היום.",
+      "en": "Fragrant, easy-peeling clementines for the fruit bowl, lunchbox or a sweet pause in the day."
+    },
+    "label": {
+      "he": "מתיקות של חורף",
+      "en": "A LITTLE WINTER SWEETNESS"
+    },
+    "details": {
+      "he": "מארז 1 ק״ג",
+      "en": "1 kg pack"
+    },
+    "image": {
+      "src": "./assets/clementines.webp",
+      "alt": {
+        "he": "פירות הדר עם עלים ירוקים",
+        "en": "Citrus fruit with green leaves"
+      }
+    },
+    "price": 12,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true

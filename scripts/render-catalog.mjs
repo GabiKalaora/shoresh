@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { normalizeCatalog } from '../catalog-model.js';
 import { hebrew } from '../translations.js';
-import { producers } from '../market.js';
+import { categories, producers } from '../market.js';
 
 export const escapeHtml = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
@@ -32,6 +32,15 @@ export async function writeCatalogPages() {
   const products = catalog.products.filter(product => product.published);
   const file = new URL('../index.html', import.meta.url);
   let html = await readFile(file, 'utf8');
+  const gallery = categories.filter(category => category.featured && products.some(product => product.category === category.id)).map(category => {
+    const count = products.filter(product => product.category === category.id).length;
+    return '<button type="button" class="category-tile" data-category-filter="' + category.id + '" aria-pressed="false">'
+      + '<span class="category-photo"><img src="' + category.image + '" width="840" height="700" loading="lazy" alt=""></span>'
+      + '<span class="category-tile-copy"><span class="category-title" data-category-title="' + category.id + '">' + escapeHtml(category.he) + '</span>'
+      + '<span class="category-count" data-category-count="' + category.id + '">' + count + ' מוצרים</span>'
+      + '<span class="category-description" data-category-description="' + category.id + '">' + escapeHtml(category.description.he) + '</span></span></button>';
+  }).join('\n');
+  html = html.replace(/<!-- categories:start -->[\s\S]*?<!-- categories:end -->/, () => '<!-- categories:start -->\n<div class="category-overview" id="category-overview" role="group" aria-label="סינון מוצרים לפי קטגוריה" data-i18n-aria="catalogFilters">' + gallery + '</div>\n<!-- categories:end -->');
   const replacement = '<!-- catalog:shop:start -->\n<div class="shop-grid" id="catalog-grid">'
     + products.map(card).join('\n') + '</div>\n<!-- catalog:shop:end -->';
   const pattern = /<!-- catalog:shop:start -->[\s\S]*?<!-- catalog:shop:end -->/;

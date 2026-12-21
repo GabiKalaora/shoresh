@@ -8,7 +8,7 @@ A fast, bilingual static market for produce boxes, cheeses, breads, honey, olive
 
 Run **npm run dev** and open http://localhost:5173. Run **npm test** for scheduling and checkout checks. Run **npm run build** to create the deployable **dist/** folder. The build also syncs the Hebrew fallback HTML from translations.js and the regional settings. You can also serve the root folder with any ordinary static HTTP server; opening index.html directly as a file does not support JavaScript modules.
 
-Hebrew is the default. The English switch remembers the choice on the same browser. The 16-product presentation collection has illustrative descriptions, pack sizes, prices and licensed stock photography. Stripe, PayPal, and Bit buttons remain inactive. No order is collected or payment made. Named businesses are independent directory references, not confirmed suppliers; see [PRODUCER_RESEARCH.md](PRODUCER_RESEARCH.md).
+Hebrew is the default. The English switch remembers the choice on the same browser. The 24-product presentation collection has illustrative descriptions, pack sizes, prices and licensed stock photography. Stripe, PayPal, and Bit buttons remain inactive. No order is collected or payment made. Named businesses are independent directory references, not confirmed suppliers; see [PRODUCER_RESEARCH.md](PRODUCER_RESEARCH.md).
 
 ## Change the business settings
 
