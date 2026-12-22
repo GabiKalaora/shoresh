@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { access } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
 import { normalizeCatalog, normalizeProduct, visibleProducts } from '../catalog-model.js';
 import { escapeHtml } from '../scripts/render-catalog.mjs';
-import { categories, categoryPath } from '../market.js';
+import { categories, categoryPath, producers } from '../market.js';
 import { GitHubCatalog, encodeUtf8, decodeUtf8 } from '../admin/github.js';
 
 const settings = { owner: 'GabiKalaora', repository: 'shoresh', branch: 'main', catalogPath: 'content/products.json' };
@@ -21,12 +21,28 @@ test('Drafts are excluded from the customer catalog', () => {
   assert.deepEqual(visibleProducts({ version: 1, products: [product, draft] }).map(item => item.id), [product.id]);
 });
 test('Category, producer and delivery metadata survive owner catalog updates', () => {
-  const enriched = normalizeProduct({ ...product, category: 'bread', subcategory: 'rustic', producerId: 'ishlechem', fulfillment: 'friday' });
+  const enriched = normalizeProduct({ ...product, category: 'bread', subcategory: 'rustic', producerId: 'stone-grain', fulfillment: 'friday' });
   assert.equal(enriched.subcategory,'rustic');
-  assert.equal(enriched.category, 'bread'); assert.equal(enriched.producerId, 'ishlechem'); assert.equal(enriched.fulfillment, 'friday');
+  assert.equal(enriched.category, 'bread'); assert.equal(enriched.producerId, 'stone-grain'); assert.equal(enriched.fulfillment, 'friday');
   assert.throws(() => normalizeProduct({ ...product, category: 'unknown' }), /category/);
   assert.throws(() => normalizeProduct({ ...product, fulfillment: 'saturday' }), /schedule/);
   assert.throws(() => normalizeProduct({ ...product, producerId: '<script>' }), /producer/);
+});
+test('Presentation catalog references fictional bilingual producers without source URLs', async () => {
+  const producerIds = new Set(producers.map(item => item.id));
+  assert.equal(producerIds.size, producers.length);
+  for (const producer of producers) {
+    assert.equal(producer.fictional, true);
+    assert.ok(!('source' in producer) && !('sourceURL' in producer));
+    assert.ok(categories.some(category => category.id === producer.category && category.id !== 'all'));
+    for (const field of ['name', 'location', 'type', 'description']) {
+      assert.ok(producer[field].he && producer[field].en);
+    }
+  }
+  const catalog = normalizeCatalog(JSON.parse(await readFile(new URL('../content/products.json', import.meta.url), 'utf8')));
+  for (const item of catalog.products) {
+    assert.ok(!item.producerId || producerIds.has(item.producerId), item.id + ' has an unknown producer');
+  }
 });
 test('Bread and honey have complete homepage category cards', async () => {
   for (const id of ['bread', 'honey']) {
