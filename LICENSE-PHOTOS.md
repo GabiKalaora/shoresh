@@ -1,6 +1,6 @@
 # Image credits
 
-Photos are licensed under the [Unsplash License](https://unsplash.com/license). They are illustrative stock photography, not photographs of SHORESH products or the Judean Hills.
+Most photos are licensed under the [Unsplash License](https://unsplash.com/license); the pickle-jars photograph has its separate credit and license below. They are illustrative stock photography, not photographs of SHORESH products or the Judean Hills.
 
 - assets/hero.webp: Unsplash image ID photo-1543362906-acfc16c67564.
 - assets/share-market.webp: landscape crop of the same licensed hero photograph for link previews.
@@ -22,6 +22,8 @@ Photos are licensed under the [Unsplash License](https://unsplash.com/license). 
 
 Images were resized and compressed to WebP. Replace them with your own product photographs before advertising actual packages. The delivery map is an original simplified illustration of planned routes; it is not a geographic coverage guarantee.
 
-assets/pickles.webp is an original SHORESH illustration rendered from assets/pickles.svg. It depicts sample jars, not actual product photography, and is not an Unsplash photograph.
+assets/pickles.webp is the retained original SHORESH illustration rendered from assets/pickles.svg. It is no longer used by the current catalog, depicts sample jars rather than actual products, and is not an Unsplash photograph.
+
+assets/pickles-jars.webp: ArmbrustAnna, [Pickled vegetables / Pickles / Food](https://pixabay.com/photos/pickled-vegetables-pickles-food-2110970/), published March 2, 2017 on Pixabay. This pre-January-9-2019 photograph is available under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) according to [Pixabay Terms section 4](https://pixabay.com/service/terms/); the photo page also identifies free use under the [Pixabay Content License](https://pixabay.com/service/license-summary/). It was resized and compressed to WebP, with display crops centered on the jars. It is an illustrative market photograph, not a photograph of actual SHORESH products.
 
 Heebo and Cormorant Garamond are provided by Google Fonts under the SIL Open Font License. Their licenses are included in assets/OFL-heebo.txt and assets/OFL-cormorantgaramond.txt. Fonts are served locally.

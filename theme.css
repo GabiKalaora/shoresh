@@ -319,6 +319,7 @@ html[dir=rtl] .map-caption { font-size: 24px; letter-spacing: -.02em; }
 .category-tile { display: block; border: 1px solid #d8dfd1; border-radius: 24px; padding: 8px; color: var(--green); background: var(--paper); text-align: start; overflow: hidden; transition: border-color .2s, box-shadow .2s; }
 .category-photo { display: block; height: 200px; border-radius: 18px; overflow: hidden; background: #eceee4; }
 .category-photo img { transition: transform .3s; }
+.category-tile[data-category-link=pickles] .category-photo img,.product-card[data-category=pickles] .product-image img,body[data-category=pickles] .category-hero > img { object-position: 50% 55%; }
 .category-tile:hover .category-photo img { transform: scale(1.025); }
 .category-tile.active { border-color: var(--green); box-shadow: 0 0 0 1px var(--green); }
 .category-tile-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 10px; padding: 18px 10px 14px; align-items: center; }

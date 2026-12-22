@@ -898,10 +898,10 @@ export const products = [
       "en": "Sample jar · Pack size to be confirmed"
     },
     "image": {
-      "src": "./assets/pickles.webp",
+      "src": "./assets/pickles-jars.webp",
       "alt": {
-        "he": "איור להמחשה של צנצנות חמוצים וירקות כבושים",
-        "en": "Illustration of jars of pickles and pickled vegetables"
+        "he": "צנצנות זכוכית עם מבחר ירקות כבושים צבעוניים",
+        "en": "Glass jars filled with assorted colorful pickled vegetables"
       }
     },
     "price": null,
@@ -933,10 +933,10 @@ export const products = [
       "en": "Sample jar · Selection to be confirmed"
     },
     "image": {
-      "src": "./assets/pickles.webp",
+      "src": "./assets/pickles-jars.webp",
       "alt": {
-        "he": "איור להמחשה של צנצנות חמוצים וירקות כבושים",
-        "en": "Illustration of jars of pickles and pickled vegetables"
+        "he": "צנצנות זכוכית עם מבחר ירקות כבושים צבעוניים",
+        "en": "Glass jars filled with assorted colorful pickled vegetables"
       }
     },
     "price": null,
@@ -968,10 +968,10 @@ export const products = [
       "en": "Sample jar · Details to follow"
     },
     "image": {
-      "src": "./assets/pickles.webp",
+      "src": "./assets/pickles-jars.webp",
       "alt": {
-        "he": "איור להמחשה של צנצנות חמוצים וירקות כבושים",
-        "en": "Illustration of jars of pickles and pickled vegetables"
+        "he": "צנצנות זכוכית עם מבחר ירקות כבושים צבעוניים",
+        "en": "Glass jars filled with assorted colorful pickled vegetables"
       }
     },
     "price": null,

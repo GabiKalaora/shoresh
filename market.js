@@ -8,7 +8,7 @@ export const categories = [
   { id: 'boxes', he: 'סלסלות ומארזים', en: 'Baskets & Boxes', featured: true, image: './assets/cheese-board.webp', description: { he: 'לשולחן, לפיקניק ולמתנה', en: 'For the table, a picnic or a gift' } },
   { id: 'bread', he: 'לחמים', en: 'Bread', featured: true, image: './assets/bread.webp', description: { he: 'מחמצת טובה, מהתנור לשולחן', en: 'Good sourdough, from oven to table' } },
   { id: 'honey', he: 'דבש', en: 'Honey', featured: true, image: './assets/honey.webp', description: { he: 'מתיקות טבעית, מהפריחה לצנצנת', en: 'Natural sweetness, from blossom to jar' } },
-  { id: 'pickles', he: 'חמוצים וירקות כבושים', en: 'Pickles & Pickled Vegetables', featured: true, image: './assets/pickles.webp', description: { he: 'קצת חמיצות, הרבה אופי', en: 'A little tang, plenty of character' } },
+  { id: 'pickles', he: 'חמוצים וירקות כבושים', en: 'Pickles & Pickled Vegetables', featured: true, image: './assets/pickles-jars.webp', description: { he: 'קצת חמיצות, הרבה אופי', en: 'A little tang, plenty of character' } },
   { id: 'pantry', he: 'למזווה', en: 'Pantry' },
 ];
 const slugs = { all: 'shop', oliveOil: 'oils', cheese: 'cheese', wine: 'wine', produce: 'fruit-vegetables', boxes: 'baskets-boxes', bread: 'bread', honey: 'honey', pickles: 'pickles', pantry: 'pantry' };
