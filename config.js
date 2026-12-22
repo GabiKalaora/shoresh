@@ -21,7 +21,7 @@ export const storeConfig = {
   products: {},
   // Optional public business contacts. WhatsApp needs international digits only.
   whatsappNumber: '',
-  contactEmail: '',
+  contactEmail: 'gabikalaora@gmail.com',
   // Illustrative regions for the planned nationwide service.
   // Confirm actual cities, routes, and delivery fees before enabling orders.
   deliveryAreas: [

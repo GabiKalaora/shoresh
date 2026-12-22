@@ -343,6 +343,22 @@ Object.assign(hebrew, {
 });
 
 for (const [key,en,he] of [
+  ['contactNav','Contact us','צרו קשר'],
+  ['contactEyebrow','GOOD THINGS START WITH A CONVERSATION','דברים טובים מתחילים בשיחה'],
+  ['contactTitle','Let’s keep in touch.','בואו נשמור על קשר.'],
+  ['contactIntro','Questions about SHORESH, or interested in growing something good together? We’d love to hear from you.','יש לכם שאלה על שורש, או רצון להצמיח איתנו משהו טוב? נשמח לשמוע מכם.'],
+  ['contactCustomerTitle','For customers','ללקוחות'],
+  ['contactCustomerText','Ask us about the products, boxes or planned delivery areas. Ordering is not open yet, but the conversation is.','שאלו אותנו על המוצרים, המארזים או אזורי המשלוח המתוכננים. ההזמנות עדיין לא פתוחות, אבל השיחה כן.'],
+  ['contactCustomerAction','Email customer inquiries','לשאלות לקוחות בדוא״ל'],
+  ['contactCustomerSubject','Customer inquiry | SHORESH','שאלה של לקוח לשורש'],
+  ['contactProducerTitle','For farms and local makers','לחקלאים וליצרנים מקומיים'],
+  ['contactProducerText','Grow produce, make cheese, bake bread or create other good things? Tell us about your farm or business and explore a future partnership.','מגדלים תוצרת, מייצרים גבינות, אופים לחם או יוצרים דברים טובים אחרים? ספרו לנו על המשק או העסק שלכם ונכיר לקראת שיתוף פעולה.'],
+  ['contactProducerAction','Discuss a farm partnership','לפנייה לשיתוף פעולה'],
+  ['contactProducerSubject','Farm or producer inquiry | SHORESH','פנייה של משק או יצרן לשורש'],
+  ['contactHelp','Have a question? Get in touch','יש שאלה? דברו איתנו'],
+]) { dynamicEnglish[key]=en; hebrew[key]=he; }
+
+for (const [key,en,he] of [
   ['addToCart','Add to cart','להוסיף לעגלה'],
   ['addNamedProduct','Add {name} to cart','הוספת {name} לעגלה'],
   ['addedToCart','{quantity} × {name} — added to cart','{quantity} × {name} — בעגלה'],

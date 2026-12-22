@@ -5,6 +5,7 @@ import { getDeliverySchedule } from './schedule.js';
 import { categories, producers, categoryPath } from './market.js';
 import { CART_KEY, normalizeCart, addCartItem, updateCartItem, cartSummary, cartDeliveryDates } from './cart-model.js';
 import { english, dynamicEnglish, hebrew } from './translations.js';
+import { emailLink } from './contact-model.js';
 Object.assign(english, dynamicEnglish);
 const redirect = getBrandedUrl(window.location,storeConfig.publicOrigin);
 if (redirect) window.location.replace(redirect);
@@ -132,7 +133,7 @@ function renderHomeSchedule() {
 }
 function contactUrl() {
   if(/^\d{9,15}$/.test(storeConfig.whatsappNumber))return 'https://wa.me/'+storeConfig.whatsappNumber+'?text='+encodeURIComponent(t('contactText'));
-  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(storeConfig.contactEmail))return 'mailto:'+storeConfig.contactEmail;
+  if(emailLink(storeConfig.contactEmail))return emailLink(storeConfig.contactEmail);
   return null;
 }
 function renderPolicy() {
@@ -152,6 +153,14 @@ function renderLanguage() {
   document.querySelectorAll('[data-product-aria]').forEach(el=>{const product=byId.get(el.dataset.productAria);if(product)el.setAttribute('aria-label',product.title[language]);});
   document.querySelectorAll('[data-price]').forEach(el=>{el.textContent=money(byId.get(el.dataset.price)?.price);});
   document.querySelectorAll('[data-add-to-cart]').forEach(el=>{const product=byId.get(el.dataset.addToCart);el.disabled=!product;if(product)el.setAttribute('aria-label',t('addNamedProduct',{name:product.title[language]}));});
+  document.querySelectorAll('[data-contact]').forEach(link=>{
+    const href=emailLink(storeConfig.contactEmail,t(link.dataset.contact==='producer'?'contactProducerSubject':'contactCustomerSubject'));
+    link.hidden=!href;if(href)link.href=href;
+  });
+  document.querySelectorAll('[data-contact-address]').forEach(link=>{
+    const href=emailLink(storeConfig.contactEmail);link.hidden=!href;
+    if(href){link.href=href;link.textContent=storeConfig.contactEmail;}
+  });
   document.querySelectorAll('[data-maker]').forEach(el=>{const maker=producers.find(item=>item.id===el.dataset.maker);if(maker)el.textContent=maker[el.dataset.makerField][language];});
   document.querySelectorAll('[data-producer-name]').forEach(el=>{const maker=producers.find(item=>item.id===el.dataset.producerName);if(maker)el.textContent=maker.name[language];});
   for(const [attribute,field] of [['categoryTitle',null],['categoryLabel',null],['categoryHeading',null],['categoryDescription','description']]){

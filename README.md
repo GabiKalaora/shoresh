@@ -1,5 +1,7 @@
 # שורש / SHORESH
 
+Customer and farm-owner contact use the public email in **config.js**. A compact contact section and footer links open the visitor's email application; no signup or personal-data capture is added. See [CONTACT_REVIEW.md](CONTACT_REVIEW.md) for the contact review and instructions for replacing the temporary address.
+
 Public storefront: **https://shoresh-israel.pages.dev/**. Owner studio: **https://shoresh-israel.pages.dev/admin/**. Cloudflare Pages is connected to GabiKalaora/shoresh and automatically builds the main branch. Legacy GitHub Pages links redirect to this branded address; localhost previews remain local.
 
 The market now has independent category pages and one shared cart. Examples: [Cheese](https://shoresh-israel.pages.dev/categories/cheese/), [Baskets & Boxes](https://shoresh-israel.pages.dev/categories/baskets-boxes/), [All products](https://shoresh-israel.pages.dev/shop/) and [Cart](https://shoresh-israel.pages.dev/cart/). Category pages include all published products in their category, with product-type and maker filters and search. The homepage focuses on category navigation and the Friday Box; product cards are shown on category pages and the all-products page.
