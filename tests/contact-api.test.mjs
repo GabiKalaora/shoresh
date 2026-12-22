@@ -406,7 +406,7 @@ for (const deliveryStatus of [400, 401, 403, 409, 429, 500]) {
 for (const delivery of [{}, { id: null }, { id: '' }, { id: 'not-a-delivery-uuid' }, { id: '<script>bad</script>' }]) {
   test(`Resend 2xx without a valid delivery ID is not success: ${JSON.stringify(delivery)}`, async t => {
     const api = await setup(t, { delivery });
-    await error(await api.send(), 502, 'delivery_failed');
+    await error(await api.send(), 504, 'delivery_unknown');
   });
 }
 
@@ -418,14 +418,14 @@ for (const deliveryStatus of [200, 201, 202]) {
   });
 }
 
-test('Resend malformed JSON is a delivery failure; transport errors are ambiguous', async t => {
+test('Resend malformed successful JSON and transport errors preserve delivery uncertainty', async t => {
   let malformed = true;
   const api = await setup(t, { fetch: async url => {
     if (url === VERIFY_URL) return new Response(JSON.stringify({ success: true, action: 'contact', hostname: new URL(ORIGIN).hostname }));
     if (malformed) return new Response('provider non-JSON private diagnostics');
     throw new TypeError(`private transport details ${ENV.RESEND_API_KEY}`);
   } });
-  await error(await api.send(), 502, 'delivery_failed');
+  await error(await api.send(), 504, 'delivery_unknown');
   malformed = false;
   await error(await api.send(), 504, 'delivery_unknown');
 });

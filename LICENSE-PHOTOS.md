@@ -22,4 +22,6 @@ Photos are licensed under the [Unsplash License](https://unsplash.com/license). 
 
 Images were resized and compressed to WebP. Replace them with your own product photographs before advertising actual packages. The delivery map is an original simplified illustration of planned routes; it is not a geographic coverage guarantee.
 
+assets/pickles.webp is an original SHORESH illustration rendered from assets/pickles.svg. It depicts sample jars, not actual product photography, and is not an Unsplash photograph.
+
 Heebo and Cormorant Garamond are provided by Google Fonts under the SIL Open Font License. Their licenses are included in assets/OFL-heebo.txt and assets/OFL-cormorantgaramond.txt. Fonts are served locally.

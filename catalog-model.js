@@ -1,5 +1,5 @@
 const groups = new Set(['boxes', 'pantry']);
-const categories = new Set(['boxes', 'produce', 'cheese', 'bread', 'honey', 'oliveOil', 'wine', 'pantry']);
+const categories = new Set(['boxes', 'produce', 'cheese', 'bread', 'honey', 'oliveOil', 'wine', 'pickles', 'pantry']);
 const providers = new Set(['PayPal', 'Stripe', 'Bit']);
 const text = (value, limit, field) => {
   if (typeof value !== 'string' || value.length > limit) throw new Error('Invalid ' + field);

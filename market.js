@@ -8,9 +8,10 @@ export const categories = [
   { id: 'boxes', he: 'סלסלות ומארזים', en: 'Baskets & Boxes', featured: true, image: './assets/cheese-board.webp', description: { he: 'לשולחן, לפיקניק ולמתנה', en: 'For the table, a picnic or a gift' } },
   { id: 'bread', he: 'לחמים', en: 'Bread', featured: true, image: './assets/bread.webp', description: { he: 'מחמצת טובה, מהתנור לשולחן', en: 'Good sourdough, from oven to table' } },
   { id: 'honey', he: 'דבש', en: 'Honey', featured: true, image: './assets/honey.webp', description: { he: 'מתיקות טבעית, מהפריחה לצנצנת', en: 'Natural sweetness, from blossom to jar' } },
+  { id: 'pickles', he: 'חמוצים וירקות כבושים', en: 'Pickles & Pickled Vegetables', featured: true, image: './assets/pickles.webp', description: { he: 'קצת חמיצות, הרבה אופי', en: 'A little tang, plenty of character' } },
   { id: 'pantry', he: 'למזווה', en: 'Pantry' },
 ];
-const slugs = { all: 'shop', oliveOil: 'oils', cheese: 'cheese', wine: 'wine', produce: 'fruit-vegetables', boxes: 'baskets-boxes', bread: 'bread', honey: 'honey', pantry: 'pantry' };
+const slugs = { all: 'shop', oliveOil: 'oils', cheese: 'cheese', wine: 'wine', produce: 'fruit-vegetables', boxes: 'baskets-boxes', bread: 'bread', honey: 'honey', pickles: 'pickles', pantry: 'pantry' };
 const subcategories = {
   cheese: [{id:'fresh',he:'גבינות טריות',en:'Fresh cheeses'},{id:'matured',he:'גבינות בשלות',en:'Matured cheeses'},{id:'selection',he:'מבחרי גבינות',en:'Cheese selections'}],
   oliveOil: [{id:'nabali',he:'נאבלי',en:'Nabali'},{id:'picual',he:'פיקואל',en:'Picual'},{id:'coratina',he:'קורטינה',en:'Coratina'},{id:'kitchen',he:'למטבח',en:'Kitchen bottles'}],
@@ -19,6 +20,7 @@ const subcategories = {
   boxes: [{id:'harvest',he:'מארזי שדה',en:'Harvest boxes'},{id:'deli',he:'מארזי מעדנייה',en:'Deli boxes'},{id:'picnic',he:'סלסלות פיקניק',en:'Picnic baskets'},{id:'friday',he:'מארז שישי',en:'Friday Box'}],
   bread: [{id:'rustic',he:'מחמצת כפרית',en:'Rustic sourdough'},{id:'spelt',he:'כוסמין',en:'Spelt'}],
   honey: [{id:'wildflower',he:'פרחי בר',en:'Wildflower'},{id:'family',he:'למזווה המשפחתי',en:'Family pantry'}],
+  pickles: [{id:'cucumbers',he:'מלפפונים',en:'Cucumbers'},{id:'mixed',he:'מבחר ירקות',en:'Mixed vegetables'},{id:'cabbage',he:'כרוב',en:'Cabbage'}],
 };
 for (const category of categories) { category.slug = slugs[category.id]; category.subcategories = subcategories[category.id] || []; }
 export const categoryPath = id => id === 'all' ? './shop/' : './categories/' + slugs[id] + '/';

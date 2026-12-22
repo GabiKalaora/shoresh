@@ -873,5 +873,110 @@ export const products = [
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
+  },
+  {
+    "id": "pickled-cucumbers",
+    "group": "pantry",
+    "category": "pickles",
+    "subcategory": "cucumbers",
+    "fulfillment": "standard",
+    "producerId": "",
+    "title": {
+      "he": "מלפפונים כבושים",
+      "en": "Pickled Cucumbers"
+    },
+    "description": {
+      "he": "צנצנת מלפפונים כבושים לצד הכריך או הארוחה. מוצר לדוגמה; המתכון, התכולה והמחיר יאושרו עם היצרן לפני ההשקה.",
+      "en": "A jar of pickled cucumbers for a sandwich or shared meal. Sample product; recipe, contents and price will be confirmed with the maker before launch."
+    },
+    "label": {
+      "he": "מוצר לדוגמה",
+      "en": "SAMPLE PRODUCT"
+    },
+    "details": {
+      "he": "צנצנת לדוגמה · גודל ייקבע בהמשך",
+      "en": "Sample jar · Pack size to be confirmed"
+    },
+    "image": {
+      "src": "./assets/pickles.webp",
+      "alt": {
+        "he": "איור להמחשה של צנצנות חמוצים וירקות כבושים",
+        "en": "Illustration of jars of pickles and pickled vegetables"
+      }
+    },
+    "price": null,
+    "paymentUrl": "",
+    "provider": "PayPal",
+    "published": true
+  },
+  {
+    "id": "mixed-pickled-vegetables",
+    "group": "pantry",
+    "category": "pickles",
+    "subcategory": "mixed",
+    "fulfillment": "standard",
+    "producerId": "",
+    "title": {
+      "he": "מבחר ירקות כבושים",
+      "en": "Mixed Pickled Vegetables"
+    },
+    "description": {
+      "he": "מבחר ירקות כבושים להוסיף לשולחן ולצלחת. מוצר לדוגמה; סוגי הירקות, המתכון והתכולה ייקבעו עם היצרן.",
+      "en": "A selection of pickled vegetables for the table. Sample product; vegetables, recipe and contents will be agreed with the maker."
+    },
+    "label": {
+      "he": "מוצר לדוגמה",
+      "en": "SAMPLE PRODUCT"
+    },
+    "details": {
+      "he": "צנצנת לדוגמה · מבחר ייקבע בהמשך",
+      "en": "Sample jar · Selection to be confirmed"
+    },
+    "image": {
+      "src": "./assets/pickles.webp",
+      "alt": {
+        "he": "איור להמחשה של צנצנות חמוצים וירקות כבושים",
+        "en": "Illustration of jars of pickles and pickled vegetables"
+      }
+    },
+    "price": null,
+    "paymentUrl": "",
+    "provider": "PayPal",
+    "published": true
+  },
+  {
+    "id": "pickled-cabbage",
+    "group": "pantry",
+    "category": "pickles",
+    "subcategory": "cabbage",
+    "fulfillment": "standard",
+    "producerId": "",
+    "title": {
+      "he": "כרוב כבוש",
+      "en": "Pickled Cabbage"
+    },
+    "description": {
+      "he": "כרוב כבוש לתוספת קטנה לצד הארוחה. מוצר לדוגמה; פרטי ההכנה, התכולה והמחיר יאושרו לפני פתיחת ההזמנות.",
+      "en": "Pickled cabbage as a small accompaniment to a meal. Sample product; preparation details, contents and price will be confirmed before ordering opens."
+    },
+    "label": {
+      "he": "מוצר לדוגמה",
+      "en": "SAMPLE PRODUCT"
+    },
+    "details": {
+      "he": "צנצנת לדוגמה · פרטים יתווספו בהמשך",
+      "en": "Sample jar · Details to follow"
+    },
+    "image": {
+      "src": "./assets/pickles.webp",
+      "alt": {
+        "he": "איור להמחשה של צנצנות חמוצים וירקות כבושים",
+        "en": "Illustration of jars of pickles and pickled vegetables"
+      }
+    },
+    "price": null,
+    "paymentUrl": "",
+    "provider": "PayPal",
+    "published": true
   }
 ];

@@ -6,9 +6,59 @@ export function initContactDialog({ t }) {
   const dialog = $('contact-dialog');
   if (!dialog) return null;
   const form = $('contact-message-form');
+  const direct = storeConfig.contactDelivery === 'direct';
+  const endpoint = new URL('./api/contact', document.baseURI);
   let audience = 'customer';
-  let delivery = new URLSearchParams(location.search).get('contact_delivery') === 'demo' ? 'demo' : 'draft';
+  let delivery = direct ? 'direct' : new URLSearchParams(location.search).get('contact_delivery') === 'demo' ? 'demo' : 'draft';
   let state = 'editing', opener = null, generation = 0, draftBody = '', errorField = '';
+  let session = 0, capability = null, token = '', widget = null, challengeScript;
+  let directStatus = 'contactDirectChecking', sendError = '';
+
+  function clearChallenge() {
+    token = '';
+    if (widget !== null && window.turnstile) window.turnstile.remove(widget);
+    widget = null;
+    $('contact-security').replaceChildren();
+  }
+
+  async function prepareDirect(version) {
+    try {
+      const response = await fetch(endpoint, { credentials: 'same-origin', redirect: 'error', signal: AbortSignal.timeout(8000) });
+      const result = response.ok ? await response.json() : { enabled: false };
+      if (version !== session || !dialog.open || delivery !== 'direct') return;
+      capability = result.enabled === true && typeof result.turnstileSiteKey === 'string' ? result : { enabled: false };
+      directStatus = capability.enabled ? 'contactDirectVerify' : 'contactServiceUnavailable';
+      render();
+      if (!capability.enabled) return;
+      if (!window.turnstile) {
+        challengeScript ||= new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+          script.async = true;
+          const timer = setTimeout(() => reject(new Error('challenge_timeout')), 12000);
+          script.onload = () => { clearTimeout(timer); resolve(); };
+          script.onerror = () => { clearTimeout(timer); reject(new Error('challenge_unavailable')); };
+          document.head.append(script);
+        });
+        await challengeScript;
+      }
+      if (version !== session || !dialog.open || delivery !== 'direct') return;
+      if (!window.turnstile?.render) throw new Error('challenge_unavailable');
+      widget = window.turnstile.render($('contact-security'), {
+        sitekey: result.turnstileSiteKey, action: 'contact', language: document.documentElement.lang,
+        size: innerWidth <= 600 ? 'compact' : 'normal',
+        callback: value => { if (version === session && dialog.open) { token = value; directStatus = 'contactDirectNotice'; render(); } },
+        'expired-callback': () => { if (version === session && dialog.open) { token = ''; directStatus = 'contactDirectVerify'; render(); } },
+        'error-callback': () => { if (version === session && dialog.open) { token = ''; directStatus = 'contactChallengeUnavailable'; render(); } },
+      });
+    } catch {
+      challengeScript = null;
+      if (version === session && dialog.open && delivery === 'direct') {
+        directStatus = capability?.enabled ? 'contactChallengeUnavailable' : 'contactServiceUnavailable';
+        render();
+      }
+    }
+  }
 
   function render() {
     const producer = audience === 'producer';
@@ -19,17 +69,22 @@ export function initContactDialog({ t }) {
     $('contact-dialog-recipient').textContent = storeConfig.contactEmail;
     $('contact-business-field').hidden = !producer;
     $('contact-business').disabled = !producer || busy;
-    $('contact-delivery-note').textContent = t(delivery === 'demo' ? 'contactDemoNotice' : 'contactDraftNotice');
-    $('contact-primary-label').textContent = t(busy ? 'contactWorking' : delivery === 'demo' ? 'contactPreviewSend' : 'contactPrepareDraft');
-    $('contact-primary').disabled = busy || !emailLink(storeConfig.contactEmail);
+    form.querySelector('.contact-delivery').hidden = direct;
+    $('contact-security').hidden = delivery !== 'direct' || !capability?.enabled;
+    $('contact-use-email').hidden = delivery !== 'direct';
+    $('contact-use-email').disabled = busy;
+    $('contact-delivery-note').textContent = t(delivery === 'direct' ? sendError || directStatus : delivery === 'demo' ? 'contactDemoNotice' : 'contactDraftNotice');
+    $('contact-primary-label').textContent = t(busy ? delivery === 'direct' ? 'contactSending' : 'contactWorking' : delivery === 'direct' ? sendError ? 'contactRetrySending' : 'contactSendMessage' : delivery === 'demo' ? 'contactPreviewSend' : 'contactPrepareDraft');
+    $('contact-primary').disabled = busy || !emailLink(storeConfig.contactEmail) || (delivery === 'direct' && (!capability?.enabled || !token));
     $('contact-message-count').textContent = t('contactMessageCount', { count: $('contact-message').value.length });
-    form.hidden = state === 'draft' || state === 'demo';
+    form.hidden = state === 'draft' || state === 'demo' || state === 'sent';
     form.setAttribute('aria-busy', String(busy));
     form.querySelectorAll('input,textarea').forEach(input => { input.disabled = busy || (input.id === 'contact-business' && !producer); });
     form.querySelectorAll('[name="contact-delivery"]').forEach(input => { input.checked = input.value === delivery; });
-    $('contact-result').hidden = state !== 'draft' && state !== 'demo';
-    $('contact-result-title').textContent = t(state === 'demo' ? 'contactDemoResultTitle' : 'contactDraftResultTitle');
-    $('contact-result-text').textContent = t(state === 'demo' ? 'contactDemoResultText' : 'contactDraftResultText');
+    $('contact-result').hidden = state !== 'draft' && state !== 'demo' && state !== 'sent';
+    $('contact-result-title').textContent = t(state === 'sent' ? 'contactAcceptedTitle' : state === 'demo' ? 'contactDemoResultTitle' : 'contactDraftResultTitle');
+    $('contact-result-text').textContent = t(state === 'sent' ? 'contactAcceptedText' : state === 'demo' ? 'contactDemoResultText' : 'contactDraftResultText');
+    $('contact-edit-message').textContent = t(state === 'sent' ? 'contactAnotherMessage' : 'contactEditMessage');
     $('contact-open-email').hidden = state !== 'draft';
     $('contact-copy-message').hidden = state !== 'draft';
     $('contact-field-error').hidden = !errorField;
@@ -43,6 +98,12 @@ export function initContactDialog({ t }) {
 
   function open(trigger) {
     generation++;
+    const currentSession = ++session;
+    clearChallenge();
+    capability = null;
+    directStatus = 'contactDirectChecking';
+    sendError = '';
+    if (direct) delivery = 'direct';
     const nextAudience = trigger.dataset.contact === 'producer' ? 'producer' : 'customer';
     if (nextAudience !== audience) { $('contact-message').value = ''; $('contact-business').value = ''; }
     audience = nextAudience;
@@ -56,6 +117,7 @@ export function initContactDialog({ t }) {
     dialog.showModal();
     document.body.classList.add('dialog-open');
     (innerWidth <= 600 ? $('contact-dialog-title') : $('contact-name')).focus({ preventScroll: true });
+    if (delivery === 'direct') prepareDirect(currentSession);
   }
 
   document.querySelectorAll('[data-contact]').forEach(link => {
@@ -69,12 +131,13 @@ export function initContactDialog({ t }) {
     open(trigger);
   });
   form.addEventListener('change', event => {
-    if (event.target.name === 'contact-delivery') { delivery = event.target.value; clearError(); render(); }
+    if (!direct && event.target.name === 'contact-delivery') { delivery = event.target.value === 'demo' ? 'demo' : 'draft'; clearError(); render(); }
   });
-  form.addEventListener('input', event => { if (event.target.name !== 'contact-delivery') { clearError(); render(); } });
+  form.addEventListener('input', event => { if (event.target.name !== 'contact-delivery') { clearError(); sendError = ''; render(); } });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (state === 'working') return;
+    if (delivery === 'direct' && (!capability?.enabled || !token)) return;
     clearError();
     let message;
     try {
@@ -94,6 +157,33 @@ export function initContactDialog({ t }) {
       if (!href) { errorField = 'email'; render(); return; }
       $('contact-open-email').href = href;
       state = 'draft';
+    } else if (delivery === 'direct') {
+      state = 'working';
+      sendError = '';
+      render();
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST', credentials: 'same-origin', redirect: 'error', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...message, language: document.documentElement.lang, website: $('contact-website').value, turnstileToken: token }),
+          signal: AbortSignal.timeout(20000),
+        });
+        const result = await response.json();
+        if (version !== generation || !dialog.open) return;
+        if (response.ok && result.ok === true && result.accepted === true) state = 'sent';
+        else {
+          state = 'editing';
+          sendError = result.error === 'rate_limited' ? 'contactRateLimited' : result.error === 'verification_failed' ? 'contactVerificationFailed' : result.error === 'invalid_contact' ? 'contactServiceInvalid' : result.error === 'capture_unavailable' ? 'contactServiceUnavailable' : result.error === 'delivery_failed' ? 'contactDeliveryFailed' : 'contactDeliveryUnknown';
+        }
+      } catch {
+        if (version !== generation || !dialog.open) return;
+        state = 'editing';
+        sendError = 'contactDeliveryUnknown';
+      } finally {
+        if (version === generation && dialog.open) {
+          token = '';
+          if (state === 'editing' && widget !== null && window.turnstile) window.turnstile.reset(widget);
+        }
+      }
     } else {
       state = 'working';
       render();
@@ -102,11 +192,18 @@ export function initContactDialog({ t }) {
       state = 'demo';
     }
     render();
-    $('contact-result-title').focus();
+    if (state !== 'editing') $('contact-result-title').focus();
   });
   $('contact-edit-message').addEventListener('click', () => {
+    if (state === 'sent') $('contact-message').value = '';
     generation++; state = 'editing'; $('contact-copy-text').hidden = true; $('contact-copy-status').textContent = '';
+    sendError = '';
+    if (delivery === 'direct') { token = ''; if (widget !== null && window.turnstile) window.turnstile.reset(widget); }
     render(); $('contact-message').focus();
+  });
+  $('contact-use-email').addEventListener('click', () => {
+    session++; clearChallenge(); delivery = 'draft'; capability = null; sendError = ''; state = 'editing';
+    clearError(); render(); $('contact-message').focus();
   });
   $('contact-copy-message').addEventListener('click', async () => {
     if (state !== 'draft') return;
@@ -124,7 +221,7 @@ export function initContactDialog({ t }) {
       $('contact-copy-status').textContent = t('contactCopyManual');
     }
   });
-  dialog.addEventListener('close', () => { generation++; state = 'editing'; if (opener?.isConnected) opener.focus({ preventScroll: true }); });
+  dialog.addEventListener('close', () => { generation++; session++; clearChallenge(); state = 'editing'; if (opener?.isConnected) opener.focus({ preventScroll: true }); });
   render();
   return { render };
 }

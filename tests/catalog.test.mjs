@@ -38,6 +38,20 @@ test('Bread and honey have complete homepage category cards', async () => {
     await access(new URL('../' + category.image, import.meta.url));
   }
 });
+test('Pickles and pickled vegetables have a homepage card and category route', async () => {
+  const category = categories.find(item => item.id === 'pickles');
+  assert.equal(category.featured, true);
+  assert.equal(category.he, 'חמוצים וירקות כבושים');
+  assert.equal(categoryPath('pickles'), './categories/pickles/');
+  assert.ok(category.description.he && category.description.en);
+  await access(new URL('../' + category.image, import.meta.url));
+});
+test('Pickle samples retain their category, subtype and unconfirmed price', () => {
+  const sample = normalizeProduct({ ...product, group: 'pantry', category: 'pickles', subcategory: 'cucumbers', price: null });
+  assert.equal(sample.category, 'pickles');
+  assert.equal(sample.subcategory, 'cucumbers');
+  assert.equal(sample.price, null);
+});
 test('Catalog rejects duplicate IDs and unsafe image or payment URLs', () => {
   assert.throws(() => normalizeCatalog({ version: 1, products: [product, product] }), /Duplicate/);
   for (const src of ['./assets/../private.jpg', 'https://evil.example/photo.jpg', './assets/photo.svg']) {

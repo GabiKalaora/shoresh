@@ -14,13 +14,13 @@ tags:
 
 The new [Pages Function](functions/api/contact.js) serves `/api/contact`. It imports the existing [contact model](contact-model.js), [public store configuration](config.js), and [localized subjects](translations.js). The recipient is exclusively `storeConfig.contactEmail`, currently the owner-approved public address `gabikalaora@gmail.com`. Client recipient, sender, subject, HTML, and other extra fields are ignored. No D1, database, waitlist, subscription, marketing, or automatic confirmation email is included.
 
-This change adds the backend only. The separate UI integration must use the capability GET, create a Turnstile widget with action `contact`, obtain a fresh token for each submission/retry, and send the JSON contract below. Do not render an unconfigured service as working. Accepted means accepted for sending, never guaranteed inbox delivery.
+The main contact dialog uses the capability GET, creates a Turnstile widget with action `contact`, obtains a fresh token for each submission/retry, and sends the JSON contract below. An unconfigured service offers an email-draft fallback instead of pretending to send. Accepted means accepted for sending, never guaranteed inbox delivery.
 
 ## Owner Setup
 
 1. Create a Resend account and a send-capable API key. Prefer a key restricted to the verified sender domain. Verify a business sender/domain in Resend and use a bare address from it in `CONTACT_FROM_EMAIL`.
 2. For initial owner-only testing, `onboarding@resend.dev` is allowed **only if the Resend account is registered with `gabikalaora@gmail.com`**, because the fixed recipient must be the account's registered owner. If that is not the account address, a verified business sender is required. The API validates syntax, not domain ownership or this provider restriction; Resend must accept the sender/recipient. Never change the recipient based on visitor input.
-3. Create a Cloudflare Turnstile widget allowing `shoresh-israel.pages.dev`. Add an exact approved preview alias only when the owner approves preview email testing. Configure the widget action as `contact`. Do not allow arbitrary preview hosts or use production secrets on previews by default.
+3. Create a Cloudflare Turnstile widget allowing `shoresh-israel.pages.dev`. Add an exact approved preview alias only when the owner approves preview email testing. The frontend sets widget action `contact` automatically. Do not allow arbitrary preview hosts or use production secrets on previews by default.
 4. In Cloudflare Pages project settings, configure the five bindings below independently for **Production** and **Preview**. Store provider credentials server-side, not in `config.js`, browser code, committed files, or chat. Only the Turnstile site key is returned publicly by the capability endpoint.
 5. Keep `CONTACT_ENABLED` unset or `false` until sender, widget, privacy notice, UI error handling, and owner approval are ready. Set it to the exact string `true` and create a fresh deployment after changing bindings. A prior deployment does not activate merely because settings changed.
 6. After activation, the owner must explicitly authorize a real test using a fresh production token. Check HTTP 202 and the Resend dashboard's acceptance/delivery status, then have the owner confirm inbox or spam receipt. This implementation and its mock tests do not perform that test, deploy, create resources, or send email.
@@ -80,8 +80,8 @@ Errors have only `{"ok":false,"error":"code"}`. No raw provider body, stack, fie
 | `invalid_contact` | 415 | Missing/unsupported content type or request content encoding. |
 | `verification_failed` | 403 | Nonempty honeypot, failed/unavailable/timed-out Turnstile, malformed verification result, wrong action, or wrong hostname. |
 | `rate_limited` | 429 | Isolate-local IP limit or map capacity reached; `Retry-After` provides remaining window seconds. |
-| `delivery_failed` | 502 | Resend rejected the request, or its response did not include a valid UUID delivery ID. No acceptance may be claimed. |
-| `delivery_unknown` | 504 | Resend timeout or transport/body-read failure. The provider might already have accepted the message; do not claim sent or definitely unsent. |
+| `delivery_failed` | 502 | Resend explicitly rejected the HTTP request. No acceptance may be claimed. |
+| `delivery_unknown` | 504 | Resend timeout, transport/body-read failure, or a successful HTTP response without valid acceptance evidence. The provider might already have accepted the message; do not claim sent or definitely unsent. |
 
 Turnstile calls time out after 5 seconds; Resend calls and response reading time out after 8 seconds, using abort signals and no automatic application retries. Provider redirects are rejected. Retry only through a new explicit submission with a fresh token. The Resend `Idempotency-Key` is SHA-256 of the normalized contact object, selected language, and current UTC date, with a `contact/` prefix. Token and IP are excluded. Equivalent normalized retries on the same UTC day share a key; a changed message/language or UTC date gets a new key. Resend's idempotency retention applies (currently 24 hours); this is not permanent deduplication and a retry across UTC midnight can send again. Do not promise exactly-once delivery. No delivery record is stored by the application.
 

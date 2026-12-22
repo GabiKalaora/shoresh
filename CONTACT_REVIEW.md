@@ -11,7 +11,7 @@ tags:
 
 # Contact Review
 
-This version starts from accepted main commit `0405549`, not the waitlist review. The hero, category grid, Friday Box, product dialogs and cart remain the accepted design. Main and the public production site are not changed by preparing this review.
+This document records the contact review based on commit `0405549`, not the waitlist review. The contact design has been approved for main. The earlier two-example preview remains on `review-contact`; production uses direct sending when configured, with an email-draft fallback. See [CONTACT_SETUP.md](CONTACT_SETUP.md) for activation requirements. The hero, category grid, Friday Box, product dialogs and cart retain the accepted design.
 
 ## Changes
 
@@ -32,7 +32,7 @@ The email is displayed as selectable text, so visitors can copy it even if they 
 - `?contact_delivery=draft#contact`: prepare an email draft, then explicitly open it in the visitor's email application. The recipient and subject are prefilled; a copy-message fallback is available. Nothing is sent until the visitor sends it in their mail application.
 - `?contact_delivery=demo#contact`: demonstrate an on-site send with a short loading state and a clearly labeled example confirmation. No request is sent to a server and no personal details are saved or emailed. Use fictional details for this example.
 
-These modes can also be switched inside the dialog. The second example is not a configured contact service. Real direct sending needs a private endpoint, an email provider with a verified sender, anti-abuse controls and approved privacy/error handling. No such service has been activated in this version. Neither example subscribes visitors to marketing.
+These modes can be switched inside the review dialog. The second review example does not send messages. Main hides the example selector and uses the Resend/Turnstile API after private configuration; without configuration it offers an email-draft fallback rather than claiming delivery. No contact flow subscribes visitors to marketing.
 
 ## Professional References
 

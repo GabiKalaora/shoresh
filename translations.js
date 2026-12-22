@@ -388,7 +388,35 @@ for (const [key,en,he] of [
   ['contactErrorEmail','Please enter a valid reply email.','כתבו כתובת דוא״ל תקינה למענה.'],
   ['contactErrorBusiness','Please shorten the business name to 120 characters.','קצרו את שם העסק לעד 120 תווים.'],
   ['contactErrorMessage','Please write a message, up to 2000 characters.','כתבו הודעה, עד 2000 תווים.'],
+  ['contactDirectChecking','Checking the message service…','בודקים את שירות ההודעות…'],
+  ['contactDirectVerify','Complete the security check before sending.','השלימו את בדיקת האבטחה לפני השליחה.'],
+  ['contactDirectNotice','Your details and message will be forwarded through our email provider so we can reply. This does not subscribe you to marketing.','הפרטים וההודעה יועברו דרך ספק הדוא״ל שלנו כדי שנוכל להשיב. זו אינה הרשמה לדיוור שיווקי.'],
+  ['contactSendMessage','Send message','שליחת הודעה'],
+  ['contactSending','Sending your message…','שולחים את ההודעה…'],
+  ['contactRetrySending','Try sending again','לנסות לשלוח שוב'],
+  ['contactAcceptedTitle','Your message is on its way.','ההודעה שלכם בדרך.'],
+  ['contactAcceptedText','Your message was accepted for email delivery to SHORESH. This is not an order or a payment. You can stay on this page.','ההודעה התקבלה לשליחה בדוא״ל לשורש. זו אינה הזמנה או תשלום. אפשר להישאר בעמוד הזה.'],
+  ['contactAnotherMessage','Write another message','לכתוב הודעה נוספת'],
+  ['contactUseEmailApp','Use my email app instead','להשתמש באפליקציית הדואר במקום'],
+  ['contactServiceUnavailable','Website sending is not connected yet or is temporarily unavailable. You can prepare an email draft instead.','השליחה באתר עדיין אינה מחוברת או אינה זמינה כרגע. אפשר להכין טיוטת דוא״ל במקום.'],
+  ['contactChallengeUnavailable','The security check could not load. Please try again or use your email app. Nothing was sent.','בדיקת האבטחה לא נטענה. נסו שוב או השתמשו באפליקציית הדואר. דבר לא נשלח.'],
+  ['contactVerificationFailed','The security check could not be verified. Complete a fresh check and try again.','לא ניתן היה לאמת את בדיקת האבטחה. השלימו בדיקה חדשה ונסו שוב.'],
+  ['contactRateLimited','Too many attempts. Please wait before trying again, or use your email app.','בוצעו יותר מדי ניסיונות. המתינו לפני ניסיון נוסף או השתמשו באפליקציית הדואר.'],
+  ['contactServiceInvalid','The message could not be accepted. Check the fields and try again.','לא ניתן היה לקבל את ההודעה. בדקו את השדות ונסו שוב.'],
+  ['contactDeliveryFailed','The email service could not accept this message. Please try later or use your email app.','שירות הדוא״ל לא הצליח לקבל את ההודעה. נסו מאוחר יותר או השתמשו באפליקציית הדואר.'],
+  ['contactDeliveryUnknown','We could not verify the result. Your message may have reached the service. Please try later or use your email app.','לא הצלחנו לוודא את התוצאה. ייתכן שההודעה הגיעה לשירות. נסו מאוחר יותר או השתמשו באפליקציית הדואר.'],
 ]) { dynamicEnglish[key]=en; hebrew[key]=he; }
+
+Object.assign(dynamicEnglish, {
+  privacyBody1: 'Your cart and language choice are kept in your browser. Contact details are processed only when you choose to send a message.',
+  privacyBody2: 'Website messages are forwarded through Resend to the SHORESH owner. Turnstile protects the form. There is no contact database or marketing subscription, but email-provider and mailbox retention still apply.',
+  privacyBody3: 'Use the displayed contact email for privacy or deletion requests. Do not include unnecessary sensitive information. Email drafts are sent in your own mail application; orders and payments remain inactive.',
+});
+Object.assign(hebrew, {
+  privacyBody1: 'העגלה ובחירת השפה נשמרות בדפדפן שלכם. פרטי קשר מעובדים רק כאשר אתם בוחרים לשלוח הודעה.',
+  privacyBody2: 'הודעות מהאתר מועברות דרך Resend לבעלים של שורש. Turnstile מגן על הטופס. אין מאגר פניות או הרשמה לדיוור שיווקי, אך ההודעות כפופות לשמירה אצל ספק הדוא״ל ובתיבת הדואר.',
+  privacyBody3: 'לפניות פרטיות או מחיקה, השתמשו בדוא״ל המוצג באתר. אל תכללו מידע רגיש שאינו נדרש. טיוטות נשלחות באפליקציית הדואר שלכם; ההזמנות והתשלומים עדיין אינם פעילים.',
+});
 
 for (const [key,en,he] of [
   ['addToCart','Add to cart','להוסיף לעגלה'],

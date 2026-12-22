@@ -7,7 +7,7 @@ const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT = 5;
 const RATE_MAX_KEYS = 1000;
 const rateLimits = new Map();
-const rateSalt = crypto.randomUUID();
+let rateSalt;
 
 function json(body, status = 200, headers = {}) {
   return new Response(JSON.stringify(body), {
@@ -28,6 +28,7 @@ async function digest(value) {
 }
 
 async function rateLimit(request) {
+  rateSalt ||= crypto.randomUUID();
   const now = Date.now();
   for (const [key, entry] of rateLimits) {
     if (entry.expires <= now) rateLimits.delete(key);
@@ -181,7 +182,8 @@ export async function onRequest({ request, env = {} }) {
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey },
       body: JSON.stringify(body),
     }, 8000);
-    if (!response.ok || typeof data?.id !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(data.id)) return fail('delivery_failed', 502);
+    if (!response.ok) return fail('delivery_failed', 502);
+    if (typeof data?.id !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(data.id)) return fail('delivery_unknown', 504);
     return json({ ok: true, accepted: true }, 202);
   } catch {
     return fail('delivery_unknown', 504);

@@ -1,6 +1,6 @@
 # שורש / SHORESH
 
-Customer and farm-owner contact use the public email in **config.js**. Contact actions open a small message dialog with an email-draft option and a clearly labeled on-site-send demo. No signup or server-side personal-data capture is added. See [CONTACT_REVIEW.md](CONTACT_REVIEW.md) for the two examples and instructions for replacing the temporary address.
+Customer and farm-owner contact use the public email in **config.js**. Contact actions open a small message dialog. Main uses direct website sending through the private contact API when Resend and Turnstile are configured, with an email-draft fallback when unavailable. No signup or contact database is added. See [CONTACT_SETUP.md](CONTACT_SETUP.md) for activation and [CONTACT_REVIEW.md](CONTACT_REVIEW.md) for the earlier delivery examples.
 
 Public storefront: **https://shoresh-israel.pages.dev/**. Owner studio: **https://shoresh-israel.pages.dev/admin/**. Cloudflare Pages is connected to GabiKalaora/shoresh and automatically builds the main branch. Legacy GitHub Pages links redirect to this branded address; localhost previews remain local.
 
@@ -16,7 +16,7 @@ A fast, bilingual static market for produce boxes, cheeses, breads, honey, olive
 
 Run **npm run dev** and open http://localhost:5173. Run **npm test** for scheduling and checkout checks. Run **npm run build** to create the deployable **dist/** folder. The build also syncs the Hebrew fallback HTML from translations.js and the regional settings. You can also serve the root folder with any ordinary static HTTP server; opening index.html directly as a file does not support JavaScript modules.
 
-Hebrew is the default. The English switch remembers the choice on the same browser. The 25-product presentation collection has illustrative descriptions, pack sizes, prices and licensed stock photography. Stripe, PayPal, and Bit buttons remain inactive. No order is collected or payment made. Named businesses are independent directory references, not confirmed suppliers; see [PRODUCER_RESEARCH.md](PRODUCER_RESEARCH.md).
+Hebrew is the default. The English switch remembers the choice on the same browser. The 28-product presentation collection has illustrative descriptions, pack sizes, prices and licensed stock photography. The Pickles & Pickled Vegetables category has three sample products with an original illustration and unconfirmed prices. Stripe, PayPal, and Bit buttons remain inactive. No order is collected or payment made. Named businesses are independent directory references, not confirmed suppliers; see [PRODUCER_RESEARCH.md](PRODUCER_RESEARCH.md).
 
 ## Change the business settings
 

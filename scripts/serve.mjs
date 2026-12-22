@@ -10,6 +10,10 @@ const publicFiles = new Set(['index.html', 'styles.css', 'theme.css', 'font.css'
 http.createServer(async (request, response) => {
   try {
     const url = new URL(request.url, 'http://localhost');
+    if(url.pathname==='/api/contact'){
+      response.writeHead(request.method==='GET'?200:503,{'Content-Type':'application/json','Cache-Control':'no-store'});
+      response.end(JSON.stringify(request.method==='GET'?{enabled:false}:{ok:false,error:'capture_unavailable'}));return;
+    }
     if (url.pathname === '/admin') { response.writeHead(302, { Location: '/admin/' }); response.end(); return; }
     const requested = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname;
     const file = path.resolve(root, '.' + decodeURIComponent(requested));

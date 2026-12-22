@@ -415,7 +415,7 @@ html[dir=rtl] .category-title { font-family: var(--sans); font-weight: 300; font
 @media (max-width:1000px) { .cart-layout { grid-template-columns: 1fr; } .cart-summary { position: static; } }
 @media (max-width:600px) {
   .category-overview { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .category-tile[data-category-link=boxes] { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+  .category-tile[data-category-link=boxes],.category-tile[data-category-link=pickles] { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
   .category-photo { height: 130px; }
   .category-hero { grid-template-columns: 1fr; gap: 15px; padding-top: 5px; }
   .category-hero > img { height: 210px; }
@@ -461,6 +461,9 @@ html[dir=rtl] .category-title { font-family: var(--sans); font-weight: 300; font
 #contact-dialog h2 { font-size: 34px; line-height: 1.25; margin: 0 0 12px; padding-inline-end: 52px; }
 #contact-dialog-description { font-size: 14px; line-height: 1.85; color: var(--muted); margin-bottom: 14px; }
 .contact-recipient { font-size: 12px; color: var(--muted); margin-bottom: 22px; }
+.contact-honeypot { position: absolute; inset-inline-start: -10000px; width: 1px; height: 1px; overflow: hidden; }
+#contact-security { margin-top: 18px; }
+#contact-use-email { display: flex; min-height: 44px; margin-top: 10px; font-size: 13px; }
 .contact-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .contact-field-wide { grid-column: 1 / -1; }
 #contact-message-form .field-label { display: block; margin: 0 0 8px; font-size: 13px; }
