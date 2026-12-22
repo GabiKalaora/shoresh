@@ -161,6 +161,7 @@ function renderLanguage() {
     const href=emailLink(storeConfig.contactEmail);link.hidden=!href;
     if(href){link.href=href;link.textContent=storeConfig.contactEmail;}
   });
+  document.querySelectorAll('[data-contact-phone]').forEach(element=>{element.textContent=storeConfig.contactPhoneExample||'';});
   document.querySelectorAll('[data-maker]').forEach(el=>{const maker=producers.find(item=>item.id===el.dataset.maker);if(maker)el.textContent=maker[el.dataset.makerField][language];});
   document.querySelectorAll('[data-producer-name]').forEach(el=>{const maker=producers.find(item=>item.id===el.dataset.producerName);if(maker)el.textContent=maker.name[language];});
   for(const [attribute,field] of [['categoryTitle',null],['categoryLabel',null],['categoryHeading',null],['categoryDescription','description']]){

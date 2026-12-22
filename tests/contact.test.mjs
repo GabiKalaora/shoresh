@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { emailLink } from '../contact-model.js';
 import { dynamicEnglish, hebrew } from '../translations.js';
 
@@ -28,4 +29,17 @@ test('Recipients and subjects cannot inject additional email headers', () => {
   assert.equal(decodeURIComponent(url.pathname), 'owner+tag%0D@example.com');
   assert.deepEqual([...url.searchParams.keys()], ['subject']);
   assert.equal(emailLink('owner@example.com', 'Subject\r\nBcc:other@example.com'), null);
+});
+
+test('The example phone is labeled and rendered as text, not a call action', async () => {
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /<span\b[^>]*data-contact-phone/);
+  assert.doesNotMatch(html, /<a\b[^>]*data-contact-phone/);
+  assert.ok(dynamicEnglish.contactPhoneExampleLabel.includes('Example'));
+  assert.ok(hebrew.contactPhoneExampleLabel.includes('דוגמה'));
+});
+
+test('The compact desktop contact link leads to the shared contact section', async () => {
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /class="nav-contact"[^>]*href="\.\/#contact"/);
 });

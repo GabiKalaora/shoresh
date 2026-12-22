@@ -42,6 +42,8 @@ export async function syncFallbackCopy() {
       if (!href) opening = opening.replace('>', ' hidden>');
       return opening + (audience ? content : escape(storeConfig.contactEmail)) + end;
     });
+  html = html.replace(/(<span\b[^>]*\bdata-contact-phone[^>]*>)[\s\S]*?(<\/span>)/g,
+    (match, start, end) => start + escape(storeConfig.contactPhoneExample || '') + end);
   await writeFile(file, html);
   await writeStorefrontPages();
 }

@@ -19,8 +19,9 @@ This version starts from accepted main commit `0405549`, not the waitlist review
 | --- | --- | --- |
 | Customer contact | No visible public email | Compact contact section with a customer inquiry email action |
 | Farm-owner contact | Product presentation action | Direct partnership inquiry email with a distinct subject |
-| Navigation | No contact destination | Contact link in the footer and mobile menu; delivery questions point to contact |
+| Navigation | No contact destination | Compact desktop contact link plus footer and mobile-menu access; delivery questions point to contact |
 | Public email | Empty configuration | Owner-approved temporary email in `storeConfig.contactEmail` |
+| Phone | None | Display-only example number, clearly labeled and never linked to calling or WhatsApp |
 | Data collection | None | Still none: links open the visitor's email application |
 | Signup | None | No waitlist, subscription, consent modal, capture API or email provider |
 

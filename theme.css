@@ -30,6 +30,8 @@ h3 { letter-spacing: -.015em; }
 .button-orange { box-shadow: 0 5px 16px #ad604412; }
 .button-orange:hover { background: #97553e; }
 .nav-left a:hover, .mobile-menu a:hover, .text-link:hover, .footer-top nav a:hover, .footer-policy:hover { color: #8f5037; border-color: #8f5037; }
+.nav-left .nav-contact { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 13px; border: 1px solid #cbd5c2; border-radius: 999px; font-size: 12px; line-height: 1.4; white-space: nowrap; }
+.nav-left .nav-contact:hover { background: var(--sage); }
 .nationwide-delivery .text-link:hover { color: #e4bb9b; border-color: #e4bb9b; }
 .button-green:hover { background: #3b5745; }
 .header-order { padding-inline: 19px; border-color: #aab5a0; }
@@ -444,6 +446,11 @@ html[dir=rtl] .category-title { font-family: var(--sans); font-weight: 300; font
 .contact-option h3 { font-size: 27px; margin-bottom: 14px; }
 .contact-option .text-link { min-height: 44px; font-size: 14px; white-space: normal; }
 .footer-email { overflow-wrap: anywhere; }
+.contact-phone,.footer-phone { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.contact-phone { margin: 12px 0 0; }
+.contact-phone [data-contact-phone] { font-size: 16px; color: var(--green); }
+.contact-phone small,.footer-phone small { font-size: 11px; color: var(--muted); }
+.footer-phone { justify-content: center; min-height: 44px; }
 @media (max-width:850px) {
   .contact-section { grid-template-columns: 1fr; gap: 30px; }
   .contact-option { border-inline-start: 0; border-top: 1px solid var(--line); padding: 24px 0 0; }
