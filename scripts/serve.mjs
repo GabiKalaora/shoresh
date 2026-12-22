@@ -1,12 +1,13 @@
 import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
+import { storeConfig } from '../config.js';
 const root = path.resolve(process.cwd());
 const args = process.argv.slice(2);
 const portIndex = args.indexOf('--port');
 const port = Number(portIndex >= 0 ? args[portIndex + 1] : process.env.PORT || 5173);
 const types = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.json': 'application/json' };
-const publicFiles = new Set(['index.html', 'styles.css', 'theme.css', 'font.css', 'app.js', 'contact-model.js', 'contact-dialog.js', 'market.js', 'cart-model.js', 'branded-url.js', 'catalog-data.js', 'catalog-model.js', 'config.js', 'schedule.js', 'translations.js', 'LICENSE-PHOTOS.md']);
+const publicFiles = new Set(['index.html', 'styles.css', 'theme.css', 'font.css', 'app.js', 'contact-model.js', 'contact-dialog.js', 'presentation-model.js', 'market.js', 'cart-model.js', 'branded-url.js', 'catalog-data.js', 'catalog-model.js', 'config.js', 'schedule.js', 'translations.js', 'LICENSE-PHOTOS.md']);
 http.createServer(async (request, response) => {
   try {
     const url = new URL(request.url, 'http://localhost');
@@ -14,13 +15,14 @@ http.createServer(async (request, response) => {
       response.writeHead(request.method==='GET'?200:503,{'Content-Type':'application/json','Cache-Control':'no-store'});
       response.end(JSON.stringify(request.method==='GET'?{enabled:false}:{ok:false,error:'capture_unavailable'}));return;
     }
-    if (url.pathname === '/admin') { response.writeHead(302, { Location: '/admin/' }); response.end(); return; }
+    if (!storeConfig.presentationMode && url.pathname === '/admin') { response.writeHead(302, { Location: '/admin/' }); response.end(); return; }
     const requested = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname;
     const file = path.resolve(root, '.' + decodeURIComponent(requested));
     const relative = path.relative(root, file);
     if (relative.startsWith('..') || path.isAbsolute(relative) || relative.split(path.sep).some(part => part.startsWith('.'))) {
       response.writeHead(403); response.end('Forbidden'); return;
     }
+    if(storeConfig.presentationMode&&(relative==='admin'||relative.startsWith('admin'+path.sep))){response.writeHead(404);response.end('Not available in the presentation');return;}
     const generated = /^(?:categories\/[a-z-]+|shop|cart)\/index[.]html$/.test(relative);
     if (!publicFiles.has(relative) && !relative.startsWith('assets' + path.sep) && !relative.startsWith('admin' + path.sep) && !generated) {
       response.writeHead(404); response.end('Not found'); return;

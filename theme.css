@@ -264,6 +264,16 @@ html[dir=rtl] .map-caption { font-size: 24px; letter-spacing: -.02em; }
 .producer-card p { font-size: 14px; line-height: 1.85; color: var(--muted); }
 .producer-card .producer-location { font-size: 12px; margin-bottom: 18px; }
 .producer-card .text-link { margin-top: auto; align-self: flex-start; }
+.producer-card .producer-demo-label { font-size: 11px; color: #58684e; border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px; align-self: flex-start; margin: 10px 0 18px; }
+#example-order-dialog { width: min(640px,calc(100% - 28px)); }
+#example-order-dialog h2 { font-size: 32px; padding-inline-end: 32px; }
+.example-order-lines { list-style: none; padding: 0; margin: 24px 0; }
+.example-order-lines li { display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.75; }
+.example-order-lines strong { white-space: nowrap; }
+.example-order-summary { font-size: 13px; line-height: 1.85; margin: 0 0 24px; }
+.example-order-summary > div { display: flex; justify-content: space-between; gap: 20px; padding: 8px 0; }
+.example-order-summary dd { margin: 0; text-align: end; }
+.example-order-summary > div:last-child { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 16px; font-size: 17px; }
 .grow-section { margin: 0 7% 50px; background: #f0eee5; border: 1px solid #dddccd; border-radius: 32px; text-align: center; padding: 55px 6%; }
 .grow-intro { font-size: 15px; line-height: 1.9; max-width: 680px; margin: 0 auto 36px; color: var(--muted); }
 .grow-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; text-align: start; margin: 35px 0 25px; }

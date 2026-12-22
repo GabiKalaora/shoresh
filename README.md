@@ -1,5 +1,7 @@
 # שורש / SHORESH
 
+This branch is the **farm-owner concept presentation**, with fictional maker profiles, product names and demo prices. Start with [PRESENTATION_GUIDE.md](PRESENTATION_GUIDE.md). It demonstrates shopping and an example checkout, but creates no order or payment. The public preview omits the owner studio and leaves main unchanged.
+
 Customer and farm-owner contact use the public email in **config.js**. Contact actions open a small message dialog. Main uses direct website sending through the private contact API when Resend and Turnstile are configured, with an email-draft fallback when unavailable. No signup or contact database is added. See [CONTACT_SETUP.md](CONTACT_SETUP.md) for activation and [CONTACT_REVIEW.md](CONTACT_REVIEW.md) for the earlier delivery examples.
 
 Public storefront: **https://shoresh-israel.pages.dev/**. Owner studio: **https://shoresh-israel.pages.dev/admin/**. Cloudflare Pages is connected to GabiKalaora/shoresh and automatically builds the main branch. Legacy GitHub Pages links redirect to this branded address; localhost previews remain local.
@@ -10,17 +12,17 @@ Add products from multiple categories, adjust quantities and choose one city/dat
 
 Category and cart HTML is rebuilt into the ignored **generated/** directory during sync/build, then copied into **dist/**. Product source remains **content/products.json**, and product types can be managed in the owner studio. Details are in [COMMERCE_FEATURES.md](COMMERCE_FEATURES.md).
 
-A fast, bilingual static market for produce boxes, cheeses, breads, honey, olive oil and wines from Mateh Yehuda, with a dedicated Friday Box. The farm-owner presentation includes product categories, search, local producer references and planned Sunday–Friday delivery across Israel. No frameworks, runtime dependencies, backend, or paid hosting requirements.
+A fast, bilingual concept market for produce boxes, cheeses, breads, honey, olive oil, wines and pickles, with a dedicated Friday Box. The presentation uses fictional makers and offers while keeping Israel as the intended future region. The storefront has no framework/runtime dependencies; the optional direct-contact API is separate and needs private service configuration.
 
 ## Preview
 
 Run **npm run dev** and open http://localhost:5173. Run **npm test** for scheduling and checkout checks. Run **npm run build** to create the deployable **dist/** folder. The build also syncs the Hebrew fallback HTML from translations.js and the regional settings. You can also serve the root folder with any ordinary static HTTP server; opening index.html directly as a file does not support JavaScript modules.
 
-Hebrew is the default. The English switch remembers the choice on the same browser. The 28-product presentation collection has illustrative descriptions, pack sizes, prices and licensed stock photography. The Pickles & Pickled Vegetables category has three sample products with an illustrative jar photograph and unconfirmed prices. Stripe, PayPal, and Bit buttons remain inactive. No order is collected or payment made. Named businesses are independent directory references, not confirmed suppliers; see [PRODUCER_RESEARCH.md](PRODUCER_RESEARCH.md).
+Hebrew is the default. The English switch remembers the choice on the same browser. The 28-product catalog has fictional names, pack contents, prices and licensed illustrative photographs. All maker identities are invented, not directory references or confirmed suppliers; see [PRODUCER_RESEARCH.md](PRODUCER_RESEARCH.md). The cart can review an example order with a fictional delivery fee, but no order is collected and no payment is made.
 
 ## Change the business settings
 
-Use the **owner studio** to manage product names, descriptions, prices, photos, categories, producer references, delivery schedules and payment links. Product data lives in **content/products.json**. Edit **config.js** for business names, language, contact details, preparation time, paused dates and checkout settings. Edit **market.js** for directory references and proposed city routes. Edit **translations.js** for general English and Hebrew page text. Run **npm run sync-copy** to update the Hebrew fallback and published catalog; the production build and local preview do this automatically.
+The owner studio is omitted from this public presentation. Product data lives in **content/products.json**. Edit **config.js** for presentation settings, language, contact details and planning dates. Edit **market.js** for fictional maker profiles and proposed city routes. Edit **translations.js** for general English and Hebrew page text. Run **npm run sync-copy** to update the Hebrew fallback and catalog; the build and local preview do this automatically. The production owner's studio instructions below are not a farm self-service feature of this demo.
 
 Standard products offer proposed delivery dates Sunday–Friday, with two preparation days excluding Saturday. City route days and **deliveryPausedDates** restrict the date list. The Friday Box alone retains the Wednesday 20:00 cutoff in Asia/Jerusalem, rolling to the next Friday after cutoff, including across daylight-saving changes. Dates refresh on the open page; changing products clears an incompatible selected date. This schedule is informational and uses the visitor’s device clock. A future order service must enforce actual dates, inventory and cutoffs.
 
@@ -50,7 +52,7 @@ Replace sample packages and prices with real offers and photos; connect checkout
 
 ## Nationwide collection
 
-The delivery regions are planning examples covering Jerusalem and the Judean Hills, Central Israel, the Sharon, the North, and the South. Confirm towns, arrival times, and fees before opening orders. The expanded sample collection includes apiary honey (₪45), olive oil (₪65), and wine (₪89). All products and payments remain in preview mode. Wine is presented for adults aged 18 and above.
+The delivery regions are planning examples covering Jerusalem and the Judean Hills, Central Israel, the Sharon, the North, and the South. Confirm towns, arrival times, and fees before opening orders. Fictional example offers include honey (₪39), olive oil (₪59), and red wine (₪85); these are not supplier quotes. All products and payments remain in presentation mode. Wine is presented for adults aged 18 and above.
 
 ## Owner studio — manage from any computer
 

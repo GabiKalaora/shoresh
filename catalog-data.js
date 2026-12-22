@@ -5,22 +5,22 @@ export const products = [
     "category": "boxes",
     "subcategory": "harvest",
     "fulfillment": "standard",
-    "producerId": "havivian",
+    "producerId": "brook-field",
     "title": {
-      "he": "מארז השדה העונתי",
-      "en": "Seasonal Harvest Box"
+      "he": "מארז צבעי העונה",
+      "en": "Seasonal Colours Box"
     },
     "description": {
-      "he": "ירקות לבישולי השבוע, עלים לסלט ופירות לפי העונה. מבחר שמתחלף עם השדה ומביא קצת יותר צבע למטבח.",
-      "en": "Vegetables for everyday cooking, salad greens and fruit in season. A changing harvest that brings more colour to the kitchen."
+      "he": "מארז לדוגמה של ירקות לבישול, עלים לסלט ופירות עונתיים. רעיון צבעוני לארוחות השבוע.",
+      "en": "An illustrative box of cooking vegetables, salad leaves and seasonal fruit. A colourful idea for the week's meals."
     },
     "label": {
       "he": "מהשדה למטבח",
       "en": "FROM FIELD TO KITCHEN"
     },
     "details": {
-      "he": "כ־5 ק״ג · ל־2–3 אנשים",
-      "en": "Approx. 5 kg · 2–3 people"
+      "he": "תכולה לדוגמה · כ־5 ק״ג · ל־2–3 אנשים",
+      "en": "Example contents · Approx. 5 kg · 2–3 people"
     },
     "image": {
       "src": "./assets/harvest-box.webp",
@@ -29,7 +29,7 @@ export const products = [
         "en": "Boxes of root vegetables and seasonal produce"
       }
     },
-    "price": 129,
+    "price": 139,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -40,22 +40,22 @@ export const products = [
     "category": "boxes",
     "subcategory": "deli",
     "fulfillment": "standard",
-    "producerId": "ikar",
+    "producerId": "village-table",
     "title": {
-      "he": "מארז המעדנייה",
-      "en": "The Deli Selection"
+      "he": "מארז טעמי הכפר",
+      "en": "Village Flavours Selection"
     },
     "description": {
-      "he": "לחם מחמצת, מבחר גבינות, זיתים, ממרח עונתי ושמן זית. פותחים, מניחים על השולחן ומתחילים לחלוק.",
-      "en": "Sourdough, a selection of cheeses, olives, a seasonal spread and olive oil. Unpack, set the table and share."
+      "he": "מבחר לדוגמה של לחם מחמצת, גבינות, זיתים, ממרח ושמן זית. רעיון לשולחן קטן של טעמים משותפים.",
+      "en": "An illustrative selection of sourdough, cheeses, olives, a spread and olive oil. An idea for a small sharing table."
     },
     "label": {
       "he": "כל הטוב על השולחן",
       "en": "A TABLE WORTH SHARING"
     },
     "details": {
-      "he": "5 פריטים · ל־2–3 אנשים",
-      "en": "5 items · 2–3 people"
+      "he": "תכולה לדוגמה · 5 פריטים · ל־2–3 אנשים · מכיל חלב וגלוטן",
+      "en": "Example contents · 5 items · 2–3 people · Contains milk and gluten"
     },
     "image": {
       "src": "./assets/cheese-board.webp",
@@ -64,7 +64,7 @@ export const products = [
         "en": "A selection of cheeses on a dark plate beside a wine glass"
       }
     },
-    "price": 189,
+    "price": 179,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -77,20 +77,20 @@ export const products = [
     "fulfillment": "friday",
     "producerId": "",
     "title": {
-      "he": "מארז שישי של שורש",
-      "en": "The SHORESH Friday Box"
+      "he": "מארז שישי בנחת של שורש",
+      "en": "SHORESH Slow Friday Box"
     },
     "description": {
-      "he": "לחם מחמצת, גבינות מקומיות, צנצנת דבש קטנה, זיתים וירקות עונתיים. מארז אחד לקבל איתו את סוף השבוע בנחת.",
-      "en": "Sourdough, local cheeses, a small jar of honey, olives and seasonal vegetables. One thoughtful box to welcome a slower weekend."
+      "he": "מארז שורש לדוגמה עם מחמצת, גבינות, דבש קטן, זיתים, ירקות וממרח. רעיון לארוחת שישי בנחת.",
+      "en": "An illustrative SHORESH box with sourdough, cheeses, a small honey jar, olives, vegetables and a spread. An idea for a slower Friday meal."
     },
     "label": {
       "he": "המסורת של שישי",
       "en": "THE FRIDAY RITUAL"
     },
     "details": {
-      "he": "6 פריטים · ל־3–4 אנשים · שישי בלבד",
-      "en": "6 items · 3–4 people · Fridays only"
+      "he": "תכולה לדוגמה · 6 פריטים · ל־3–4 אנשים · שישי בלבד · מכיל חלב וגלוטן",
+      "en": "Example contents · 6 items · 3–4 people · Fridays only · Contains milk and gluten"
     },
     "image": {
       "src": "./assets/cheese-board.webp",
@@ -99,7 +99,7 @@ export const products = [
         "en": "A selection of cheeses on a dark plate beside a wine glass"
       }
     },
-    "price": 229,
+    "price": 239,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -110,22 +110,22 @@ export const products = [
     "category": "boxes",
     "subcategory": "harvest",
     "fulfillment": "standard",
-    "producerId": "havivian",
+    "producerId": "brook-field",
     "title": {
-      "he": "מארז השדה המשפחתי",
-      "en": "Family Harvest Box"
+      "he": "מארז שפע למשפחה",
+      "en": "Family Abundance Box"
     },
     "description": {
-      "he": "מבחר נדיב של ירקות, פירות ועשבי תיבול לבישולים, לסלטים ולקופסאות האוכל של כל המשפחה.",
-      "en": "A generous selection of vegetables, fruit and herbs for family meals, salads and lunchboxes."
+      "he": "מארז משפחתי לדוגמה של ירקות, פירות ועשבי תיבול. רעיון לבישולים, לסלטים ולקופסאות האוכל.",
+      "en": "An illustrative family box of vegetables, fruit and herbs. An idea for cooking, salads and lunchboxes."
     },
     "label": {
       "he": "יותר מקום לטוב",
       "en": "MORE GOOD THINGS"
     },
     "details": {
-      "he": "כ־7 ק״ג · ל־4–5 אנשים",
-      "en": "Approx. 7 kg · 4–5 people"
+      "he": "תכולה לדוגמה · כ־7 ק״ג · ל־4–5 אנשים",
+      "en": "Example contents · Approx. 7 kg · 4–5 people"
     },
     "image": {
       "src": "./assets/harvest-box.webp",
@@ -134,7 +134,7 @@ export const products = [
         "en": "Boxes of root vegetables and seasonal produce"
       }
     },
-    "price": 169,
+    "price": 179,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -145,14 +145,14 @@ export const products = [
     "category": "produce",
     "subcategory": "vegetables",
     "fulfillment": "standard",
-    "producerId": "havivian",
+    "producerId": "brook-field",
     "title": {
-      "he": "צרור ירוקים מהשדה",
-      "en": "Fresh Field Greens"
+      "he": "צרור עלים למטבח",
+      "en": "Kitchen Greens Bundle"
     },
     "description": {
-      "he": "עלים לסלט, ירוקים לבישול ועשבי תיבול לפי הקטיף. לתוספת רעננה בארוחת הצהריים או הערב.",
-      "en": "Salad leaves, cooking greens and herbs selected with the harvest. A fresh addition to lunch or dinner."
+      "he": "צרור לדוגמה של עלי סלט, ירוקים לבישול ועשבי תיבול. רעיון לתוספת ירוקה בארוחת הצהריים או הערב.",
+      "en": "An illustrative bundle of salad leaves, cooking greens and herbs. An idea for a green addition to lunch or dinner."
     },
     "label": {
       "he": "טרי וירוק",
@@ -169,7 +169,7 @@ export const products = [
         "en": "Leafy greens, cucumber, apple and lemon"
       }
     },
-    "price": 24,
+    "price": 26,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -180,14 +180,14 @@ export const products = [
     "category": "produce",
     "subcategory": "mushrooms",
     "fulfillment": "standard",
-    "producerId": "mashroom",
+    "producerId": "forest-shade",
     "title": {
-      "he": "מבחר פטריות גורמה",
-      "en": "Gourmet Mushroom Selection"
+      "he": "מארז פטריות למחבת",
+      "en": "Skillet Mushroom Medley"
     },
     "description": {
-      "he": "פטריות גורמה טריות מהגידול המקומי. לצריבה במחבת, לריזוטו או לתבנית ירקות, לפי הזנים הזמינים.",
-      "en": "Fresh locally grown gourmet mushrooms. Pan-sear, add to risotto or roast with vegetables; varieties follow availability."
+      "he": "מארז פטריות גורמה לדוגמה למטבח הביתי. רעיון לצריבה במחבת, לריזוטו או לתבנית ירקות.",
+      "en": "An illustrative gourmet mushroom pack for home cooking. An idea for pan-searing, risotto or roasted vegetables."
     },
     "label": {
       "he": "משהו טוב צומח",
@@ -204,7 +204,7 @@ export const products = [
         "en": "A close-up of pink oyster mushrooms"
       }
     },
-    "price": 38,
+    "price": 39,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -215,14 +215,14 @@ export const products = [
     "category": "cheese",
     "subcategory": "fresh",
     "fulfillment": "standard",
-    "producerId": "iza",
+    "producerId": "valley-dairy",
     "title": {
-      "he": "גבינת עיזים טרייה",
-      "en": "Fresh Goat Cheese"
+      "he": "גבינת עיזים רכה לבוקר",
+      "en": "Morning Soft Goat Cheese"
     },
     "description": {
-      "he": "גבינת עיזים עדינה למריחה על לחם, לצד ירקות או במרכז צלחת בוקר. בחירה קטנה שעושה את הארוחה.",
-      "en": "A gentle goat cheese to spread on bread, serve with vegetables or add to a breakfast plate. A little choice that makes the meal."
+      "he": "גבינת עיזים רכה לדוגמה, בסגנון עדין למריחה. רעיון לפרוסת לחם עם ירקות או לצלחת בוקר.",
+      "en": "An illustrative soft goat cheese in a gentle, spreadable style. An idea for bread with vegetables or a breakfast plate."
     },
     "label": {
       "he": "מהמחלבה",
@@ -239,7 +239,7 @@ export const products = [
         "en": "Handmade white cheeses on a tray"
       }
     },
-    "price": 32,
+    "price": 35,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -250,14 +250,14 @@ export const products = [
     "category": "cheese",
     "subcategory": "selection",
     "fulfillment": "standard",
-    "producerId": "iza",
+    "producerId": "valley-dairy",
     "title": {
-      "he": "מבחר גבינות לשולחן",
-      "en": "Cheese Board Selection"
+      "he": "שלישיית גבינות לחלוקה",
+      "en": "Sharing Cheese Trio"
     },
     "description": {
-      "he": "שלוש גבינות בסגנונות שונים — עדינות, בשלות ומלאות אופי. נהדרות לצד לחם טוב וכוס יין.",
-      "en": "Three cheeses with different characters: gentle, matured and full of flavour. Lovely with good bread and a glass of wine."
+      "he": "מבחר לדוגמה של שלוש גבינות בסגנונות טריים ובשלים. רעיון לצלחת משותפת לצד לחם וכוס יין.",
+      "en": "An illustrative trio of fresh and matured-style cheeses. An idea for a sharing plate with bread and a glass of wine."
     },
     "label": {
       "he": "פותחים ומשתפים",
@@ -274,7 +274,7 @@ export const products = [
         "en": "A selection of cheeses on a dark plate beside a wine glass"
       }
     },
-    "price": 68,
+    "price": 75,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -285,14 +285,14 @@ export const products = [
     "category": "bread",
     "subcategory": "rustic",
     "fulfillment": "standard",
-    "producerId": "ishlechem",
+    "producerId": "stone-grain",
     "title": {
-      "he": "לחם מחמצת כפרי",
-      "en": "Rustic Sourdough Loaf"
+      "he": "כיכר מחמצת קרום זהוב",
+      "en": "Golden Crust Sourdough"
     },
     "description": {
-      "he": "כיכר עם קרום פריך ופנים רך, לבוקר שאחרי ולפרוסה עבה עם שמן זית. נאפה בקצב של המחמצת.",
-      "en": "A crisp crust and a soft centre, for the next morning or a thick slice with olive oil. Baked at sourdough’s own pace."
+      "he": "כיכר מחמצת כפרית לדוגמה עם קרום זהוב ופנים רך. רעיון לפרוסה עבה עם שמן זית או לטוסט של בוקר.",
+      "en": "An illustrative rustic sourdough with a golden crust and soft centre. An idea for thick slices with olive oil or morning toast."
     },
     "label": {
       "he": "מהתנור",
@@ -309,7 +309,7 @@ export const products = [
         "en": "A sourdough loaf on a wooden tray"
       }
     },
-    "price": 32,
+    "price": 29,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -320,14 +320,14 @@ export const products = [
     "category": "bread",
     "subcategory": "spelt",
     "fulfillment": "standard",
-    "producerId": "ishlechem",
+    "producerId": "stone-grain",
     "title": {
-      "he": "לחם מחמצת כוסמין",
-      "en": "Spelt Sourdough Loaf"
+      "he": "כיכר כוסמין של בוקר",
+      "en": "Morning Spelt Sourdough"
     },
     "description": {
-      "he": "לחם כוסמין בעל טעם עמוק ועדין. לפרוס, לקלות, למרוח וליהנות — עד הפירור האחרון.",
-      "en": "Spelt sourdough with a rich, gentle flavour. Slice, toast, spread and enjoy to the last crumb."
+      "he": "כיכר מחמצת כוסמין לדוגמה בסגנון כפרי. רעיון לפרוסות קלויות עם גבינה, דבש או ממרח.",
+      "en": "An illustrative rustic-style spelt sourdough. An idea for toasted slices with cheese, honey or a spread."
     },
     "label": {
       "he": "פרוסה של נחת",
@@ -344,7 +344,7 @@ export const products = [
         "en": "A sourdough loaf on a wooden tray"
       }
     },
-    "price": 38,
+    "price": 35,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -355,18 +355,18 @@ export const products = [
     "category": "honey",
     "subcategory": "wildflower",
     "fulfillment": "standard",
-    "producerId": "",
+    "producerId": "field-bloom",
     "title": {
-      "he": "דבש פרחי בר",
-      "en": "Wildflower Honey"
+      "he": "דבש פרחי אחו",
+      "en": "Meadow Wildflower Honey"
     },
     "description": {
-      "he": "דבש פרחי בר זהוב וריחני. לזילוף על יוגורט, למריחה על לחם חם ולכוס התה של הבוקר.",
-      "en": "Golden, fragrant wildflower honey. Drizzle over yoghurt, spread on warm bread or stir into morning tea."
+      "he": "צנצנת דבש פרחי בר לדוגמה בגוון זהוב. רעיון לזילוף על יוגורט, למריחה על לחם או לתה.",
+      "en": "An illustrative jar of golden wildflower honey. An idea for yoghurt, bread or a cup of tea."
     },
     "label": {
-      "he": "קצת מתיקות מקומית",
-      "en": "A LITTLE LOCAL SWEETNESS"
+      "he": "מתיקות בצנצנת",
+      "en": "SWEETNESS IN A JAR"
     },
     "details": {
       "he": "צנצנת 350 גרם",
@@ -379,7 +379,7 @@ export const products = [
         "en": "A jar of golden honey with flowers and citrus fruit"
       }
     },
-    "price": 45,
+    "price": 39,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -390,14 +390,14 @@ export const products = [
     "category": "honey",
     "subcategory": "family",
     "fulfillment": "standard",
-    "producerId": "",
+    "producerId": "field-bloom",
     "title": {
-      "he": "דבש למזווה המשפחתי",
-      "en": "Family Pantry Honey"
+      "he": "צנצנת דבש לשבוע מתוק",
+      "en": "Sweet Week Honey Jar"
     },
     "description": {
-      "he": "צנצנת נדיבה של דבש למי שאוהבים שיהיה תמיד משהו מתוק במזווה. למטבח, לאפייה ולשולחן הבוקר.",
-      "en": "A generous jar for those who like a little sweetness always within reach. For cooking, baking and the breakfast table."
+      "he": "צנצנת דבש משפחתית לדוגמה למזווה. רעיון למתיקות בבישול, באפייה ובשולחן הבוקר.",
+      "en": "An illustrative family honey jar for the pantry. An idea for sweetness in cooking, baking and breakfast."
     },
     "label": {
       "he": "טוב שיש בבית",
@@ -414,7 +414,7 @@ export const products = [
         "en": "A jar of golden honey with flowers and citrus fruit"
       }
     },
-    "price": 68,
+    "price": 59,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -425,14 +425,14 @@ export const products = [
     "category": "oliveOil",
     "subcategory": "nabali",
     "fulfillment": "standard",
-    "producerId": "bodida",
+    "producerId": "green-branch",
     "title": {
-      "he": "שמן זית נאבאלי",
-      "en": "Nabali Olive Oil"
+      "he": "שמן זית נאבאלי לזילוף",
+      "en": "Nabali Finishing Olive Oil"
     },
     "description": {
-      "he": "שמן זית בסגנון המקומי של עמק האלה. לזילוף על סלט, לטבילת לחם ולסיום של כל מנה טובה.",
-      "en": "Olive oil inspired by the local character of the Elah Valley. Drizzle on salad, dip good bread or finish a favourite dish."
+      "he": "שמן זית נאבאלי לדוגמה בבקבוק לשולחן. רעיון לזילוף על סלט, לטבילת לחם ולסיום מנה.",
+      "en": "An illustrative bottle of Nabali olive oil for the table. An idea for salad, bread dipping or finishing a dish."
     },
     "label": {
       "he": "מבית הבד",
@@ -449,7 +449,7 @@ export const products = [
         "en": "Olive oil with olives and olive branches"
       }
     },
-    "price": 65,
+    "price": 59,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -460,14 +460,14 @@ export const products = [
     "category": "oliveOil",
     "subcategory": "kitchen",
     "fulfillment": "standard",
-    "producerId": "bodida",
+    "producerId": "green-branch",
     "title": {
-      "he": "שמן זית למטבח",
-      "en": "Everyday Kitchen Olive Oil"
+      "he": "בקבוק שמן זית לבישולי הבית",
+      "en": "Home Kitchen Olive Oil"
     },
     "description": {
-      "he": "בקבוק גדול לבישולי היומיום, לתבנית הירקות ולארוחות המשפחתיות. טעם מקומי שנעים לחזור אליו.",
-      "en": "A larger bottle for everyday cooking, roast vegetables and family meals. A local flavour to keep returning to."
+      "he": "בקבוק שמן זית גדול לדוגמה לבישולי היומיום. רעיון לתבנית ירקות, לתבשילים ולארוחות משפחתיות.",
+      "en": "An illustrative larger olive oil bottle for everyday cooking. An idea for roast vegetables, stews and family meals."
     },
     "label": {
       "he": "לכל יום טוב",
@@ -484,7 +484,7 @@ export const products = [
         "en": "Olive oil with olives and olive branches"
       }
     },
-    "price": 105,
+    "price": 99,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -495,14 +495,14 @@ export const products = [
     "category": "wine",
     "subcategory": "red",
     "fulfillment": "standard",
-    "producerId": "agur",
+    "producerId": "vineyard-trail",
     "title": {
-      "he": "יין אדום מהרי יהודה",
-      "en": "Judean Hills Red Wine"
+      "he": "יין אדום ערב נינוח",
+      "en": "Easy Evening Red Wine"
     },
     "description": {
-      "he": "יין אדום מהסגנון האזורי של הרי יהודה. לפתוח לצד ארוחה, לחלוק סביב השולחן ולתת לערב להתארך.",
-      "en": "A red wine inspired by the Judean Hills. Open with dinner, share around the table and let the evening linger."
+      "he": "בקבוק יין אדום לדוגמה בסגנון פירותי. רעיון לארוחת ערב ולשיחה סביב השולחן.",
+      "en": "An illustrative red wine bottle in a fruity style. An idea for dinner and conversation around the table."
     },
     "label": {
       "he": "מהכרם לשולחן",
@@ -519,7 +519,7 @@ export const products = [
         "en": "Glasses of red wine raised in a toast"
       }
     },
-    "price": 89,
+    "price": 85,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -530,14 +530,14 @@ export const products = [
     "category": "wine",
     "subcategory": "red",
     "fulfillment": "standard",
-    "producerId": "agur",
+    "producerId": "vineyard-trail",
     "title": {
-      "he": "צמד יינות לאירוח",
-      "en": "Two Wines to Share"
+      "he": "צמד יינות אדומים למפגש",
+      "en": "Gathering Red Wine Duo"
     },
     "description": {
-      "he": "שני בקבוקי יין אדום לשולחן מלא חברים או למתנה קטנה. בחירה אזורית עם הרבה מקום לשיחה.",
-      "en": "Two bottles of red wine for a table of friends or a thoughtful gift. A regional selection with room for conversation."
+      "he": "צמד בקבוקי יין אדום לדוגמה לאירוח. רעיון לשולחן חברים או למארז מתנה.",
+      "en": "An illustrative pair of red wine bottles for sharing. An idea for a table of friends or a gift box."
     },
     "label": {
       "he": "לחיי המפגש",
@@ -554,7 +554,7 @@ export const products = [
         "en": "Glasses of red wine raised in a toast"
       }
     },
-    "price": 169,
+    "price": 155,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -565,14 +565,14 @@ export const products = [
     "category": "oliveOil",
     "subcategory": "picual",
     "fulfillment": "standard",
-    "producerId": "bodida",
+    "producerId": "green-branch",
     "title": {
-      "he": "שמן זית פיקואל",
-      "en": "Picual Olive Oil"
+      "he": "שמן זית פיקואל לסלט",
+      "en": "Salad Picual Olive Oil"
     },
     "description": {
-      "he": "שמן זית בעל אופי ירוק ונוכחות מורגשת. לסלט עגבניות, ללחם טוב ולמנה שרוצה טעם ברור של זית.",
-      "en": "An olive oil with a green character and a bold presence. For tomato salad, good bread and dishes that call for a distinct olive flavour."
+      "he": "שמן זית פיקואל לדוגמה בסגנון ירוק ומודגש. רעיון לסלט עגבניות, ללחם ולירקות צלויים.",
+      "en": "An illustrative Picual olive oil in a bold, green style. An idea for tomato salad, bread and roasted vegetables."
     },
     "label": {
       "he": "אופי ירוק",
@@ -589,7 +589,7 @@ export const products = [
         "en": "Olive oil beside olives and olive branches"
       }
     },
-    "price": 72,
+    "price": 69,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -600,14 +600,14 @@ export const products = [
     "category": "oliveOil",
     "subcategory": "coratina",
     "fulfillment": "standard",
-    "producerId": "bodida",
+    "producerId": "green-branch",
     "title": {
-      "he": "שמן זית קורטינה",
-      "en": "Coratina Olive Oil"
+      "he": "שמן זית קורטינה לסיום המנה",
+      "en": "Peppery Coratina Olive Oil"
     },
     "description": {
-      "he": "שמן זית בסגנון עשיר ומלא אופי, עם סיומת פלפלית. לתבשילי ירקות, לקטניות ולזילוף אחרון לפני ההגשה.",
-      "en": "A rich, characterful olive oil with a peppery finish. For vegetables, pulses and a final drizzle before serving."
+      "he": "שמן זית קורטינה לדוגמה בסגנון פלפלי. רעיון לקטניות, לתבשילי ירקות ולזילוף לפני ההגשה.",
+      "en": "An illustrative Coratina olive oil in a peppery style. An idea for pulses, vegetable dishes and a finishing drizzle."
     },
     "label": {
       "he": "טעם שנשאר",
@@ -624,7 +624,7 @@ export const products = [
         "en": "An olive oil bottle with olives"
       }
     },
-    "price": 74,
+    "price": 75,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -635,14 +635,14 @@ export const products = [
     "category": "cheese",
     "subcategory": "matured",
     "fulfillment": "standard",
-    "producerId": "iza",
+    "producerId": "valley-dairy",
     "title": {
-      "he": "גבינת עיזים בשלה",
-      "en": "Matured Goat Cheese"
+      "he": "גבינת עיזים בשלה לפריסה",
+      "en": "Slicing Matured Goat Cheese"
     },
     "description": {
-      "he": "גבינת עיזים בסגנון בשל, לפרוסות דקות ולצלחת גבינות של ערב. נהדרת לצד פרי עונתי וכוס יין.",
-      "en": "A matured-style goat cheese for thin slices and an evening cheese plate. Lovely with seasonal fruit and a glass of wine."
+      "he": "גבינת עיזים בשלה לדוגמה לפרוסות דקות. רעיון לצלחת ערב עם פרי עונתי ולחם.",
+      "en": "An illustrative matured goat cheese for thin slices. An idea for an evening plate with seasonal fruit and bread."
     },
     "label": {
       "he": "מלאת אופי",
@@ -659,7 +659,7 @@ export const products = [
         "en": "A selection of cheeses on a dark plate"
       }
     },
-    "price": 42,
+    "price": 45,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -670,14 +670,14 @@ export const products = [
     "category": "cheese",
     "subcategory": "fresh",
     "fulfillment": "standard",
-    "producerId": "iza",
+    "producerId": "valley-dairy",
     "title": {
-      "he": "גבינה לבנה בסגנון פטה",
-      "en": "Feta-style White Cheese"
+      "he": "גבינה לבנה לקערת הסלט",
+      "en": "Salad Bowl Feta-style Cheese"
     },
     "description": {
-      "he": "גבינה לבנה ומלוחה בעדינות, לשילוב בסלט קצוץ, על ירקות צלויים או לצד לחם ושמן זית.",
-      "en": "A gently salty white cheese for chopped salad, roasted vegetables or good bread and olive oil."
+      "he": "גבינה לבנה לדוגמה בסגנון פטה, עם מליחות עדינה. רעיון לסלט קצוץ, לירקות צלויים וללחם.",
+      "en": "An illustrative gently salty, feta-style white cheese. An idea for chopped salad, roasted vegetables and bread."
     },
     "label": {
       "he": "לסלט ולשולחן",
@@ -694,7 +694,7 @@ export const products = [
         "en": "Handmade white cheeses on a tray"
       }
     },
-    "price": 34,
+    "price": 29,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -705,14 +705,14 @@ export const products = [
     "category": "wine",
     "subcategory": "white",
     "fulfillment": "standard",
-    "producerId": "agur",
+    "producerId": "vineyard-trail",
     "title": {
-      "he": "יין לבן מהרי יהודה",
-      "en": "Judean Hills White Wine"
+      "he": "יין לבן פתיחת ערב",
+      "en": "Evening Opener White Wine"
     },
     "description": {
-      "he": "יין לבן בסגנון רענן ופירותי, להגיש צונן לצד גבינות, ירקות וארוחת ערב קלילה.",
-      "en": "A fresh, fruity-style white wine, served chilled with cheeses, vegetables and a lighter dinner."
+      "he": "יין לבן לדוגמה בסגנון רענן ופירותי. רעיון להגשה צוננת לצד גבינות וארוחת ערב קלילה.",
+      "en": "An illustrative white wine in a fresh, fruity style. An idea for chilled serving with cheeses and a lighter dinner."
     },
     "label": {
       "he": "רעננות בכוס",
@@ -729,7 +729,7 @@ export const products = [
         "en": "A glass of golden white wine"
       }
     },
-    "price": 95,
+    "price": 89,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -740,14 +740,14 @@ export const products = [
     "category": "wine",
     "subcategory": "rose",
     "fulfillment": "standard",
-    "producerId": "agur",
+    "producerId": "vineyard-trail",
     "title": {
-      "he": "רוזה לשולחן",
-      "en": "Rosé for the Table"
+      "he": "רוזה הפסקת צהריים",
+      "en": "Lunch Break Rosé"
     },
     "description": {
-      "he": "יין רוזה בסגנון יבש ועדין, למפגש בצהריים, לפיקניק או לערב שנפתח בנחת.",
-      "en": "A gentle, dry-style rosé for lunch with friends, a picnic or an unhurried evening."
+      "he": "יין רוזה לדוגמה בסגנון יבש ועדין. רעיון לארוחת צהריים עם חברים או לפיקניק.",
+      "en": "An illustrative rosé in a gentle, dry style. An idea for lunch with friends or a picnic."
     },
     "label": {
       "he": "פותחים בנחת",
@@ -764,7 +764,7 @@ export const products = [
         "en": "Rosé wine being poured into a glass"
       }
     },
-    "price": 99,
+    "price": 95,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -775,14 +775,14 @@ export const products = [
     "category": "produce",
     "subcategory": "fruit",
     "fulfillment": "standard",
-    "producerId": "havivian",
+    "producerId": "brook-field",
     "title": {
-      "he": "תפוחי עונה",
-      "en": "Seasonal Apples"
+      "he": "מארז תפוחים להפסקה",
+      "en": "Apple Break Pack"
     },
     "description": {
-      "he": "תפוחים פריכים לאכילה כמו שהם, לסלט או לתבנית בתנור. הזן נבחר לפי העונה והזמינות.",
-      "en": "Crisp apples to enjoy fresh, add to salad or bake. The variety follows the season and availability."
+      "he": "מארז תפוחים עונתיים לדוגמה. רעיון לנשנוש פריך, לסלט או לתבנית בתנור.",
+      "en": "An illustrative pack of seasonal apples. An idea for a crisp snack, a salad or baking."
     },
     "label": {
       "he": "פריך ועונתי",
@@ -799,7 +799,7 @@ export const products = [
         "en": "A red apple on a pale background"
       }
     },
-    "price": 14,
+    "price": 16,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -810,14 +810,14 @@ export const products = [
     "category": "produce",
     "subcategory": "fruit",
     "fulfillment": "standard",
-    "producerId": "havivian",
+    "producerId": "brook-field",
     "title": {
-      "he": "קלמנטינות מהעונה",
-      "en": "Seasonal Clementines"
+      "he": "קלמנטינות לקערת הפירות",
+      "en": "Fruit Bowl Clementines"
     },
     "description": {
-      "he": "קלמנטינות ריחניות שקל לקלף, לקערת הפירות, לקופסת האוכל ולמשהו מתוק באמצע היום.",
-      "en": "Fragrant, easy-peeling clementines for the fruit bowl, lunchbox or a sweet pause in the day."
+      "he": "מארז קלמנטינות לדוגמה לקערת הפירות. רעיון לקופסת האוכל ולמשהו מתוק באמצע היום.",
+      "en": "An illustrative clementine pack for the fruit bowl. An idea for a lunchbox or a sweet pause in the day."
     },
     "label": {
       "he": "מתיקות של חורף",
@@ -834,7 +834,7 @@ export const products = [
         "en": "Citrus fruit with green leaves"
       }
     },
-    "price": 12,
+    "price": 14,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -845,22 +845,22 @@ export const products = [
     "category": "boxes",
     "subcategory": "picnic",
     "fulfillment": "standard",
-    "producerId": "iza",
+    "producerId": "valley-dairy",
     "title": {
-      "he": "סלסלת הפיקניק",
-      "en": "The Picnic Basket"
+      "he": "סלסלת רגע בחוץ",
+      "en": "A Moment Outside Picnic Basket"
     },
     "description": {
-      "he": "לחם מחמצת, מבחר גבינות, זיתים, דבש קטן וממרח עונתי. סלסלה לשניים, להפסקה בשדה או לארוחת צהריים בנחת.",
-      "en": "Sourdough, a cheese selection, olives, a small honey jar and a seasonal spread. A basket for two, for a pause in the fields or an unhurried lunch."
+      "he": "סלסלה לדוגמה עם מחמצת, גבינות, זיתים, דבש קטן וממרח. רעיון לארוחת צהריים לשניים בחוץ.",
+      "en": "An illustrative basket with sourdough, cheeses, olives, a small honey jar and a spread. An idea for lunch for two outside."
     },
     "label": {
       "he": "יוצאים לנחת",
       "en": "A LITTLE TIME OUTSIDE"
     },
     "details": {
-      "he": "ל־2 אנשים · 5 פריטים · מכיל חלב וגלוטן",
-      "en": "2 people · 5 items · Contains milk and gluten"
+      "he": "תכולה לדוגמה · ל־2 אנשים · 5 פריטים · מכיל חלב וגלוטן",
+      "en": "Example contents · 2 people · 5 items · Contains milk and gluten"
     },
     "image": {
       "src": "./assets/cheese-board.webp",
@@ -869,7 +869,7 @@ export const products = [
         "en": "A selection of cheeses on a dark plate beside a wine glass"
       }
     },
-    "price": 219,
+    "price": 199,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -880,22 +880,22 @@ export const products = [
     "category": "pickles",
     "subcategory": "cucumbers",
     "fulfillment": "standard",
-    "producerId": "",
+    "producerId": "village-table",
     "title": {
-      "he": "מלפפונים כבושים",
-      "en": "Pickled Cucumbers"
+      "he": "מלפפונים כבושים לכריך",
+      "en": "Sandwich Pickled Cucumbers"
     },
     "description": {
-      "he": "צנצנת מלפפונים כבושים לצד הכריך או הארוחה. מוצר לדוגמה; המתכון, התכולה והמחיר יאושרו עם היצרן לפני ההשקה.",
-      "en": "A jar of pickled cucumbers for a sandwich or shared meal. Sample product; recipe, contents and price will be confirmed with the maker before launch."
+      "he": "צנצנת מלפפונים כבושים לדוגמה. רעיון לתוספת חמצמצה לצד כריך או ארוחה משותפת.",
+      "en": "An illustrative jar of pickled cucumbers. An idea for a tangy accompaniment to a sandwich or shared meal."
     },
     "label": {
       "he": "מוצר לדוגמה",
       "en": "SAMPLE PRODUCT"
     },
     "details": {
-      "he": "צנצנת לדוגמה · גודל ייקבע בהמשך",
-      "en": "Sample jar · Pack size to be confirmed"
+      "he": "תכולה לדוגמה · צנצנת 450 גרם",
+      "en": "Example contents · 450 g jar"
     },
     "image": {
       "src": "./assets/pickles-jars.webp",
@@ -904,7 +904,7 @@ export const products = [
         "en": "Glass jars filled with assorted colorful pickled vegetables"
       }
     },
-    "price": null,
+    "price": 29,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -915,22 +915,22 @@ export const products = [
     "category": "pickles",
     "subcategory": "mixed",
     "fulfillment": "standard",
-    "producerId": "",
+    "producerId": "village-table",
     "title": {
-      "he": "מבחר ירקות כבושים",
-      "en": "Mixed Pickled Vegetables"
+      "he": "צנצנת צבעי הכבישה",
+      "en": "Colourful Pickled Vegetable Medley"
     },
     "description": {
-      "he": "מבחר ירקות כבושים להוסיף לשולחן ולצלחת. מוצר לדוגמה; סוגי הירקות, המתכון והתכולה ייקבעו עם היצרן.",
-      "en": "A selection of pickled vegetables for the table. Sample product; vegetables, recipe and contents will be agreed with the maker."
+      "he": "צנצנת לדוגמה של גזר, כרובית ופלפל כבושים. רעיון לתוספת צבעונית לשולחן ולצלחת.",
+      "en": "An illustrative jar of pickled carrot, cauliflower and pepper. An idea for a colourful addition to the table."
     },
     "label": {
       "he": "מוצר לדוגמה",
       "en": "SAMPLE PRODUCT"
     },
     "details": {
-      "he": "צנצנת לדוגמה · מבחר ייקבע בהמשך",
-      "en": "Sample jar · Selection to be confirmed"
+      "he": "תכולה לדוגמה · צנצנת 500 גרם",
+      "en": "Example contents · 500 g jar"
     },
     "image": {
       "src": "./assets/pickles-jars.webp",
@@ -939,7 +939,7 @@ export const products = [
         "en": "Glass jars filled with assorted colorful pickled vegetables"
       }
     },
-    "price": null,
+    "price": 33,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true
@@ -950,22 +950,22 @@ export const products = [
     "category": "pickles",
     "subcategory": "cabbage",
     "fulfillment": "standard",
-    "producerId": "",
+    "producerId": "village-table",
     "title": {
-      "he": "כרוב כבוש",
-      "en": "Pickled Cabbage"
+      "he": "כרוב כבוש לצד המנה",
+      "en": "Side Plate Pickled Cabbage"
     },
     "description": {
-      "he": "כרוב כבוש לתוספת קטנה לצד הארוחה. מוצר לדוגמה; פרטי ההכנה, התכולה והמחיר יאושרו לפני פתיחת ההזמנות.",
-      "en": "Pickled cabbage as a small accompaniment to a meal. Sample product; preparation details, contents and price will be confirmed before ordering opens."
+      "he": "צנצנת כרוב כבוש לדוגמה. רעיון לתוספת קטנה לצד ארוחה או בתוך כריך.",
+      "en": "An illustrative jar of pickled cabbage. An idea for a small side with a meal or inside a sandwich."
     },
     "label": {
       "he": "מוצר לדוגמה",
       "en": "SAMPLE PRODUCT"
     },
     "details": {
-      "he": "צנצנת לדוגמה · פרטים יתווספו בהמשך",
-      "en": "Sample jar · Details to follow"
+      "he": "תכולה לדוגמה · צנצנת 400 גרם",
+      "en": "Example contents · 400 g jar"
     },
     "image": {
       "src": "./assets/pickles-jars.webp",
@@ -974,7 +974,7 @@ export const products = [
         "en": "Glass jars filled with assorted colorful pickled vegetables"
       }
     },
-    "price": null,
+    "price": 27,
     "paymentUrl": "",
     "provider": "PayPal",
     "published": true

@@ -465,3 +465,43 @@ for (const [key,en,he] of [
   ['faq1Answer','Each category opens its own page, with product-type filters and search. Add products from multiple categories to one cart, then choose delivery for the whole order. Contents and prices remain presentation examples.','כל קטגוריה נפתחת בעמוד משלה, עם סינון לפי סוג וחיפוש. מוסיפים מוצרים מכמה קטגוריות לעגלה אחת, ואז בוחרים משלוח לכל ההזמנה. התכולה והמחירים עדיין להמחשה.'],
   ['faq4Answer','The cart keeps your products while you move between category pages. Choose quantities, a city and one date for the order. Payment is not connected yet; no order is submitted. Delivery fees will be confirmed before launch.','העגלה שומרת את המוצרים במעבר בין עמודי הקטגוריות. בוחרים כמויות, עיר ותאריך אחד להזמנה. התשלום עדיין אינו מחובר ולא נשלחת הזמנה. עלויות המשלוח יאושרו לפני ההשקה.'],
 ]) { dynamicEnglish[key]=en;hebrew[key]=he; }
+
+Object.assign(dynamicEnglish, {
+  announcement: 'Concept demo · Fictional makers and illustrative offers',
+  sampleBadge: 'Concept presentation · Fictional products and prices',
+  collectionNote: 'This concept demo uses invented maker profiles and example products, contents, prices and photographs. No real business is represented as a supplier. Nothing can be ordered or paid for here.',
+  producerFilter: 'Demo maker', allProducers: 'All demo makers', producerInspiration: 'Demo maker',
+  producersEyebrow: 'MAKERS IN THE CONCEPT DEMO',
+  producersIntro: 'These invented farms, dairies, bakeries and shops show how different makers could appear in the market. They are presentation examples, not real businesses or confirmed partners.',
+  producerDirectory: 'Explore the sample category',
+  producerSourceNote: 'Every profile above is fictional. Actual makers, products, prices and working arrangements will be agreed during the pilot.',
+  growIntro: 'Imagine your farm, products and story in this market. This fictional catalog demonstrates the idea; actual participation, product information and delivery arrangements will be agreed together.',
+  growBenefit2: 'A catalog shaped together',
+  growBenefit2Text: 'The current owner-only studio is a catalog prototype. Dedicated producer accounts and self-service editing are future work, not part of this presentation.',
+  cartPaymentInactive: 'Presentation only. You can review an example order, but no order is submitted, no payment is collected and no delivery is promised.',
+});
+Object.assign(hebrew, {
+  announcement: 'דמו של הרעיון · יצרנים והצעות להמחשה בלבד',
+  sampleBadge: 'תצוגת הרעיון · מוצרים ומחירים פיקטיביים',
+  collectionNote: 'הדמו משתמש בפרופילי יצרנים מומצאים ובמוצרים, תכולות, מחירים ותמונות להמחשה. אף עסק אמיתי אינו מוצג כספק. לא ניתן לבצע כאן הזמנה או תשלום.',
+  producerFilter: 'יצרן לדוגמה', allProducers: 'כל היצרנים לדוגמה', producerInspiration: 'יצרן לדוגמה',
+  producersEyebrow: 'היצרנים בהדגמת הרעיון',
+  producersIntro: 'המשקים, המחלבות, המאפיות והחנויות כאן מומצאים ומדגימים איך יצרנים שונים יכולים להופיע בשוק. אלה דוגמאות לתצוגה, לא עסקים אמיתיים או שותפים מאושרים.',
+  producerDirectory: 'למבחר לדוגמה בקטגוריה',
+  producerSourceNote: 'כל הפרופילים כאן פיקטיביים. יצרנים, מוצרים, מחירים ואופן העבודה האמיתיים יסוכמו במסגרת הפיילוט.',
+  growIntro: 'דמיינו את המשק, המוצרים והסיפור שלכם בתוך השוק הזה. הקטלוג הפיקטיבי מדגים את הרעיון; ההשתתפות, פרטי המוצרים והמשלוחים יוסכמו יחד.',
+  growBenefit2: 'מבחר שבונים יחד',
+  growBenefit2Text: 'הסטודיו הקיים הוא אבטיפוס לקטלוג, המיועד לבעלים בלבד. חשבונות יצרנים וניהול עצמאי שלהם הם שלב עתידי, לא חלק מההדגמה.',
+  cartPaymentInactive: 'הדגמה בלבד. אפשר לצפות בסיכום הזמנה לדוגמה, אך לא נשלחת הזמנה, לא נגבה תשלום ולא מובטח משלוח.',
+});
+for (const [key,en,he] of [
+  ['fictionalMaker','Fictional demo profile','פרופיל פיקטיבי לדוגמה'],
+  ['exampleCheckout','Review example order','לצפות בהזמנה לדוגמה'],
+  ['exampleCheckoutRequired','Choose demo products, a city and an available date first.','בחרו קודם מוצרים לדוגמה, עיר ותאריך זמין.'],
+  ['exampleOrderTitle','An example of the checkout.','כך יכול להיראות סיכום ההזמנה.'],
+  ['exampleOrderNotice','Simulation only: these are fictional offers and an illustrative delivery fee. No order is created, no money is charged and no personal or payment details are collected.','הדמיה בלבד: אלה הצעות פיקטיביות ודמי משלוח להמחשה. לא נוצרת הזמנה, לא נגבה כסף ולא נאספים פרטים אישיים או פרטי תשלום.'],
+  ['exampleOrderProducts','Products in the example order','המוצרים בהזמנה לדוגמה'],
+  ['exampleDeliveryFee','Illustrative delivery fee','דמי משלוח להמחשה'],
+  ['exampleOrderTotal','Example total','סכום לדוגמה'],
+  ['exampleBackToCart','Back to the demo cart','חזרה לעגלת ההדגמה'],
+]) { dynamicEnglish[key]=en;hebrew[key]=he; }

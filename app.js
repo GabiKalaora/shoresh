@@ -7,6 +7,7 @@ import { CART_KEY, normalizeCart, addCartItem, updateCartItem, cartSummary, cart
 import { english, dynamicEnglish, hebrew } from './translations.js';
 import { emailLink } from './contact-model.js';
 import { initContactDialog } from './contact-dialog.js';
+import { exampleOrder } from './presentation-model.js';
 Object.assign(english, dynamicEnglish);
 const redirect = getBrandedUrl(window.location,storeConfig.publicOrigin);
 if (redirect) window.location.replace(redirect);
@@ -85,7 +86,9 @@ function renderCart() {
   }));
   $('cart-empty').hidden=summary.lines.length>0;$('cart-layout').hidden=!summary.lines.length;
   text('cart-page-count',t('cartItemCount',{count:summary.count}));text('cart-subtotal',money(summary.subtotal));
-  renderDates();$('checkout-button').disabled=true;
+  renderDates();
+  $('checkout-button').textContent=t(storeConfig.presentationMode?'exampleCheckout':'cartCheckoutSoon');
+  $('checkout-button').disabled=!storeConfig.presentationMode||!summary.lines.length||!Number.isFinite(summary.subtotal)||!cart.cityId||!cart.deliveryDate;
   if(restore){
     const controls=[...$('cart-items').querySelectorAll('[data-cart-action]')];
     const target=controls.find(el=>el.dataset.cartAction===restore.action&&el.dataset.cartId===restore.id&&!el.disabled)||controls.find(el=>el.dataset.cartAction==='quantity'&&el.dataset.cartId===restore.id)||controls.find(el=>el.dataset.cartAction==='remove')||$('cart-empty').querySelector('a');
@@ -200,6 +203,19 @@ $('cart-items')?.addEventListener('change',event=>{const input=event.target.clos
 $('delivery-city')?.addEventListener('change',()=>{updateCart({...cart,cityId:$('delivery-city').value,deliveryDate:''});text('cart-status','');});
 $('delivery-date')?.addEventListener('change',()=>{updateCart({...cart,deliveryDate:$('delivery-date').value});text('cart-status','');});
 $('cart-delivery-form')?.addEventListener('submit',event=>event.preventDefault());
+$('checkout-button')?.addEventListener('click',()=>{
+  if(!storeConfig.presentationMode)return;
+  try {
+    const order=exampleOrder(cart,products,storeConfig);
+    $('example-order-lines').replaceChildren(...order.lines.map(line=>{
+      const row=document.createElement('li');const name=document.createElement('span');const price=document.createElement('strong');
+      name.textContent=line.quantity+' × '+line.product.title[language];price.textContent=money(line.product.price*line.quantity);row.append(name,price);return row;
+    }));
+    text('example-order-city',order.city[language]);text('example-order-date',dateLabel(order.delivery.date));
+    text('example-order-subtotal',money(order.subtotal));text('example-order-fee',money(order.deliveryFee));text('example-order-total',money(order.total));
+    $('example-order-dialog').showModal();document.body.classList.add('dialog-open');
+  } catch {text('cart-status',t('exampleCheckoutRequired'));}
+});
 $('dismiss-cart-toast')?.addEventListener('click',()=>{$('cart-toast').hidden=true;clearTimeout(toastTimer);});
 window.addEventListener('storage',event=>{if(event.key===CART_KEY){cart=readCart();reconcileDate();renderCart();}});
 window.addEventListener('pageshow',event=>{if(event.persisted){cart=readCart();reconcileDate();renderCart();}});

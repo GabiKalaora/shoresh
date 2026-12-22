@@ -27,6 +27,7 @@ export function initContactDialog({ t }) {
       const result = response.ok ? await response.json() : { enabled: false };
       if (version !== session || !dialog.open || delivery !== 'direct') return;
       capability = result.enabled === true && typeof result.turnstileSiteKey === 'string' ? result : { enabled: false };
+      if (!capability.enabled && storeConfig.presentationMode) { delivery = 'draft'; render(); return; }
       directStatus = capability.enabled ? 'contactDirectVerify' : 'contactServiceUnavailable';
       render();
       if (!capability.enabled) return;
@@ -54,6 +55,7 @@ export function initContactDialog({ t }) {
     } catch {
       challengeScript = null;
       if (version === session && dialog.open && delivery === 'direct') {
+        if (storeConfig.presentationMode) { delivery = 'draft'; clearChallenge(); render(); return; }
         directStatus = capability?.enabled ? 'contactChallengeUnavailable' : 'contactServiceUnavailable';
         render();
       }
