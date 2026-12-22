@@ -17,15 +17,22 @@ This version starts from accepted main commit `0405549`, not the waitlist review
 
 | Area | Accepted version | Contact review |
 | --- | --- | --- |
-| Customer contact | No visible public email | Compact contact section with a customer inquiry email action |
-| Farm-owner contact | Product presentation action | Direct partnership inquiry email with a distinct subject |
+| Customer contact | No visible public email | Compact contact section with a customer message dialog |
+| Farm-owner contact | Product presentation action | Partnership message dialog with optional farm/business details |
 | Navigation | No contact destination | Compact desktop contact link plus footer and mobile-menu access; delivery questions point to contact |
 | Public email | Empty configuration | Owner-approved temporary email in `storeConfig.contactEmail` |
 | Phone | None | Display-only example number, clearly labeled and never linked to calling or WhatsApp |
-| Data collection | None | Still none: links open the visitor's email application |
+| Data collection | None | Form values stay in browser memory; the email draft uses the visitor's mail application and the site-send demo sends nothing |
 | Signup | None | No waitlist, subscription, consent modal, capture API or email provider |
 
-The email is displayed as selectable text, so visitors can copy it even if they do not have a default email application. Customer and producer inquiries go to the same inbox with different Hebrew/English subjects. Clicking a link does not itself send an email; the visitor sends it in their mail application. No response-time, supplier, stock or delivery promise is added.
+The email is displayed as selectable text, so visitors can copy it even if they do not have a default email application. Customer and producer actions open a small dialog with name, reply email and message fields; producer inquiries have an optional farm/business field. The dialog preserves edits while switching examples and supports Escape, keyboard focus and mobile screens. Clicking an action does not send a message. No response-time, supplier, stock or delivery promise is added.
+
+## Two Delivery Examples
+
+- `?contact_delivery=draft#contact`: prepare an email draft, then explicitly open it in the visitor's email application. The recipient and subject are prefilled; a copy-message fallback is available. Nothing is sent until the visitor sends it in their mail application.
+- `?contact_delivery=demo#contact`: demonstrate an on-site send with a short loading state and a clearly labeled example confirmation. No request is sent to a server and no personal details are saved or emailed. Use fictional details for this example.
+
+These modes can also be switched inside the dialog. The second example is not a configured contact service. Real direct sending needs a private endpoint, an email provider with a verified sender, anti-abuse controls and approved privacy/error handling. No such service has been activated in this version. Neither example subscribes visitors to marketing.
 
 ## Professional References
 
@@ -40,4 +47,4 @@ Change only `contactEmail` in [config.js](config.js), then build and deploy. The
 
 ## Review and Validation
 
-Run `CF_PAGES_BRANCH=review-contact npm run build` and `npm test`, then use `node scripts/serve.mjs --port 5176` for local review. Non-main builds are marked noindex. Email actions must work in Hebrew and English, and be present in generated HTML without JavaScript. Do not send test email during browser validation.
+Run `CF_PAGES_BRANCH=review-contact npm run build` and `npm test`, then use `node scripts/serve.mjs --port 5176` for local review. Non-main builds are marked noindex. The dialogs and delivery examples must work in Hebrew and English. Without JavaScript the existing direct email links remain available. Validate draft URLs and copy fallback without opening or sending real email.

@@ -3,7 +3,7 @@ import { storeConfig } from '../config.js';
 import { isCheckoutReady } from '../schedule.js';
 import { syncFallbackCopy } from './sync-copy.mjs';
 await syncFallbackCopy();
-const files = ['index.html', 'styles.css', 'theme.css', 'font.css', 'app.js', 'contact-model.js', 'market.js', 'cart-model.js', 'branded-url.js', 'catalog-data.js', 'catalog-model.js', 'config.js', 'schedule.js', 'translations.js'];
+const files = ['index.html', 'styles.css', 'theme.css', 'font.css', 'app.js', 'contact-model.js', 'contact-dialog.js', 'market.js', 'cart-model.js', 'branded-url.js', 'catalog-data.js', 'catalog-model.js', 'config.js', 'schedule.js', 'translations.js'];
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
 for (const file of files) await copyFile(file, 'dist/' + file);

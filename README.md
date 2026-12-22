@@ -1,6 +1,6 @@
 # שורש / SHORESH
 
-Customer and farm-owner contact use the public email in **config.js**. A compact contact section and footer links open the visitor's email application; no signup or personal-data capture is added. See [CONTACT_REVIEW.md](CONTACT_REVIEW.md) for the contact review and instructions for replacing the temporary address.
+Customer and farm-owner contact use the public email in **config.js**. Contact actions open a small message dialog with an email-draft option and a clearly labeled on-site-send demo. No signup or server-side personal-data capture is added. See [CONTACT_REVIEW.md](CONTACT_REVIEW.md) for the two examples and instructions for replacing the temporary address.
 
 Public storefront: **https://shoresh-israel.pages.dev/**. Owner studio: **https://shoresh-israel.pages.dev/admin/**. Cloudflare Pages is connected to GabiKalaora/shoresh and automatically builds the main branch. Legacy GitHub Pages links redirect to this branded address; localhost previews remain local.
 

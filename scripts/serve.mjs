@@ -6,7 +6,7 @@ const args = process.argv.slice(2);
 const portIndex = args.indexOf('--port');
 const port = Number(portIndex >= 0 ? args[portIndex + 1] : process.env.PORT || 5173);
 const types = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.json': 'application/json' };
-const publicFiles = new Set(['index.html', 'styles.css', 'theme.css', 'font.css', 'app.js', 'contact-model.js', 'market.js', 'cart-model.js', 'branded-url.js', 'catalog-data.js', 'catalog-model.js', 'config.js', 'schedule.js', 'translations.js', 'LICENSE-PHOTOS.md']);
+const publicFiles = new Set(['index.html', 'styles.css', 'theme.css', 'font.css', 'app.js', 'contact-model.js', 'contact-dialog.js', 'market.js', 'cart-model.js', 'branded-url.js', 'catalog-data.js', 'catalog-model.js', 'config.js', 'schedule.js', 'translations.js', 'LICENSE-PHOTOS.md']);
 http.createServer(async (request, response) => {
   try {
     const url = new URL(request.url, 'http://localhost');

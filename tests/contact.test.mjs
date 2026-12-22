@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { emailLink } from '../contact-model.js';
+import { emailLink, normalizeContactMessage } from '../contact-model.js';
 import { dynamicEnglish, hebrew } from '../translations.js';
 
 test('Public contact email creates a direct email link', () => {
@@ -42,4 +42,44 @@ test('The example phone is labeled and rendered as text, not a call action', asy
 test('The compact desktop contact link leads to the shared contact section', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(html, /class="nav-contact"[^>]*href="\.\/#contact"/);
+});
+
+test('Contact messages normalize fields and preserve message line breaks', () => {
+  const message = normalizeContactMessage({ audience: 'customer', name: ' Test Name ', email: ' reader@example.invalid ', business: 'Unused business', message: ' First line\r\nSecond line ' });
+  assert.equal(message.name, 'Test Name');
+  assert.equal(message.email, 'reader@example.invalid');
+  assert.equal(message.business, '');
+  assert.equal(message.message, 'First line\nSecond line');
+});
+
+test('Producer messages accept an optional business without forcing extra fields', () => {
+  const input = { audience: 'producer', name: 'Test Maker', email: 'maker@example.invalid', message: 'A fictional partnership question.' };
+  assert.equal(normalizeContactMessage(input).business, '');
+  assert.equal(normalizeContactMessage({ ...input, business: ' Test Farm ' }).business, 'Test Farm');
+});
+
+test('Valid reply-address punctuation is accepted and safely encoded', () => {
+  for (const email of ["o'connor@example.invalid", 'farm&market@example.invalid', 'farm?contact@example.invalid']) {
+    const message = normalizeContactMessage({ audience: 'customer', name: 'Test', email, message: 'A test question.' });
+    assert.equal(message.email, email);
+    const url = new URL(emailLink(email, 'Question'));
+    assert.equal(decodeURIComponent(url.pathname), email);
+    assert.deepEqual([...url.searchParams.keys()], ['subject']);
+  }
+});
+
+test('Contact validation identifies missing and oversized fields', () => {
+  const valid = { audience: 'customer', name: 'Test Name', email: 'reader@example.invalid', message: 'A test question.' };
+  for (const [field, value] of [['name', ' '], ['email', 'not-an-email'], ['message', ' '], ['message', 'x'.repeat(2001)]]) {
+    assert.throws(() => normalizeContactMessage({ ...valid, [field]: value }), error => error.field === field);
+  }
+  assert.throws(() => normalizeContactMessage({ ...valid, audience: 'producer', business: 'x'.repeat(121) }), error => error.field === 'business');
+});
+
+test('Email drafts encode Unicode and multiline text without additional headers', () => {
+  const body = 'Name: Test\nMessage: שאלה & bcc=other@example.invalid';
+  const url = new URL(emailLink('owner@example.invalid', 'Test question', body));
+  assert.deepEqual([...url.searchParams.keys()], ['subject', 'body']);
+  assert.equal(url.searchParams.get('body'), body);
+  assert.equal(emailLink('owner@example.invalid', 'Test question', 'bad\u0000text'), null);
 });

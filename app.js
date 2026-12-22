@@ -6,6 +6,7 @@ import { categories, producers, categoryPath } from './market.js';
 import { CART_KEY, normalizeCart, addCartItem, updateCartItem, cartSummary, cartDeliveryDates } from './cart-model.js';
 import { english, dynamicEnglish, hebrew } from './translations.js';
 import { emailLink } from './contact-model.js';
+import { initContactDialog } from './contact-dialog.js';
 Object.assign(english, dynamicEnglish);
 const redirect = getBrandedUrl(window.location,storeConfig.publicOrigin);
 if (redirect) window.location.replace(redirect);
@@ -178,7 +179,7 @@ function renderLanguage() {
   document.querySelectorAll('.payment-buttons button').forEach(el=>{el.setAttribute('aria-label',t('paymentNotConnected',{provider:el.textContent}));});
   const title=document.body.dataset.page==='cart'?t('cartTitle'):document.body.dataset.page==='category'?(pageCategory==='all'?t('categoryAllTitle'):categories.find(item=>item.id===pageCategory)?.[language]):t('siteTitle');
   document.title=title+' — '+storeConfig.brandHebrew+' / SHORESH';
-  renderCatalogControls();renderCart();renderModal();renderHomeSchedule();renderPolicy();
+  renderCatalogControls();renderCart();renderModal();renderHomeSchedule();renderPolicy();contactDialog?.render();
 }
 document.querySelector('.language-switch').addEventListener('click',()=>{language=language==='he'?'en':'he';try{localStorage.setItem('shoresh-language',language);}catch{}renderLanguage();});
 document.addEventListener('click',event=>{
@@ -206,13 +207,13 @@ document.querySelectorAll('[data-close-dialog]').forEach(button=>button.addEvent
 document.querySelectorAll('dialog').forEach(dialog=>{
   dialog.addEventListener('keydown',event=>{
     if(event.key!=='Tab'||!dialog.open)return;
-    const elements=[...dialog.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),[tabindex]:not([tabindex="-1"])')].filter(el=>el.tabIndex>=0&&el.getClientRects().length&&!el.hidden);
+    const elements=[...dialog.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),textarea:not(:disabled),select:not(:disabled),[tabindex]:not([tabindex="-1"])')].filter(el=>el.tabIndex>=0&&el.getClientRects().length&&!el.hidden);
     const first=elements[0],last=elements.at(-1);const outside=!dialog.contains(document.activeElement);
     if(!first){event.preventDefault();dialog.focus();return;}
     if(event.shiftKey&&(document.activeElement===first||outside)){event.preventDefault();last.focus();}
     else if(!event.shiftKey&&(document.activeElement===last||outside)){event.preventDefault();first.focus();}
   });
-  dialog.addEventListener('close',()=>document.body.classList.remove('dialog-open'));
+  dialog.addEventListener('close',()=>document.body.classList.toggle('dialog-open',Boolean(document.querySelector('dialog[open]'))));
   dialog.addEventListener('click',event=>{const bounds=dialog.getBoundingClientRect();if(event.target===dialog&&(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom))dialog.close();});
 });
 document.querySelectorAll('[data-policy]').forEach(button=>button.addEventListener('click',()=>{activePolicy=button.dataset.policy;renderPolicy();$('policy-dialog').showModal();document.body.classList.add('dialog-open');}));
@@ -221,4 +222,5 @@ function closeMenu(){menu.hidden=true;toggle.setAttribute('aria-expanded','false
 toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden));});
 menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();});
 function refresh(){renderHomeSchedule();if(reconcileDate()){saveCart();renderCart();text('cart-status',t('cartDateChanged'));}else if($('cart-items'))renderDates();}
+const contactDialog=initContactDialog({t});
 text('year',new Date().getFullYear());if(reconcileDate())saveCart();renderLanguage();setInterval(refresh,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
