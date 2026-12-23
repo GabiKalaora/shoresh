@@ -5,7 +5,7 @@ import { getDeliverySchedule } from './schedule.js';
 import { categories, producers, categoryPath } from './market.js';
 import { CART_KEY, normalizeCart, addCartItem, updateCartItem, cartSummary, cartDeliveryDates } from './cart-model.js';
 import { english, dynamicEnglish, hebrew } from './translations.js';
-import { emailLink } from './contact-model.js';
+import { emailLink, phoneLink } from './contact-model.js';
 import { initContactDialog } from './contact-dialog.js';
 Object.assign(english, dynamicEnglish);
 const redirect = getBrandedUrl(window.location,storeConfig.publicOrigin);
@@ -162,7 +162,10 @@ function renderLanguage() {
     const href=emailLink(storeConfig.contactEmail);link.hidden=!href;
     if(href){link.href=href;link.textContent=storeConfig.contactEmail;}
   });
-  document.querySelectorAll('[data-contact-phone]').forEach(element=>{element.textContent=storeConfig.contactPhoneExample||'';});
+  document.querySelectorAll('[data-contact-phone]').forEach(element=>{
+    const href=phoneLink(storeConfig.contactPhone);element.hidden=!href;
+    if(href){element.href=href;element.textContent=storeConfig.contactPhone;}
+  });
   document.querySelectorAll('[data-maker]').forEach(el=>{const maker=producers.find(item=>item.id===el.dataset.maker);if(maker)el.textContent=maker[el.dataset.makerField][language];});
   document.querySelectorAll('[data-producer-name]').forEach(el=>{const maker=producers.find(item=>item.id===el.dataset.producerName);if(maker)el.textContent=maker.name[language];});
   for(const [attribute,field] of [['categoryTitle',null],['categoryLabel',null],['categoryHeading',null],['categoryDescription','description']]){

@@ -10,6 +10,12 @@ export function emailLink(address, subject = '', body = '') {
   return 'mailto:' + recipient + (parameters.length ? '?' + parameters.join('&') : '');
 }
 
+export function phoneLink(value) {
+  if (typeof value !== 'string' || /[\u0000-\u001f\u007f]/.test(value) || !/^\+[0-9 ()-]+$/.test(value)) return null;
+  const number = value.replace(/[ ()-]/g, '');
+  return /^\+[1-9]\d{7,14}$/.test(number) ? 'tel:' + number : null;
+}
+
 export function normalizeContactMessage(input) {
   const fail = field => { const error = new Error('invalid_contact'); error.field = field; throw error; };
   if (!input || !['customer', 'producer'].includes(input.audience)) fail('message');

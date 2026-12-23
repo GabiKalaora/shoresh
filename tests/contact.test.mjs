@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { emailLink, normalizeContactMessage } from '../contact-model.js';
+import { emailLink, phoneLink, normalizeContactMessage } from '../contact-model.js';
+import { storeConfig } from '../config.js';
 import { dynamicEnglish, hebrew } from '../translations.js';
 
 test('Public contact email creates a direct email link', () => {
@@ -31,12 +32,25 @@ test('Recipients and subjects cannot inject additional email headers', () => {
   assert.equal(emailLink('owner@example.com', 'Subject\r\nBcc:other@example.com'), null);
 });
 
-test('The example phone is labeled and rendered as text, not a call action', async () => {
+test('The approved public phone is labeled and rendered as a safe call action', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /<span\b[^>]*data-contact-phone/);
-  assert.doesNotMatch(html, /<a\b[^>]*data-contact-phone/);
-  assert.ok(dynamicEnglish.contactPhoneExampleLabel.includes('Example'));
-  assert.ok(hebrew.contactPhoneExampleLabel.includes('דוגמה'));
+  assert.match(html, /<a\b[^>]*data-contact-phone[^>]*href="tel:\+972538298810"/);
+  assert.equal(phoneLink(storeConfig.contactPhone), 'tel:+972538298810');
+  assert.equal(dynamicEnglish.contactPhoneLabel, 'Phone');
+  assert.equal(hebrew.contactPhoneLabel, 'טלפון');
+  assert.doesNotMatch(html, /contactPhoneExampleLabel/);
+});
+
+test('Public phone links normalize approved international-number formatting', () => {
+  for (const value of ['+972538298810', '+972 53-829-8810', '+972 (53) 829-8810']) {
+    assert.equal(phoneLink(value), 'tel:+972538298810');
+  }
+});
+
+test('Public phone links reject unsafe, missing and non-international numbers', () => {
+  for (const value of [undefined, '', 123, '053-829-8810', 'javascript:alert(1)', 'tel:+972538298810', '+972538298810\n', '+0123456789', '+123', '+1234567890123456']) {
+    assert.equal(phoneLink(value), null);
+  }
 });
 
 test('The compact desktop contact link leads to the shared contact section', async () => {
