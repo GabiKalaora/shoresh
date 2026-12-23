@@ -18,7 +18,7 @@ tags:
 
 SHORESH is a concept for a shared local-food marketplace. This presentation shows how farmers and makers could be featured, how customers could combine products, and how a pilot could be discussed. It is not an operating shop, a supplier directory, or evidence of existing partnerships.
 
-All eight maker profiles, product names, contents, prices and the sample delivery fee are fictional presentation examples. Photographs are licensed representative images, not supplier or product photographs. The SHORESH brand, owner contact and intended Israel service region remain unchanged. Specific maker locations are example areas, not business addresses.
+All eight maker profiles, product names, contents, prices and the sample delivery fee are fictional presentation examples. Photographs are licensed representative images, not supplier or product photographs. The SHORESH brand and intended Israel service region remain unchanged. Contact details are the owner's approved real project contacts. Specific maker locations are example areas, not business addresses.
 
 ## Three-Minute Walkthrough
 

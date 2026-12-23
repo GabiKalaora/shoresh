@@ -4,7 +4,7 @@ import { hebrew } from '../translations.js';
 import { storeConfig } from '../config.js';
 import { writeCatalogPages } from './render-catalog.mjs';
 import { writeStorefrontPages } from './render-storefront-pages.mjs';
-import { emailLink } from '../contact-model.js';
+import { emailLink, phoneLink } from '../contact-model.js';
 
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -34,16 +34,23 @@ export async function syncFallbackCopy() {
     + storeConfig.deliveryCities.map(city => '<option value="' + escape(city.id) + '">' + escape(city.he) + '</option>').join('');
   html = html.replace(/(<select id="delivery-city"[^>]*>)[\s\S]*?(<\/select>)/,
     (match, start, end) => start + options + end);
-  html = html.replace(/(<a\b[^>]*\bdata-contact(?:="(?:customer|producer)"|-address)(?=[\s>])[^>]*>)([\s\S]*?)(<\/a>)/g,
+  html = html.replace(/(<a\b[^>]*\b(?:data-contact(?:="(?:customer|producer)"|-address)|id="contact-open-email")(?=[\s>])[^>]*>)([\s\S]*?)(<\/a>)/g,
     (match, start, content, end) => {
       const audience = start.match(/\bdata-contact="(customer|producer)"/)?.[1];
       const href = emailLink(storeConfig.contactEmail, audience ? hebrew[audience === 'producer' ? 'contactProducerSubject' : 'contactCustomerSubject'] : '');
       let opening = start.replace(/\s+hidden(?:="[^"]*")?/g, '').replace(/href="[^"]*"/, 'href="' + escape(href || './#contact') + '"');
       if (!href) opening = opening.replace('>', ' hidden>');
-      return opening + (audience ? content : escape(storeConfig.contactEmail)) + end;
+      return opening + (/\bdata-contact-address(?=[\s>])/.test(start) ? escape(storeConfig.contactEmail) : content) + end;
     });
-  html = html.replace(/(<span\b[^>]*\bdata-contact-phone[^>]*>)[\s\S]*?(<\/span>)/g,
-    (match, start, end) => start + escape(storeConfig.contactPhoneExample || '') + end);
+  html = html.replace(/(<span\b[^>]*\bid="contact-dialog-recipient"[^>]*>)[\s\S]*?(<\/span>)/,
+    (match, start, end) => start + escape(storeConfig.contactEmail) + end);
+  html = html.replace(/(<a\b[^>]*\bdata-contact-phone(?=[\s>])[^>]*>)[\s\S]*?(<\/a>)/g,
+    (match, start, end) => {
+      const href = phoneLink(storeConfig.contactPhone);
+      const opening = start.replace(/\s+hidden(?:="[^"]*")?/g, '').replace(/\s+href="[^"]*"/g, '')
+        .replace('>', href ? ' href="' + escape(href) + '">' : ' hidden>');
+      return opening + (href ? escape(storeConfig.contactPhone) : '') + end;
+    });
   await writeFile(file, html);
   await writeStorefrontPages();
 }

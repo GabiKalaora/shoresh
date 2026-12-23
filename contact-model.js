@@ -1,3 +1,9 @@
+export function phoneLink(value) {
+  if (typeof value !== 'string' || /[\u0000-\u001f\u007f]/.test(value) || !/^\+[0-9 ()-]+$/.test(value)) return null;
+  const number = value.replace(/[ ()-]/g, '');
+  return /^\+[1-9]\d{7,14}$/.test(number) ? 'tel:' + number : null;
+}
+
 export function emailLink(address, subject = '', body = '') {
   if (typeof address !== 'string' || address.length > 254 ||
       !/^[a-z0-9!#$%&'*+\/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+\/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(address)) return null;

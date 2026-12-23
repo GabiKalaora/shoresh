@@ -23,9 +23,9 @@ export const storeConfig = {
   products: {},
   // Optional public business contacts. WhatsApp needs international digits only.
   whatsappNumber: '',
-  contactEmail: 'gabikalaora@gmail.com',
+  contactEmail: 'shoreshconnections@gmail.com',
   contactDelivery: 'direct',
-  contactPhoneExample: '+972 53 0000000',
+  contactPhone: '+972 53-829-8810',
   // Illustrative regions for the planned nationwide service.
   // Confirm actual cities, routes, and delivery fees before enabling orders.
   deliveryAreas: [

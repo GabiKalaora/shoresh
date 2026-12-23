@@ -1,11 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { emailLink, normalizeContactMessage } from '../contact-model.js';
+import { emailLink, phoneLink, normalizeContactMessage } from '../contact-model.js';
+import { storeConfig } from '../config.js';
 import { dynamicEnglish, hebrew } from '../translations.js';
 
-test('Public contact email creates a direct email link', () => {
+test('Public contact email creates a direct email link', async () => {
   assert.equal(emailLink('owner@example.com'), 'mailto:owner@example.com');
+  assert.equal(storeConfig.contactEmail, 'shoreshconnections@gmail.com');
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  assert.ok(html.includes('<span id="contact-dialog-recipient" dir="ltr">' + storeConfig.contactEmail + '</span>'));
+  assert.ok(html.includes('id="contact-open-email" class="button button-green" href="' + emailLink(storeConfig.contactEmail) + '"'));
+  const recipients = [...html.matchAll(/href="mailto:([^"?]+)/g)].map(match => match[1]);
+  assert.equal(recipients.length, 6);
+  assert.ok(recipients.every(recipient => recipient === storeConfig.contactEmail));
 });
 
 test('Customer and producer links have distinct localized subjects', () => {
@@ -31,12 +39,39 @@ test('Recipients and subjects cannot inject additional email headers', () => {
   assert.equal(emailLink('owner@example.com', 'Subject\r\nBcc:other@example.com'), null);
 });
 
-test('The example phone is labeled and rendered as text, not a call action', async () => {
+test('The public phone is labeled and rendered as a call action', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /<span\b[^>]*data-contact-phone/);
-  assert.doesNotMatch(html, /<a\b[^>]*data-contact-phone/);
-  assert.ok(dynamicEnglish.contactPhoneExampleLabel.includes('Example'));
-  assert.ok(hebrew.contactPhoneExampleLabel.includes('דוגמה'));
+  const links = [...html.matchAll(/<a\b[^>]*data-contact-phone[^>]*>[^<]*<\/a>/g)];
+  assert.equal(links.length, 2);
+  assert.equal(storeConfig.contactPhone, '+972 53-829-8810');
+  for (const [link] of links) {
+    assert.ok(link.includes('href="' + phoneLink(storeConfig.contactPhone) + '"'));
+    assert.ok(link.includes('dir="ltr"'));
+    assert.ok(link.includes('>' + storeConfig.contactPhone + '</a>'));
+    assert.doesNotMatch(link, /\bhidden\b/);
+  }
+  assert.doesNotMatch(html, /<span\b[^>]*data-contact-phone/);
+  assert.equal(dynamicEnglish.contactPhoneLabel, 'Phone');
+  assert.equal(hebrew.contactPhoneLabel, 'טלפון');
+  assert.equal([...html.matchAll(/data-i18n="contactPhoneLabel">טלפון<\/small>/g)].length, 2);
+});
+
+test('Phone links normalize formatted E.164 numbers', () => {
+  for (const number of ['+972538298810', '+972 53-829-8810', '+972 (53) 829-8810']) {
+    assert.equal(phoneLink(number), 'tel:+972538298810');
+  }
+  assert.equal(phoneLink('+12345678'), 'tel:+12345678');
+  assert.equal(phoneLink('+123456789012345'), 'tel:+123456789012345');
+});
+
+test('Phone links reject missing, unsafe and non-E.164 numbers', () => {
+  for (const number of [undefined, null, 972538298810, {}, [], '', '+', '+ ()-', '053-829-8810', '972538298810', '+0538298810', '+1234567', '+1234567890123456', ' +972538298810', 'tel:+972538298810', 'javascript:alert(1)', '+972538298810?ext=1', '+972538298810;ext=1', '+972538298810#1', '+972.538298810', '+972/538298810', '+972+538298810', '+972５３８２９８８１０']) {
+    assert.equal(phoneLink(number), null);
+  }
+  for (const control of ['\u0000', '\t', '\n', '\r', '\r\n', '\u001f', '\u007f']) {
+    assert.equal(phoneLink('+972538298810' + control), null);
+    assert.equal(phoneLink('+97253' + control + '8298810'), null);
+  }
 });
 
 test('The compact desktop contact link leads to the shared contact section', async () => {

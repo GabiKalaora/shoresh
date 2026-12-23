@@ -344,7 +344,7 @@ Object.assign(hebrew, {
 
 for (const [key,en,he] of [
   ['contactNav','Contact us','צרו קשר'],
-  ['contactPhoneExampleLabel','Example number only','מספר לדוגמה בלבד'],
+  ['contactPhoneLabel','Phone','טלפון'],
   ['contactEyebrow','GOOD THINGS START WITH A CONVERSATION','דברים טובים מתחילים בשיחה'],
   ['contactTitle','Let’s keep in touch.','בואו נשמור על קשר.'],
   ['contactIntro','Questions about SHORESH, or interested in growing something good together? We’d love to hear from you.','יש לכם שאלה על שורש, או רצון להצמיח איתנו משהו טוב? נשמח לשמוע מכם.'],
