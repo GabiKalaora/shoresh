@@ -12,6 +12,8 @@ tags:
 
 # Farm Owner Presentation
 
+[גרסה בעברית](PRESENTATION_GUIDE_HE.md)
+
 ## Positioning
 
 SHORESH is a concept for a shared local-food marketplace. This presentation shows how farmers and makers could be featured, how customers could combine products, and how a pilot could be discussed. It is not an operating shop, a supplier directory, or evidence of existing partnerships.
