@@ -3,13 +3,15 @@ import { storeConfig } from '../config.js';
 import { isCheckoutReady } from '../schedule.js';
 import { syncFallbackCopy } from './sync-copy.mjs';
 await syncFallbackCopy();
+const preview = process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== 'main';
 const files = ['index.html', 'styles.css', 'theme.css', 'font.css', 'app.js', 'contact-model.js', 'contact-dialog.js', 'market.js', 'cart-model.js', 'branded-url.js', 'catalog-data.js', 'catalog-model.js', 'config.js', 'schedule.js', 'translations.js'];
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
 for (const file of files) await copyFile(file, 'dist/' + file);
 for (const folder of ['categories','shop','cart']) await cp('generated/'+folder,'dist/'+folder,{recursive:true});
+if (preview) await cp('generated/contact-review', 'dist/contact-review', { recursive: true });
 await cp('assets', 'dist/assets', { recursive: true, filter: file => !file.endsWith('.jpg') });
-await cp('admin', 'dist/admin', { recursive: true });
+if (!preview) await cp('admin', 'dist/admin', { recursive: true });
 await copyFile('_headers', 'dist/_headers');
 await copyFile('LICENSE-PHOTOS.md', 'dist/LICENSE-PHOTOS.md');
 if (storeConfig.publicOrigin) {
@@ -17,7 +19,6 @@ if (storeConfig.publicOrigin) {
   if (origin.protocol !== 'https:' || origin.username || origin.password) throw new Error('Use a public HTTPS storefront URL');
   const canonical = origin.origin + '/';
   const html = await readFile('dist/index.html', 'utf8');
-  const preview = process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== 'main';
   const metadata = preview ? '<meta name="robots" content="noindex,nofollow">' : '<link rel="canonical" href="' + canonical + '">\n  <meta property="og:url" content="' + canonical + '">';
   await writeFile('dist/index.html', html.replace('</head>', metadata + '\n</head>'));
 }

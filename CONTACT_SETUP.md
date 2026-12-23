@@ -18,6 +18,18 @@ The main contact dialog uses the capability GET, creates a Turnstile widget with
 
 ## Owner Setup
 
+### Review Before Main
+
+Preview builds include `/contact-review/`, a bilingual review page using the same customer/producer dialogs as the storefront. It checks the real capability GET and distinguishes configuration readiness from verified inbox delivery. The page sends nothing automatically; selecting **Send message** on a configured form sends a real email. Preview builds omit the owner studio and mark the review page noindex. Production builds keep the studio and do not include the review page.
+
+For the `review-direct-email` branch, review at `https://review-direct-email.shoresh-israel.pages.dev/contact-review/`. Before live preview testing, configure the private **Preview** bindings below, allow this exact hostname in Turnstile, and set `CONTACT_PUBLIC_ORIGIN` to `https://review-direct-email.shoresh-israel.pages.dev`. Keep Production unchanged until review approval. Do not copy production credentials into previews by default or share credentials in messages.
+
+Until configured, review validation and the email-app fallback only; do not claim that website email delivery is operational. Complete one owner-authorized sending test, check provider acceptance/delivery, and confirm inbox or spam receipt before approval. Mock browser/provider tests do not establish real delivery.
+
+For a local source preview, run `CF_PAGES_BRANCH=review-direct-email npm run dev` and open `http://localhost:5173/contact-review/`. The static source server disables the email API. For Pages runtime checks, build with the same branch variable and run `npx wrangler pages dev dist`; do not supply real sending credentials without approval.
+
+### Service Configuration
+
 1. Create a Resend account and a send-capable API key. Prefer a key restricted to the verified sender domain. Verify a business sender/domain in Resend and use a bare address from it in `CONTACT_FROM_EMAIL`.
 2. For initial owner-only testing, `onboarding@resend.dev` is allowed **only if the Resend account is registered with `gabikalaora@gmail.com`**, because the fixed recipient must be the account's registered owner. If that is not the account address, a verified business sender is required. The API validates syntax, not domain ownership or this provider restriction; Resend must accept the sender/recipient. Never change the recipient based on visitor input.
 3. Create a Cloudflare Turnstile widget allowing `shoresh-israel.pages.dev`. Add an exact approved preview alias only when the owner approves preview email testing. The frontend sets widget action `contact` automatically. Do not allow arbitrary preview hosts or use production secrets on previews by default.
