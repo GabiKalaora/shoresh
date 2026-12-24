@@ -12,7 +12,7 @@ test('Public contact email creates a direct email link', async () => {
   assert.ok(html.includes('<span id="contact-dialog-recipient" dir="ltr">' + storeConfig.contactEmail + '</span>'));
   assert.ok(html.includes('id="contact-open-email" class="button button-green" href="' + emailLink(storeConfig.contactEmail) + '"'));
   const recipients = [...html.matchAll(/href="mailto:([^"?]+)/g)].map(match => match[1]);
-  assert.equal(recipients.length, 6);
+  assert.equal(recipients.length, 4);
   assert.ok(recipients.every(recipient => recipient === storeConfig.contactEmail));
 });
 

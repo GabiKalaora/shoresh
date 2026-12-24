@@ -183,18 +183,26 @@
           <div><dt data-i18n="growPilotShoreshLabel">מה שורש יכולה להציע</dt><dd data-i18n="growPilotShoreshText">תצוגת מוצרים וסיפור העסק, עריכת קטלוג משותף וריכוז פניות לצורך היכרות.</dd></div>
           <div><dt data-i18n="growPilotBusinessLabel">מה העסק מביא</dt><dd data-i18n="growPilotBusinessText">פרטי מוצרים ומחירים מאומתים, תמונות עם הרשאת שימוש וזמינות מעודכנת, כולל מידע רלוונטי על המזון.</dd></div>
           <div><dt data-i18n="growPilotPublishingLabel">אישור ופרסום</dt><dd data-i18n="growPilotPublishingText">בעל המיזם ינהל את הפרסום רק לאחר הסכמת היצרן ואישור התוכן. אין כאן התחברות או ניהול עצמי ליצרנים.</dd></div>
-          <div><dt data-i18n="growPilotOperationsLabel">אחריות שצריך להסכים עליה</dt><dd data-i18n="growPilotOperationsText">מי מטפל בהכנה ובאריזה, במשלוח או באיסוף, בשרשרת הקירור ובשירות הלקוחות. כל חלוקת האחריות עדיין פתוחה לשיחה.</dd></div>
+          <div><dt data-i18n="growPilotOperationsLabel">אחריות בעל המיזם</dt><dd data-i18n="growPilotOperationsText">בעל המיזם יהיה אחראי למשלוח ואיסוף, לשרשרת הקירור ולשירות הלקוחות. האחריות להכנה ולאריזה ופרטי ההפעלה יסוכמו לפני תחילת הפיילוט; השירותים האלה עדיין אינם פעילים בדמו.</dd></div>
         </dl>
         <p class="grow-pilot-disclaimer" data-i18n="growPilotDisclaimer">מסגרת לדיון בלבד. אין התחייבות לעמלה, למחירים, לכיסוי משלוחים או לרמת שירות. בקשה אינה אישור הצטרפות, פתיחת חשבון או הזמנה.</p>
       </section>
-      <a class="button button-green" data-contact="producer" href="mailto:shoreshconnections@gmail.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%A9%D7%9C%20%D7%9E%D7%A9%D7%A7%20%D7%90%D7%95%20%D7%99%D7%A6%D7%A8%D7%9F%20%D7%9C%D7%A9%D7%95%D7%A8%D7%A9"><span data-i18n="contactProducerAction">הגשת בקשת הצטרפות לשורש</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <details class="joining-dropdown" data-joining-dropdown>
+        <summary class="button button-green" data-contact="producer" aria-controls="contact-panel"><span data-i18n="contactProducerAction">הגשת בקשת הצטרפות לשורש</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
+        <div data-joining-slot></div>
+      </details>
     </section>
 <section class="closing-section"><svg class="sprig" aria-hidden="true"><use href="#i-sprig"/></svg><p class="eyebrow" data-i18n="closingEyebrow">פחות למהר. יותר דברים טובים.</p><h2><span data-i18n="closingTitle1">דברים טובים</span> <em data-i18n="closingTitle2">לכל יום.</em></h2><a class="button button-orange" href="#boxes"><span data-i18n="closingCta">בחזרה לשוק</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></section>
     <section class="contact-section" id="contact" aria-labelledby="contact-title">
       <div class="contact-intro"><p class="eyebrow" data-i18n="contactEyebrow">דברים טובים מתחילים בשיחה</p><h2 id="contact-title" data-i18n="contactTitle">בואו נשמור על קשר.</h2><p data-i18n="contactIntro">יש לכם שאלה על שורש, או רצון להצמיח איתנו משהו טוב? נשמח לשמוע מכם.</p><a class="contact-address" data-contact-address href="mailto:shoreshconnections@gmail.com" dir="ltr">shoreshconnections@gmail.com</a><p class="contact-phone"><a data-contact-phone dir="ltr" href="tel:+972538298810">+972 53-829-8810</a><small data-i18n="contactPhoneLabel">טלפון</small></p></div>
       <div class="contact-options">
         <article class="contact-option"><h3 data-i18n="contactCustomerTitle">ללקוחות</h3><p data-i18n="contactCustomerText">שאלו אותנו על המוצרים, המארזים או אזורי המשלוח המתוכננים. ההזמנות עדיין לא פתוחות, אבל השיחה כן.</p><a class="text-link" data-contact="customer" href="mailto:shoreshconnections@gmail.com?subject=%D7%A9%D7%90%D7%9C%D7%94%20%D7%A9%D7%9C%20%D7%9C%D7%A7%D7%95%D7%97%20%D7%9C%D7%A9%D7%95%D7%A8%D7%A9" data-i18n="contactCustomerAction">לשאלות לקוחות בדוא״ל</a></article>
-        <article class="contact-option"><h3 data-i18n="contactProducerTitle">לחנויות, למשקים וליצרנים מקומיים</h3><p data-i18n="contactProducerText">רוצים להציע מוצרים בשורש? הגישו בקשת הצטרפות עם פרטי העסק והמבחר שלכם, ונכיר לקראת פיילוט קטן. זו אינה קבלה אוטומטית או פתיחת חשבון.</p><a class="text-link" data-contact="producer" href="mailto:shoreshconnections@gmail.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%A9%D7%9C%20%D7%9E%D7%A9%D7%A7%20%D7%90%D7%95%20%D7%99%D7%A6%D7%A8%D7%9F%20%D7%9C%D7%A9%D7%95%D7%A8%D7%A9" data-i18n="contactProducerAction">הגשת בקשת הצטרפות לשורש</a></article>
+        <article class="contact-option"><h3 data-i18n="contactProducerTitle">לחנויות, למשקים וליצרנים מקומיים</h3><p data-i18n="contactProducerText">רוצים להציע מוצרים בשורש? הגישו בקשת הצטרפות עם פרטי העסק והמבחר שלכם, ונכיר לקראת פיילוט קטן. זו אינה קבלה אוטומטית או פתיחת חשבון.</p>
+          <details class="joining-dropdown" data-joining-dropdown>
+            <summary class="text-link" data-contact="producer" aria-controls="contact-panel"><span data-i18n="contactProducerAction">הגשת בקשת הצטרפות לשורש</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
+            <div data-joining-slot></div>
+          </details>
+        </article>
       </div>
     </section>
   </main>
@@ -210,8 +218,8 @@
     <button type="button" class="button button-green" data-close-dialog data-i18n="exampleBackToCart">חזרה לעגלת ההדגמה</button>
   </div></dialog>
   <dialog id="contact-dialog" aria-labelledby="contact-dialog-title" aria-describedby="contact-dialog-description">
-    <div class="contact-dialog-inner">
-      <div class="contact-dialog-close-row"><button type="button" class="dialog-close icon-button" data-close-dialog aria-label="סגירה" data-i18n-aria="close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div id="contact-panel" class="contact-dialog-inner" aria-labelledby="contact-dialog-title">
+      <div class="contact-dialog-close-row"><button type="button" id="contact-close" class="dialog-close icon-button" aria-label="סגירה" data-i18n-aria="close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
       <p class="eyebrow" id="contact-dialog-audience">ללקוחות</p><h2 id="contact-dialog-title" tabindex="-1">איך נוכל לעזור?</h2><p id="contact-dialog-description">כתבו לנו כמה מילים.</p>
       <p class="contact-recipient"><span id="contact-dialog-recipient" dir="ltr">shoreshconnections@gmail.com</span></p>
       <p id="contact-joining-notice" class="contact-joining-notice" hidden data-producer-field data-i18n="contactJoiningNotice">זו בקשת הצטרפות בלבד, לא אישור אוטומטי, פתיחת חשבון, הזמנה או תשלום. ההשתתפות, פרטי הפיילוט וחלוקת האחריות יידונו יחד.</p>
@@ -239,7 +247,7 @@
     </div>
   </dialog>
   <dialog id="policy-dialog" aria-labelledby="policy-title"><div class="dialog-inner"><button class="dialog-close icon-button" data-close-dialog aria-label="סגירה" data-i18n-aria="close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button><p class="eyebrow" data-i18n="brandTagline">כל הטוב, בכל שבוע</p><h2 id="policy-title"></h2><div id="policy-content" class="policy-content"></div></div></dialog>
-  <noscript><p class="noscript-note">העמוד זמין ללא JavaScript. עגלת הקניות ותאריכי המשלוח דורשים JavaScript. ההזמנות עדיין לא פתוחות.</p></noscript>
+  <noscript><p class="noscript-note">העמוד זמין ללא JavaScript. טפסי הפנייה, עגלת הקניות ותאריכי המשלוח דורשים JavaScript. אפשר לפנות בדוא״ל המוצג בעמוד. ההזמנות עדיין לא פתוחות.</p></noscript>
 <div id="cart-toast" class="cart-toast" role="status" aria-live="polite" hidden><span id="cart-feedback"></span><a href="./cart/" data-i18n="viewCart">לצפייה בעגלה</a><button id="dismiss-cart-toast" type="button" aria-label="סגירה" data-i18n-aria="close">×</button></div>
 </body>
 </html>

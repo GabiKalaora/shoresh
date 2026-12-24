@@ -290,6 +290,22 @@ html[dir=rtl] .map-caption { font-size: 24px; letter-spacing: -.02em; }
 .grow-pilot-responsibilities dd { margin: 0; color: var(--muted); }
 .grow-pilot > .grow-pilot-disclaimer { font-size: 12px; }
 .grow-section > .button { max-width: 100%; white-space: normal; text-align: start; }
+.joining-dropdown { min-width: 0; text-align: start; }
+.joining-dropdown > summary { list-style: none; cursor: pointer; max-width: 100%; white-space: normal; }
+.joining-dropdown > summary::-webkit-details-marker { display: none; }
+.joining-dropdown > summary::marker { content: ''; }
+.joining-dropdown > summary .icon { transition: transform .15s ease; }
+.joining-dropdown[open] > summary .icon { transform: rotate(90deg); }
+.joining-dropdown > summary:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+.grow-section > .joining-dropdown { text-align: center; }
+.contact-inline-panel { margin-top: 20px; border: 1px solid var(--line); border-radius: 24px; background: var(--paper); color: var(--green); text-align: start; }
+.contact-inline-panel .button { white-space: normal; }
+.contact-inline-panel .button > span { min-width: 0; }
+.contact-inline-panel .contact-honeypot { inset-inline-start: 0; clip-path: inset(50%); }
+.contact-inline-panel .contact-dialog-close-row { position: relative; top: auto; }
+.contact-inline-panel .dialog-close { top: 0; inset-inline-end: 0; width: 44px; height: 44px; background: var(--paper); }
+.contact-inline-panel .eyebrow { margin: 0 0 16px; padding-inline-end: 52px; }
+.contact-inline-panel #contact-dialog-title { font-size: 34px; line-height: 1.25; margin: 0 0 12px; padding-inline-end: 52px; }
 #order-dialog { width: min(580px, calc(100% - 32px)); }
 .order-product-preview { display: grid; grid-template-columns: 105px minmax(0, 1fr); gap: 18px; align-items: center; margin: 0 0 20px; }
 .order-product-preview img { height: 105px; border-radius: 18px; }
@@ -535,6 +551,7 @@ html[dir=rtl] .category-title { font-family: var(--sans); font-weight: 300; font
   .contact-address { font-size: 14px; }
   .contact-dialog-inner { padding: 26px 22px; }
   #contact-dialog h2 { font-size: 29px; }
+  .contact-inline-panel #contact-dialog-title { font-size: 29px; }
   .contact-fields { grid-template-columns: 1fr; }
   .contact-joining-options { grid-template-columns: 1fr; }
   .contact-delivery span { font-size: 11px; }

@@ -68,3 +68,26 @@ test('Joining markup has required business/location, optional phone and checkbox
     assert.equal(typeof hebrew[key], 'string', key);
   }
 });
+
+test('Joining actions expand in place and share one form panel with the customer dialog', async () => {
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  assert.equal([...html.matchAll(/data-joining-dropdown/g)].length, 2);
+  assert.equal([...html.matchAll(/data-joining-slot/g)].length, 2);
+  assert.equal([...html.matchAll(/<summary[^>]*data-contact="producer"[^>]*aria-controls="contact-panel"/g)].length, 2);
+  assert.equal([...html.matchAll(/id="contact-panel"/g)].length, 1);
+  assert.equal([...html.matchAll(/id="contact-message-form"/g)].length, 1);
+  const close = html.match(/<button[^>]*id="contact-close"[^>]*>/)?.[0];
+  assert.ok(close);
+  assert.doesNotMatch(close, /data-close-dialog/);
+});
+
+test('Pilot copy assigns logistics and customer service to the SHORESH owner without claiming active services', () => {
+  assert.match(dynamicEnglish.growPilotOperationsText, /SHORESH owner will be responsible/);
+  assert.match(dynamicEnglish.growPilotOperationsText, /delivery and collection/);
+  assert.match(dynamicEnglish.growPilotOperationsText, /cold-chain handling and customer service/);
+  assert.match(dynamicEnglish.growPilotOperationsText, /not active in this demo/);
+  assert.match(hebrew.growPilotOperationsText, /בעל המיזם יהיה אחראי/);
+  assert.match(hebrew.growPilotOperationsText, /משלוח ואיסוף/);
+  assert.match(hebrew.growPilotOperationsText, /לשרשרת הקירור ולשירות הלקוחות/);
+  assert.match(hebrew.growPilotOperationsText, /אינם פעילים בדמו/);
+});
