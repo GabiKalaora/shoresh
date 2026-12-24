@@ -50,6 +50,8 @@ The five required names above are server environment/secret bindings; the enable
 
 Preview bindings are separate from Production. Leave Preview disabled unless approved. An approved Preview needs its own sender/key configuration and widget allowance, plus `CONTACT_PUBLIC_ORIGIN` set to the exact preview alias. Merely copying Production bindings to a random preview URL will not work: the request URL origin must match the configured origin. Do not use wildcard preview origins. A local static server alone does not execute Pages Functions; use a Pages Functions-compatible runtime for integration, without real credentials unless the owner explicitly approves sending.
 
+For an approved preview investigation only, `CONTACT_DEBUG=true` emits sanitized `contact_verification` console events: provider status, success, action/hostname match booleans, standard error codes, or a generic transport failure. It logs no keys, tokens, IPs or contact fields, changes no API responses, and does not activate on the canonical `storeConfig.publicOrigin`. Remove this optional binding after investigation.
+
 ## API Contract
 
 All responses are JSON with `Cache-Control: no-store`. There are no CORS grants. GET is public and has no token requirement; its request URL must be on the configured origin. If `Origin` or `Sec-Fetch-Site` is present on GET it must also be compatible with same-origin access.

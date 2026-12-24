@@ -151,13 +151,20 @@ export async function onRequest({ request, env = {} }) {
     return fail('invalid_contact', error.status === 413 ? 413 : 400);
   }
   if (input.website !== '') return fail('verification_failed', 403);
+  const debug = env.CONTACT_DEBUG === 'true' && origin !== storeConfig.publicOrigin;
   try {
     const { response, data } = await providerRequest('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
       body: new URLSearchParams({ secret: env.CONTACT_TURNSTILE_SECRET_KEY, response: input.token }),
     }, 5000);
+    if (debug) console.log(JSON.stringify({
+      event: 'contact_verification', providerStatus: response.status, success: data?.success === true,
+      actionMatches: data?.action === 'contact', hostnameMatches: data?.hostname === new URL(origin).hostname,
+      errorCodes: Array.isArray(data?.['error-codes']) ? data['error-codes'].filter(code => ['missing-input-secret', 'invalid-input-secret', 'missing-input-response', 'invalid-input-response', 'bad-request', 'timeout-or-duplicate', 'internal-error'].includes(code)) : [],
+    }));
     if (!response.ok || data?.success !== true || data.action !== 'contact' || data.hostname !== new URL(origin).hostname) return fail('verification_failed', 403);
   } catch {
+    if (debug) console.log(JSON.stringify({ event: 'contact_verification', providerRequestFailed: true }));
     return fail('verification_failed', 403);
   }
   const { contact, language } = input;

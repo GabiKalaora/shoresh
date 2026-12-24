@@ -358,6 +358,36 @@ test('Turnstile HTTP rejection never sends email or exposes provider diagnostics
   assert.equal(api.calls.length, 1);
 });
 
+test('Approved preview diagnostics log only sanitized verification metadata', async t => {
+  const logs = [];
+  t.mock.method(console, 'log', value => logs.push(JSON.parse(value)));
+  const origin = 'https://approved-preview.pages.dev';
+  const api = await setup(t, { origin, env: { CONTACT_PUBLIC_ORIGIN: origin, CONTACT_DEBUG: 'true' },
+    verification: { success: false, 'error-codes': ['invalid-input-secret', ENV.CONTACT_TURNSTILE_SECRET_KEY, CONTACT.email] } });
+  await error(await api.send(), 403, 'verification_failed');
+  assert.deepEqual(logs, [{ event: 'contact_verification', providerStatus: 200, success: false,
+    actionMatches: false, hostnameMatches: false, errorCodes: ['invalid-input-secret'] }]);
+  assert.equal(api.calls.length, 1);
+});
+
+test('Preview diagnostics never activate on the canonical production origin', async t => {
+  const logs = [];
+  t.mock.method(console, 'log', value => logs.push(value));
+  const api = await setup(t, { env: { CONTACT_DEBUG: 'true' }, verification: { success: false } });
+  await error(await api.send(), 403, 'verification_failed');
+  assert.deepEqual(logs, []);
+});
+
+test('Preview transport diagnostics do not log private exception details', async t => {
+  const logs = [];
+  t.mock.method(console, 'log', value => logs.push(JSON.parse(value)));
+  const origin = 'https://approved-preview.pages.dev';
+  const api = await setup(t, { origin, env: { CONTACT_PUBLIC_ORIGIN: origin, CONTACT_DEBUG: 'true' },
+    fetch: async () => { throw new Error('private ' + ENV.CONTACT_TURNSTILE_SECRET_KEY); } });
+  await error(await api.send(), 403, 'verification_failed');
+  assert.deepEqual(logs, [{ event: 'contact_verification', providerRequestFailed: true }]);
+});
+
 test('Malformed Turnstile JSON and network errors fail verification only', async t => {
   let malformed = true;
   const api = await setup(t, { fetch: async () => {
@@ -532,14 +562,14 @@ test('Absent or malformed trusted IP headers bypass only the secondary local lim
   assert.equal(api.calls.filter(call => call.url === VERIFY_URL).length, 12);
 });
 
-test('Handler never logs PII and source has no database or persistent-storage dependency', async t => {
+test('Handler logs nothing by default and source has no persistent-storage dependency', async t => {
   for (const method of ['log', 'warn', 'error', 'info', 'debug']) {
     t.mock.method(console, method, () => assert.fail(`Unexpected app log: ${method}`));
   }
   const api = await setup(t, { deliveryStatus: 500 });
   await error(await api.send(), 502, 'delivery_failed');
   const source = await readFile(new URL('../functions/api/contact.js', import.meta.url), 'utf8');
-  assert.doesNotMatch(source, /console\.|\b(?:D1|DATABASE|localStorage|sessionStorage|indexedDB|waitlist|subscribe)\b|env\.(?:DB|KV|R2)|\.put\(|node:fs/);
+  assert.doesNotMatch(source, /\b(?:D1|DATABASE|localStorage|sessionStorage|indexedDB|waitlist|subscribe)\b|env\.(?:DB|KV|R2)|\.put\(|node:fs/);
   assert.match(source, /const rateLimits = new Map\(\)/);
   assert.match(source, /digest\(`\$\{rateSalt\}:\$\{ip\}`\)/);
 });
