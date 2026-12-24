@@ -18,6 +18,26 @@ The main contact dialog uses the capability GET, creates a Turnstile widget with
 
 ## Owner Setup
 
+### Review Before Main
+
+Branch preview builds include `/contact-review/`, a bilingual review page using the same customer/producer dialogs as the storefront. It checks the real capability GET and distinguishes configuration readiness from verified inbox delivery. The page sends nothing automatically; selecting **Send message** on a configured form sends a real email. Presentation builds, including main, omit the owner studio and are noindex. Main does not include the dedicated review page.
+
+For the `review-direct-email` branch, review at `https://review-direct-email.shoresh-israel.pages.dev/contact-review/`. Before live preview testing, configure the private **Preview** bindings below, allow this exact hostname in Turnstile, and set `CONTACT_PUBLIC_ORIGIN` to `https://review-direct-email.shoresh-israel.pages.dev`. Keep Production unchanged until review approval. Do not copy production credentials into previews by default or share credentials in messages.
+
+Until configured, review validation and the email-app fallback only; do not claim that website email delivery is operational. Complete one owner-authorized sending test, check provider acceptance/delivery, and confirm inbox or spam receipt before approval. Mock browser/provider tests do not establish real delivery.
+
+For a local source preview, run `CF_PAGES_BRANCH=review-direct-email npm run dev` and open `http://localhost:5173/contact-review/`. The static source server disables the email API. For Pages runtime checks, build with the same branch variable and run `npx wrangler pages dev dist`; do not supply real sending credentials without approval.
+
+The owner-authorized preview acceptance test passed on 2026-12-24: a real store/producer inquiry passed Turnstile, returned HTTP 202 with `accepted: true`, and the owner confirmed receipt in the Inbox at `shoreshconnections@gmail.com`. The preview uses the owner-only Resend test sender and the `fetch_redirect_error` compatibility flag. Production was unchanged during that test; this does not establish production acceptance or commercial fulfillment. Rotate the chat-shared provider key before broader use.
+
+### Approved Main Deployment
+
+The owner approved promoting the full fictional storefront and example checkout, together with direct joining-request emails, to `https://shoresh-israel.pages.dev/`. Configure Production independently with this exact origin, a production Turnstile widget restricted to `shoresh-israel.pages.dev`, private sending bindings and the `fetch_redirect_error` flag. Preview retains its existing origin and widget. The storefront remains a concept demo: no orders, payments, stock reservations or delivery bookings are created. The Resend onboarding sender supports owner-only testing; a verified business sender and key rotation remain required before broader use.
+
+### Service Configuration
+
+Provider calls deliberately use `redirect: "error"` to prevent credentials from following redirects. For a Workers compatibility date before `2026-12-22`, enable the `fetch_redirect_error` compatibility flag in the approved environment; otherwise provider requests fail before reaching Turnstile or Resend. Configure Preview first, and apply the same requirement to Production only after approval. A fresh deployment is required after changing compatibility settings.
+
 1. Create a Resend account and a send-capable API key. Prefer a key restricted to the verified sender domain. Verify a business sender/domain in Resend and use a bare address from it in `CONTACT_FROM_EMAIL`.
 2. For initial owner-only testing, `onboarding@resend.dev` is allowed **only if the Resend account is registered with `shoreshconnections@gmail.com`**, because the fixed recipient must be the account's registered owner. If that is not the account address, a verified business sender is required. The API validates syntax, not domain ownership or this provider restriction; Resend must accept the sender/recipient. Never change the recipient based on visitor input.
 3. Create a Cloudflare Turnstile widget allowing `shoresh-israel.pages.dev`. Add an exact approved preview alias only when the owner approves preview email testing. The frontend sets widget action `contact` automatically. Do not allow arbitrary preview hosts or use production secrets on previews by default.
@@ -37,6 +57,8 @@ The main contact dialog uses the capability GET, creates a Turnstile widget with
 The five required names above are server environment/secret bindings; the enable flag and site key are not confidential credentials. Configuration syntax alone cannot verify that provider keys are valid or paired: actual verification and sending enforce that. No provider credentials or configuration addresses are exposed in API diagnostics.
 
 Preview bindings are separate from Production. Leave Preview disabled unless approved. An approved Preview needs its own sender/key configuration and widget allowance, plus `CONTACT_PUBLIC_ORIGIN` set to the exact preview alias. Merely copying Production bindings to a random preview URL will not work: the request URL origin must match the configured origin. Do not use wildcard preview origins. A local static server alone does not execute Pages Functions; use a Pages Functions-compatible runtime for integration, without real credentials unless the owner explicitly approves sending.
+
+For an approved preview investigation only, `CONTACT_DEBUG=true` emits sanitized `contact_verification` console events and an `X-Contact-Verification` header on verification failures: provider status, success, action/hostname match booleans, standard error codes, or a generic transport failure. It exposes no keys, tokens, IPs or contact fields, changes no API JSON payloads, and does not activate on the canonical `storeConfig.publicOrigin`. Remove this optional binding after investigation.
 
 ## API Contract
 
@@ -64,7 +86,9 @@ POST requires `Origin` equal to the configured exact origin. If present, `Sec-Fe
 
 Use `audience: "producer"` for partnership inquiries; `business` is optional. Language must be `he` or `en`. Name (80 characters), email (254), business (120), and message (2000) use the shared model's limits. Required fields cannot be blank; fields are trimmed and message CRLF is normalized to LF. Header/control characters are rejected; message permits tab and line breaks. Business is validated even for customers, but omitted from their normalized content. `website` must be exactly the empty string. Token must be a nonblank string of at most 2048 characters with no whitespace/control characters. Turnstile enforces freshness/single use; never reuse a token after any submission attempt.
 
-Server verification calls Turnstile with the secret and token, and requires provider success `true`, action exactly `contact`, and hostname exactly equal to the configured origin's hostname. Failed verification never calls Resend. Resend receives only the fixed sender and recipient, visitor email as `reply_to`, a fixed localized customer/producer subject from existing translations, and a **plain-text** body containing name, email, business, and message. There is no HTML body, so submitted markup remains text. No visitor subject, recipient, sender, BCC, or marketing opt-in is forwarded.
+Server verification calls Turnstile with the secret and token, and requires provider success `true`, action exactly `contact`, and hostname exactly equal to the configured origin's hostname. Failed verification never calls Resend. Resend receives only the fixed sender and recipient, visitor email as `reply_to`, a server-generated localized subject, and a **plain-text** body containing name, email, business, and message. There is no HTML body, so submitted markup remains text. No visitor-supplied subject, recipient, sender, BCC, or marketing opt-in is forwarded.
+
+Direct store/producer joining requests use `Request to join SHORESH | <store name> | #<reference>` or `בקשת הצטרפות לשורש | <שם החנות> | #<reference>`. The optional business name falls back to the contact name. The reference is a 20-character hexadecimal suffix of the delivery identity, distinguishing different owners or messages even if the store names match. Identical normalized same-day retries retain the same subject and provider payload. Customer-inquiry subjects and email-app draft behavior remain unchanged. Distinct subjects help mail clients separate unrelated requests; the mailbox ultimately controls conversation grouping.
 
 ## Errors And Retries
 
@@ -83,7 +107,7 @@ Errors have only `{"ok":false,"error":"code"}`. No raw provider body, stack, fie
 | `delivery_failed` | 502 | Resend explicitly rejected the HTTP request. No acceptance may be claimed. |
 | `delivery_unknown` | 504 | Resend timeout, transport/body-read failure, or a successful HTTP response without valid acceptance evidence. The provider might already have accepted the message; do not claim sent or definitely unsent. |
 
-Turnstile calls time out after 5 seconds; Resend calls and response reading time out after 8 seconds, using abort signals and no automatic application retries. Provider redirects are rejected. Retry only through a new explicit submission with a fresh token. The Resend `Idempotency-Key` is SHA-256 of the normalized contact object, selected language, and current UTC date, with a `contact/` prefix. Token and IP are excluded. Equivalent normalized retries on the same UTC day share a key; a changed message/language or UTC date gets a new key. Resend's idempotency retention applies (currently 24 hours); this is not permanent deduplication and a retry across UTC midnight can send again. Do not promise exactly-once delivery. No delivery record is stored by the application.
+Turnstile calls time out after 5 seconds; Resend calls and response reading time out after 8 seconds, using abort signals and no automatic application retries. Provider redirects are rejected. Retry only through a new explicit submission with a fresh token. The Resend `Idempotency-Key` is SHA-256 of the normalized contact object, selected language, and current UTC date, with a `contact/` prefix for customer inquiries or `contact-join/` for the new joining-email payload. The separate joining namespace avoids reusing retained keys for the previous fixed-subject payload. Token and IP are excluded. Equivalent normalized retries on the same UTC day share a key; a changed message/language or UTC date gets a new key. Resend's idempotency retention applies (currently 24 hours); this is not permanent deduplication and a retry across UTC midnight can send again. Do not promise exactly-once delivery. No delivery record is stored by the application.
 
 ## Abuse And Privacy
 

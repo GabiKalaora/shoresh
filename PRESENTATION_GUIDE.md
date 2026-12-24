@@ -28,7 +28,7 @@ All eight maker profiles, product names, contents, prices and the sample deliver
 4. Select **Review example order**. Show products, subtotal, date and the illustrative delivery fee. Explicitly say that this creates no order, collects no personal/payment details and charges nothing.
 5. Return to the homepage and show the farmer contact action. The dialog works with the owner's real email. When private sending is unconfigured, it prepares an email draft automatically; it does not show a fake sent confirmation.
 
-For a presentation, use fictional form details and do not send an email unless you intend to contact the owner. The separate main site is not changed by this preview.
+For a presentation, use fictional form details and do not send an email unless you intend to contact the owner. The approved concept demo is served on the main site; branch review previews remain separate.
 
 ## What Works
 

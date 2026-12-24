@@ -314,14 +314,15 @@ for (const audience of ['customer', 'producer']) {
       assert.deepEqual([...verify.init.body.keys()], ['secret', 'response']);
       const resend = api.calls[1];
       const copy = language === 'he' ? hebrew : dynamicEnglish;
+      const key = resend.init.headers['Idempotency-Key'];
       assert.deepEqual(JSON.parse(resend.init.body), {
         from: `SHORESH <${ENV.CONTACT_FROM_EMAIL}>`, to: [storeConfig.contactEmail], reply_to: "o'connor+tag@example.invalid",
-        subject: copy[audience === 'producer' ? 'contactProducerSubject' : 'contactCustomerSubject'],
+        subject: audience === 'producer' ? `${copy.contactJoiningSubject} | Example Farm | #${key.slice(-20).toUpperCase()}` : copy.contactCustomerSubject,
         text: `Name: Example Visitor\nEmail: o'connor+tag@example.invalid\nBusiness: ${audience === 'producer' ? 'Example Farm' : ''}\n\nMessage:\nFirst line\n<script>alert(1)</script>\tlast line`,
       });
       assert.equal(resend.init.headers.Authorization, `Bearer ${ENV.RESEND_API_KEY}`);
       assert.equal(resend.init.headers['Content-Type'], 'application/json');
-      assert.match(resend.init.headers['Idempotency-Key'], /^contact\/[0-9a-f]{64}$/);
+      assert.match(key, audience === 'producer' ? /^contact-join\/[0-9a-f]{64}$/ : /^contact\/[0-9a-f]{64}$/);
       assert.equal(verify.init.redirect, 'error');
       assert.equal(resend.init.redirect, 'error');
       assert.ok(verify.init.signal instanceof AbortSignal && resend.init.signal instanceof AbortSignal);
@@ -356,6 +357,42 @@ test('Turnstile HTTP rejection never sends email or exposes provider diagnostics
   const api = await setup(t, { verificationStatus: 500, verification: { secret: ENV.CONTACT_TURNSTILE_SECRET_KEY } });
   await error(await api.send(), 403, 'verification_failed');
   assert.equal(api.calls.length, 1);
+});
+
+test('Approved preview diagnostics log only sanitized verification metadata', async t => {
+  const logs = [];
+  t.mock.method(console, 'log', value => logs.push(JSON.parse(value)));
+  const origin = 'https://approved-preview.pages.dev';
+  const api = await setup(t, { origin, env: { CONTACT_PUBLIC_ORIGIN: origin, CONTACT_DEBUG: 'true' },
+    verification: { success: false, 'error-codes': ['invalid-input-secret', ENV.CONTACT_TURNSTILE_SECRET_KEY, CONTACT.email] } });
+  const response = await api.send();
+  await error(response, 403, 'verification_failed');
+  assert.deepEqual(logs, [{ event: 'contact_verification', providerStatus: 200, success: false,
+    actionMatches: false, hostnameMatches: false, errorCodes: ['invalid-input-secret'] }]);
+  assert.deepEqual(JSON.parse(response.headers.get('X-Contact-Verification')), logs[0]);
+  assert.equal(api.calls.length, 1);
+});
+
+test('Preview diagnostics never activate on the canonical production origin', async t => {
+  const logs = [];
+  t.mock.method(console, 'log', value => logs.push(value));
+  const api = await setup(t, { env: { CONTACT_DEBUG: 'true' }, verification: { success: false } });
+  const response = await api.send();
+  await error(response, 403, 'verification_failed');
+  assert.equal(response.headers.get('X-Contact-Verification'), null);
+  assert.deepEqual(logs, []);
+});
+
+test('Preview transport diagnostics do not log private exception details', async t => {
+  const logs = [];
+  t.mock.method(console, 'log', value => logs.push(JSON.parse(value)));
+  const origin = 'https://approved-preview.pages.dev';
+  const api = await setup(t, { origin, env: { CONTACT_PUBLIC_ORIGIN: origin, CONTACT_DEBUG: 'true' },
+    fetch: async () => { throw new Error('private ' + ENV.CONTACT_TURNSTILE_SECRET_KEY); } });
+  const response = await api.send();
+  await error(response, 403, 'verification_failed');
+  assert.deepEqual(logs, [{ event: 'contact_verification', providerRequestFailed: true }]);
+  assert.deepEqual(JSON.parse(response.headers.get('X-Contact-Verification')), logs[0]);
 });
 
 test('Malformed Turnstile JSON and network errors fail verification only', async t => {
@@ -452,6 +489,44 @@ test('Equivalent normalized retries with fresh tokens have the same hashed idemp
   assert.doesNotMatch(deliveries[0].init.headers['Idempotency-Key'], /Visitor|example|192\.0\.2|token/);
 });
 
+for (const language of ['he', 'en']) {
+  test(`Different store owners and requests have distinct joining subjects: ${language}`, async t => {
+    t.mock.method(Date, 'now', () => Date.parse('2026-12-24T12:00:00Z'));
+    const api = await setup(t);
+    const input = { ...CONTACT, audience: 'producer', language, business: 'Example Store' };
+    await accepted(await api.send({ ...input, email: 'first@example.invalid' }));
+    await accepted(await api.send({ ...input, email: 'second@example.invalid' }));
+    await accepted(await api.send({ ...input, email: 'first@example.invalid', message: 'A different joining request.' }));
+    const deliveries = api.calls.filter(call => call.url === RESEND_URL);
+    const subjects = deliveries.map(call => JSON.parse(call.init.body).subject);
+    const prefix = (language === 'he' ? hebrew : dynamicEnglish).contactJoiningSubject;
+    assert.equal(new Set(subjects).size, 3);
+    for (const subject of subjects) {
+      assert.ok(subject.startsWith(prefix + ' | Example Store | #'));
+      assert.match(subject, /#[A-F0-9]{20}$/);
+    }
+  });
+}
+
+test('Joining retries preserve the complete provider payload and use a new key namespace', async t => {
+  t.mock.method(Date, 'now', () => Date.parse('2026-12-24T12:00:00Z'));
+  const api = await setup(t);
+  await accepted(await api.send({ ...CONTACT, audience: 'producer', name: ' Example Visitor ', business: ' Example Store ', message: ' First\r\nSecond ' }));
+  await accepted(await api.send({ ...CONTACT, audience: 'producer', business: 'Example Store', message: 'First\nSecond', turnstileToken: 'another-fresh-fake-token' }));
+  const deliveries = api.calls.filter(call => call.url === RESEND_URL);
+  assert.equal(deliveries[0].init.body, deliveries[1].init.body);
+  assert.equal(deliveries[0].init.headers['Idempotency-Key'], deliveries[1].init.headers['Idempotency-Key']);
+  assert.match(deliveries[0].init.headers['Idempotency-Key'], /^contact-join\/[0-9a-f]{64}$/);
+});
+
+test('Joining subjects use the contact name when the optional store name is absent', async t => {
+  const api = await setup(t);
+  await accepted(await api.send({ ...CONTACT, audience: 'producer', name: 'Example Owner', business: '', language: 'he' }));
+  const subject = JSON.parse(api.calls[1].init.body).subject;
+  assert.ok(subject.startsWith(hebrew.contactJoiningSubject + ' | Example Owner | #'));
+  assert.match(subject, /#[A-F0-9]{20}$/);
+});
+
 test('Message, audience, language, and UTC date distinguish delivery keys', async t => {
   let now = Date.parse('2026-12-22T23:59:59Z');
   t.mock.method(Date, 'now', () => now);
@@ -532,14 +607,14 @@ test('Absent or malformed trusted IP headers bypass only the secondary local lim
   assert.equal(api.calls.filter(call => call.url === VERIFY_URL).length, 12);
 });
 
-test('Handler never logs PII and source has no database or persistent-storage dependency', async t => {
+test('Handler logs nothing by default and source has no persistent-storage dependency', async t => {
   for (const method of ['log', 'warn', 'error', 'info', 'debug']) {
     t.mock.method(console, method, () => assert.fail(`Unexpected app log: ${method}`));
   }
   const api = await setup(t, { deliveryStatus: 500 });
   await error(await api.send(), 502, 'delivery_failed');
   const source = await readFile(new URL('../functions/api/contact.js', import.meta.url), 'utf8');
-  assert.doesNotMatch(source, /console\.|\b(?:D1|DATABASE|localStorage|sessionStorage|indexedDB|waitlist|subscribe)\b|env\.(?:DB|KV|R2)|\.put\(|node:fs/);
+  assert.doesNotMatch(source, /\b(?:D1|DATABASE|localStorage|sessionStorage|indexedDB|waitlist|subscribe)\b|env\.(?:DB|KV|R2)|\.put\(|node:fs/);
   assert.match(source, /const rateLimits = new Map\(\)/);
   assert.match(source, /digest\(`\$\{rateSalt\}:\$\{ip\}`\)/);
 });
@@ -551,4 +626,6 @@ test('Setup documentation has required frontmatter and accurately names all bind
   assert.ok(doc.includes('not global enforcement'));
   assert.ok(doc.includes('onboarding@resend.dev'));
   assert.ok(doc.includes('provider might already have accepted'));
+  assert.ok(doc.includes('fetch_redirect_error'));
+  assert.ok(doc.includes('2026-12-22'));
 });

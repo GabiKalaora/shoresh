@@ -151,31 +151,42 @@ export async function onRequest({ request, env = {} }) {
     return fail('invalid_contact', error.status === 413 ? 413 : 400);
   }
   if (input.website !== '') return fail('verification_failed', 403);
+  const debug = env.CONTACT_DEBUG === 'true' && origin !== storeConfig.publicOrigin;
   try {
     const { response, data } = await providerRequest('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
       body: new URLSearchParams({ secret: env.CONTACT_TURNSTILE_SECRET_KEY, response: input.token }),
     }, 5000);
-    if (!response.ok || data?.success !== true || data.action !== 'contact' || data.hostname !== new URL(origin).hostname) return fail('verification_failed', 403);
+    const verification = {
+      event: 'contact_verification', providerStatus: response.status, success: data?.success === true,
+      actionMatches: data?.action === 'contact', hostnameMatches: data?.hostname === new URL(origin).hostname,
+      errorCodes: Array.isArray(data?.['error-codes']) ? data['error-codes'].filter(code => ['missing-input-secret', 'invalid-input-secret', 'missing-input-response', 'invalid-input-response', 'bad-request', 'timeout-or-duplicate', 'internal-error'].includes(code)) : [],
+    };
+    if (debug) console.log(JSON.stringify(verification));
+    if (!response.ok || data?.success !== true || data.action !== 'contact' || data.hostname !== new URL(origin).hostname) return fail('verification_failed', 403,
+      debug ? { 'X-Contact-Verification': JSON.stringify(verification) } : {});
   } catch {
-    return fail('verification_failed', 403);
+    if (debug) console.log(JSON.stringify({ event: 'contact_verification', providerRequestFailed: true }));
+    return fail('verification_failed', 403, debug ? { 'X-Contact-Verification': '{"event":"contact_verification","providerRequestFailed":true}' } : {});
   }
   const { contact, language } = input;
   const copy = language === 'he' ? hebrew : dynamicEnglish;
+  const joining = contact.audience === 'producer';
+  let idempotencyKey;
+  try {
+    // Exclude the single-use CAPTCHA token so retries share the same delivery key.
+    // Joining emails use a new namespace because their subject changes the provider payload.
+    idempotencyKey = (joining ? 'contact-join/' : 'contact/') + await digest(JSON.stringify([contact, language, new Date(Date.now()).toISOString().slice(0, 10)]));
+  } catch {
+    return fail('capture_unavailable', 503);
+  }
   const body = {
     from: `SHORESH <${env.CONTACT_FROM_EMAIL}>`,
     to: [storeConfig.contactEmail],
     reply_to: contact.email,
-    subject: copy[contact.audience === 'producer' ? 'contactProducerSubject' : 'contactCustomerSubject'],
+    subject: joining ? `${copy.contactJoiningSubject} | ${contact.business || contact.name} | #${idempotencyKey.slice(-20).toUpperCase()}` : copy.contactCustomerSubject,
     text: `Name: ${contact.name}\nEmail: ${contact.email}\nBusiness: ${contact.business}\n\nMessage:\n${contact.message}`,
   };
-  let idempotencyKey;
-  try {
-    // Exclude the single-use CAPTCHA token so retries share the same delivery key.
-    idempotencyKey = 'contact/' + await digest(JSON.stringify([contact, language, new Date(Date.now()).toISOString().slice(0, 10)]));
-  } catch {
-    return fail('capture_unavailable', 503);
-  }
   try {
     const { response, data } = await providerRequest('https://api.resend.com/emails', {
       method: 'POST',

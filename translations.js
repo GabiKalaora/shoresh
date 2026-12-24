@@ -356,6 +356,7 @@ for (const [key,en,he] of [
   ['contactProducerText','Grow produce, make cheese, bake bread or create other good things? Tell us about your farm or business and explore a future partnership.','מגדלים תוצרת, מייצרים גבינות, אופים לחם או יוצרים דברים טובים אחרים? ספרו לנו על המשק או העסק שלכם ונכיר לקראת שיתוף פעולה.'],
   ['contactProducerAction','Discuss a farm partnership','לפנייה לשיתוף פעולה'],
   ['contactProducerSubject','Farm or producer inquiry | SHORESH','פנייה של משק או יצרן לשורש'],
+  ['contactJoiningSubject','Request to join SHORESH','בקשת הצטרפות לשורש'],
   ['contactHelp','Have a question? Get in touch','יש שאלה? דברו איתנו'],
   ['contactDialogCustomerTitle','How can we help?','איך נוכל לעזור?'],
   ['contactDialogCustomerText','A question about a product, a box or the planned deliveries? Write us a little note.','שאלה על מוצר, מארז או המשלוחים המתוכננים? כתבו לנו כמה מילים.'],
@@ -459,7 +460,7 @@ for (const [key,en,he] of [
   ['openCategory','Explore {name}','לגלות את קטגוריית {name}'],
   ['siteTitle','Good things, from the hills.','דברים טובים מהשורש'],
   ['productSubtotal','Product subtotal','סכום המוצר'],
-  ['privacyBody1','This website saves your language preference and cart (products, quantities, city and delivery date) in your browser only. It does not collect your name, full address or card details. There are no advertising trackers or analytics. Clear this information in your browser’s site settings.','האתר שומר בדפדפן בלבד את בחירת השפה ואת העגלה: מוצרים, כמויות, עיר ותאריך משלוח. האתר אינו אוסף שם, כתובת מלאה או פרטי כרטיס. אין כלי מעקב פרסומיים או אנליטיקה. ניתן למחוק את המידע בהגדרות האתר בדפדפן.'],
+  ['privacyBody1','Your language preference and cart are saved in your browser. When you submit a contact message, your name, reply email, optional business name and message are processed so we can respond. We do not collect card details. Clear browser-saved information in your site settings.','בחירת השפה והעגלה נשמרות בדפדפן שלכם. בעת שליחת פנייה מעובדים השם, הדוא״ל למענה, שם העסק אם נמסר וההודעה, כדי שנוכל להשיב. איננו אוספים פרטי כרטיס. ניתן למחוק מידע שנשמר בדפדפן בהגדרות האתר.'],
   ['step1Description','Open a category, browse its product types and add favourites from different categories to one cart.','פותחים קטגוריה, בוחרים מבין סוגי המוצרים ומוסיפים דברים טובים מקטגוריות שונות לעגלה אחת.'],
   ['step2Description','Choose a city and one delivery date for your cart. Sunday–Friday delivery is planned; a Friday-only product limits the whole cart to suitable Fridays.','בוחרים עיר ותאריך משלוח אחד לעגלה. המשלוחים מתוכננים בראשון–שישי; מוצר לשישי בלבד מגביל את כל העגלה לתאריכי שישי מתאימים.'],
   ['faq1Answer','Each category opens its own page, with product-type filters and search. Add products from multiple categories to one cart, then choose delivery for the whole order. Contents and prices remain presentation examples.','כל קטגוריה נפתחת בעמוד משלה, עם סינון לפי סוג וחיפוש. מוסיפים מוצרים מכמה קטגוריות לעגלה אחת, ואז בוחרים משלוח לכל ההזמנה. התכולה והמחירים עדיין להמחשה.'],
@@ -504,4 +505,20 @@ for (const [key,en,he] of [
   ['exampleDeliveryFee','Illustrative delivery fee','דמי משלוח להמחשה'],
   ['exampleOrderTotal','Example total','סכום לדוגמה'],
   ['exampleBackToCart','Back to the demo cart','חזרה לעגלת ההדגמה'],
+]) { dynamicEnglish[key]=en;hebrew[key]=he; }
+
+for (const [key,en,he] of [
+  ['contactReviewEyebrow','STEP ONE · REVIEW BEFORE ACTIVATION','שלב ראשון · סקירה לפני הפעלה'],
+  ['contactReviewTitle','A conversation starts here.','שיחה שמתחילה כאן.'],
+  ['contactReviewIntro','Review customer and producer contact before merging changes into the main site.','סקירת הפניות ללקוחות וליצרנים, לפני מיזוג השינויים לאתר הראשי.'],
+  ['contactReviewConfigured','Service configuration is present. Complete the security check to send; inbox delivery is not yet verified.','הגדרת השירות קיימת. יש להשלים את בדיקת האבטחה כדי לשלוח; קבלת הודעה בתיבה עדיין אינה מאומתת.'],
+  ['contactReviewUnavailable','Direct website sending is not activated or is unavailable. Email drafts remain available.','שליחה ישירות מהאתר אינה מופעלת או אינה זמינה. אפשר להכין טיוטת דוא״ל.'],
+  ['contactReviewReadiness','This status checks service configuration only. Inbox delivery still requires a real sending test and confirmation from the owner.','הסטטוס בודק את הגדרת השירות בלבד. קבלת הודעה בתיבת הדואר עדיין דורשת בדיקת שליחה אמיתית ואישור של בעל המיזם.'],
+  ['contactReviewSafety','This page sends nothing automatically. If configured, selecting Send message sends a real email. Use example details until a sending test is approved.','העמוד אינו שולח הודעות אוטומטית. אם השירות מוגדר, לחיצה על שליחת הודעה שולחת דוא״ל אמיתי. השתמשו בפרטים לדוגמה עד לאישור בדיקת שליחה.'],
+  ['contactReviewChecklist','What to check before approval','מה לבדוק לפני אישור'],
+  ['contactReviewCheck1','Open customer and producer inquiries in Hebrew and English. Check fields, errors and mobile layout.','פתחו פנייה של לקוח ופנייה של יצרן, בעברית ובאנגלית. בדקו שדות, הודעות שגיאה ותצוגה בנייד.'],
+  ['contactReviewCheck2','When website sending is unavailable, prepare an email draft. Never show a confirmation that implies the website sent a message.','כששירות השליחה אינו זמין, הכינו טיוטת דוא״ל. אין להציג אישור כאילו הודעה נשלחה מהאתר.'],
+  ['contactReviewCheck3','Once the service is configured and testing is approved, complete the security check and send one test message to the owner.','לאחר הגדרת השירות ואישור הבדיקה, השלימו את בדיקת האבטחה ושלחו הודעת בדיקה אחת לבעל המיזם.'],
+  ['contactReviewCheck4','Check provider acceptance and inbox or spam receipt. An on-site confirmation is not proof of inbox delivery.','בדקו שהספק קיבל את ההודעה ושהיא הגיעה לתיבה או לתיקיית הספאם. אישור באתר אינו הוכחה לקבלה בתיבה.'],
+  ['contactReviewScope','This review enables no orders, payments or producer accounts. The owner studio is omitted from preview builds; the main site remains unchanged.','הסקירה אינה מפעילה הזמנות, תשלומים או חשבונות יצרנים. ממשק הניהול אינו נכלל בבניית התצוגה המקדימה, והאתר הראשי נשאר ללא שינוי.'],
 ]) { dynamicEnglish[key]=en;hebrew[key]=he; }

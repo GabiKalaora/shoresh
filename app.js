@@ -184,7 +184,7 @@ function renderLanguage() {
   if($('delivery-area-chips'))$('delivery-area-chips').replaceChildren(...storeConfig.deliveryAreas.map(area=>{const span=document.createElement('span');span.textContent=area[language];return span;}));
   if($('delivery-city')){const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent=t('cityPlaceholder');$('delivery-city').replaceChildren(placeholder,...storeConfig.deliveryCities.map(city=>{const option=document.createElement('option');option.value=city.id;option.textContent=city[language];return option;}));}
   document.querySelectorAll('.payment-buttons button').forEach(el=>{el.setAttribute('aria-label',t('paymentNotConnected',{provider:el.textContent}));});
-  const title=document.body.dataset.page==='cart'?t('cartTitle'):document.body.dataset.page==='category'?(pageCategory==='all'?t('categoryAllTitle'):categories.find(item=>item.id===pageCategory)?.[language]):t('siteTitle');
+  const title=document.body.dataset.page==='contact-review'?t('contactReviewTitle'):document.body.dataset.page==='cart'?t('cartTitle'):document.body.dataset.page==='category'?(pageCategory==='all'?t('categoryAllTitle'):categories.find(item=>item.id===pageCategory)?.[language]):t('siteTitle');
   document.title=title+' — '+storeConfig.brandHebrew+' / SHORESH';
   renderCatalogControls();renderCart();renderModal();renderHomeSchedule();renderPolicy();contactDialog?.render();
 }
@@ -243,4 +243,10 @@ toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribut
 menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();});
 function refresh(){renderHomeSchedule();if(reconcileDate()){saveCart();renderCart();text('cart-status',t('cartDateChanged'));}else if($('cart-items'))renderDates();}
 const contactDialog=initContactDialog({t});
+if($('contact-review-status')) {
+  fetch(new URL('./api/contact',document.baseURI),{credentials:'same-origin',redirect:'error',signal:AbortSignal.timeout(8000)})
+    .then(response=>response.ok?response.json():{enabled:false}).catch(()=>({enabled:false})).then(result=>{
+      const status=$('contact-review-status');status.dataset.i18n=result.enabled===true?'contactReviewConfigured':'contactReviewUnavailable';status.textContent=t(status.dataset.i18n);
+    });
+}
 text('year',new Date().getFullYear());if(reconcileDate())saveCart();renderLanguage();setInterval(refresh,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});

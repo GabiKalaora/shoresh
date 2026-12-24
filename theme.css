@@ -516,3 +516,12 @@ html[dir=rtl] .category-title { font-family: var(--sans); font-weight: 300; font
   .contact-fields { grid-template-columns: 1fr; }
   .contact-delivery span { font-size: 11px; }
 }
+
+.contact-review-intro,.contact-review-checklist { max-width: 920px; margin: 55px auto; padding-inline: 7%; }
+.contact-review-intro h1 { font-size: clamp(40px,6vw,72px); margin-bottom: 24px; }
+.contact-review-intro > p:not(.eyebrow),.contact-review-checklist { font-size: 15px; line-height: 1.9; }
+.contact-review-status { border: 1px solid var(--line); border-radius: 16px; padding: 18px; background: var(--sage); }
+.contact-review-checklist h2 { font-size: 32px; margin-bottom: 18px; }
+.contact-review-checklist ol { padding-inline-start: 24px; }
+.contact-review-checklist li { margin-bottom: 14px; }
+.contact-review-checklist .text-link { min-height: 44px; margin-block: 18px; }

@@ -1,16 +1,16 @@
 # שורש / SHORESH
 
-This branch is the **farm-owner concept presentation**, with fictional maker profiles, product names and demo prices. Start with [PRESENTATION_GUIDE.md](PRESENTATION_GUIDE.md). It demonstrates shopping and an example checkout, but creates no order or payment. The public preview omits the owner studio and leaves main unchanged.
+The main site is the approved **farm-owner concept presentation**, with fictional maker profiles, product names and demo prices. Start with [PRESENTATION_GUIDE.md](PRESENTATION_GUIDE.md). It demonstrates shopping and an example checkout, but creates no order or payment. The owner studio is omitted from both main and presentation previews.
 
 Customer and farm-owner contact use the public email in **config.js**. Contact actions open a small message dialog. Main uses direct website sending through the private contact API when Resend and Turnstile are configured, with an email-draft fallback when unavailable. No signup or contact database is added. See [CONTACT_SETUP.md](CONTACT_SETUP.md) for activation and [CONTACT_REVIEW.md](CONTACT_REVIEW.md) for the earlier delivery examples.
 
-Public storefront: **https://shoresh-israel.pages.dev/**. Owner studio: **https://shoresh-israel.pages.dev/admin/**. Cloudflare Pages is connected to GabiKalaora/shoresh and automatically builds the main branch. Legacy GitHub Pages links redirect to this branded address; localhost previews remain local.
+Public storefront: **https://shoresh-israel.pages.dev/**. The owner studio is not deployed in presentation mode. Cloudflare Pages is connected to GabiKalaora/shoresh and automatically builds the main branch. Legacy GitHub Pages links redirect to this branded address; localhost previews remain local.
 
 The market now has independent category pages and one shared cart. Examples: [Cheese](https://shoresh-israel.pages.dev/categories/cheese/), [Baskets & Boxes](https://shoresh-israel.pages.dev/categories/baskets-boxes/), [All products](https://shoresh-israel.pages.dev/shop/) and [Cart](https://shoresh-israel.pages.dev/cart/). Category pages include all published products in their category, with product-type and maker filters and search. The homepage focuses on category navigation and the Friday Box; product cards are shown on category pages and the all-products page.
 
-Add products from multiple categories, adjust quantities and choose one city/date for the cart. The cart is saved in the visitor’s browser, with current prices calculated from the catalog. A Friday-only product restricts a mixed cart to common Friday dates; removing it restores ordinary weekday choices. Checkout remains inactive until a real multi-item payment integration is connected. No order is submitted by this presentation.
+Add products from multiple categories, adjust quantities and choose one city/date for the cart. The cart is saved in the visitor’s browser, with current prices calculated from the catalog. A Friday-only product restricts a mixed cart to common Friday dates; removing it restores ordinary weekday choices. Example checkout displays a simulated summary; real checkout remains inactive. No order is submitted by this presentation.
 
-Category and cart HTML is rebuilt into the ignored **generated/** directory during sync/build, then copied into **dist/**. Product source remains **content/products.json**, and product types can be managed in the owner studio. Details are in [COMMERCE_FEATURES.md](COMMERCE_FEATURES.md).
+Category and cart HTML is rebuilt into the ignored **generated/** directory during sync/build, then copied into **dist/**. Product source remains **content/products.json**. Update product types and content in source; the prototype owner studio is not deployed. Details are in [COMMERCE_FEATURES.md](COMMERCE_FEATURES.md).
 
 A fast, bilingual concept market for produce boxes, cheeses, breads, honey, olive oil, wines and pickles, with a dedicated Friday Box. The presentation uses fictional makers and offers while keeping Israel as the intended future region. The storefront has no framework/runtime dependencies; the optional direct-contact API is separate and needs private service configuration.
 
@@ -22,7 +22,7 @@ Hebrew is the default. The English switch remembers the choice on the same brows
 
 ## Change the business settings
 
-The owner studio is omitted from this public presentation. Product data lives in **content/products.json**. Edit **config.js** for presentation settings, language, contact details and planning dates. Edit **market.js** for fictional maker profiles and proposed city routes. Edit **translations.js** for general English and Hebrew page text. Run **npm run sync-copy** to update the Hebrew fallback and catalog; the build and local preview do this automatically. The production owner's studio instructions below are not a farm self-service feature of this demo.
+The owner studio is omitted from this public presentation. Product data lives in **content/products.json**. Edit **config.js** for presentation settings, language, contact details and planning dates. Edit **market.js** for fictional maker profiles and proposed city routes. Edit **translations.js** for general English and Hebrew page text. Run **npm run sync-copy** to update the Hebrew fallback and catalog; the build and local preview do this automatically. The owner-studio instructions below describe an undeployed prototype, not farm self-service.
 
 Standard products offer proposed delivery dates Sunday–Friday, with two preparation days excluding Saturday. City route days and **deliveryPausedDates** restrict the date list. The Friday Box alone retains the Wednesday 20:00 cutoff in Asia/Jerusalem, rolling to the next Friday after cutoff, including across daylight-saving changes. Dates refresh on the open page; changing products clears an incompatible selected date. This schedule is informational and uses the visitor’s device clock. A future order service must enforce actual dates, inventory and cutoffs.
 
@@ -54,9 +54,9 @@ Replace sample packages and prices with real offers and photos; connect checkout
 
 The delivery regions are planning examples covering Jerusalem and the Judean Hills, Central Israel, the Sharon, the North, and the South. Confirm towns, arrival times, and fees before opening orders. Fictional example offers include honey (₪39), olive oil (₪59), and red wine (₪85); these are not supplier quotes. All products and payments remain in presentation mode. Wine is presented for adults aged 18 and above.
 
-## Owner studio — manage from any computer
+## Owner Studio Prototype (Not Deployed)
 
-Open **/admin/** on the published SHORESH site. There is no customer-facing management link. The login page is public, while the product editor is hidden until the studio verifies the GabiKalaora GitHub identity and repository access. GitHub enforces every write permission; this is not a hidden front-end password.
+The published demo does not include **/admin/**. The following describes the existing prototype for future private development with presentation mode disabled. Its editor checks the GabiKalaora GitHub identity and repository access; GitHub enforces every write permission. Do not expose this prototype as producer self-service.
 
 Create a **fine-grained personal access token** in [GitHub settings](https://github.com/settings/personal-access-tokens/new). Choose GabiKalaora as resource owner, select only the **shoresh** repository, and grant **Contents: read and write**. Paste it into the studio. The token stays in memory in that browser tab and is sent only in an Authorization header to api.github.com. It is never stored in GitHub files or browser storage. Refreshing or closing the tab disconnects it. Do not paste a token into chat or share it with customers.
 
