@@ -314,14 +314,15 @@ for (const audience of ['customer', 'producer']) {
       assert.deepEqual([...verify.init.body.keys()], ['secret', 'response']);
       const resend = api.calls[1];
       const copy = language === 'he' ? hebrew : dynamicEnglish;
+      const key = resend.init.headers['Idempotency-Key'];
       assert.deepEqual(JSON.parse(resend.init.body), {
         from: `SHORESH <${ENV.CONTACT_FROM_EMAIL}>`, to: [storeConfig.contactEmail], reply_to: "o'connor+tag@example.invalid",
-        subject: copy[audience === 'producer' ? 'contactProducerSubject' : 'contactCustomerSubject'],
+        subject: audience === 'producer' ? `${copy.contactJoiningSubject} | Example Farm | #${key.slice(-20).toUpperCase()}` : copy.contactCustomerSubject,
         text: `Name: Example Visitor\nEmail: o'connor+tag@example.invalid\nBusiness: ${audience === 'producer' ? 'Example Farm' : ''}\n\nMessage:\nFirst line\n<script>alert(1)</script>\tlast line`,
       });
       assert.equal(resend.init.headers.Authorization, `Bearer ${ENV.RESEND_API_KEY}`);
       assert.equal(resend.init.headers['Content-Type'], 'application/json');
-      assert.match(resend.init.headers['Idempotency-Key'], /^contact\/[0-9a-f]{64}$/);
+      assert.match(key, audience === 'producer' ? /^contact-join\/[0-9a-f]{64}$/ : /^contact\/[0-9a-f]{64}$/);
       assert.equal(verify.init.redirect, 'error');
       assert.equal(resend.init.redirect, 'error');
       assert.ok(verify.init.signal instanceof AbortSignal && resend.init.signal instanceof AbortSignal);
@@ -486,6 +487,44 @@ test('Equivalent normalized retries with fresh tokens have the same hashed idemp
   assert.equal(deliveries[0].init.headers['Idempotency-Key'], deliveries[1].init.headers['Idempotency-Key']);
   assert.match(deliveries[0].init.headers['Idempotency-Key'], /^contact\/[0-9a-f]{64}$/);
   assert.doesNotMatch(deliveries[0].init.headers['Idempotency-Key'], /Visitor|example|192\.0\.2|token/);
+});
+
+for (const language of ['he', 'en']) {
+  test(`Different store owners and requests have distinct joining subjects: ${language}`, async t => {
+    t.mock.method(Date, 'now', () => Date.parse('2026-12-24T12:00:00Z'));
+    const api = await setup(t);
+    const input = { ...CONTACT, audience: 'producer', language, business: 'Example Store' };
+    await accepted(await api.send({ ...input, email: 'first@example.invalid' }));
+    await accepted(await api.send({ ...input, email: 'second@example.invalid' }));
+    await accepted(await api.send({ ...input, email: 'first@example.invalid', message: 'A different joining request.' }));
+    const deliveries = api.calls.filter(call => call.url === RESEND_URL);
+    const subjects = deliveries.map(call => JSON.parse(call.init.body).subject);
+    const prefix = (language === 'he' ? hebrew : dynamicEnglish).contactJoiningSubject;
+    assert.equal(new Set(subjects).size, 3);
+    for (const subject of subjects) {
+      assert.ok(subject.startsWith(prefix + ' | Example Store | #'));
+      assert.match(subject, /#[A-F0-9]{20}$/);
+    }
+  });
+}
+
+test('Joining retries preserve the complete provider payload and use a new key namespace', async t => {
+  t.mock.method(Date, 'now', () => Date.parse('2026-12-24T12:00:00Z'));
+  const api = await setup(t);
+  await accepted(await api.send({ ...CONTACT, audience: 'producer', name: ' Example Visitor ', business: ' Example Store ', message: ' First\r\nSecond ' }));
+  await accepted(await api.send({ ...CONTACT, audience: 'producer', business: 'Example Store', message: 'First\nSecond', turnstileToken: 'another-fresh-fake-token' }));
+  const deliveries = api.calls.filter(call => call.url === RESEND_URL);
+  assert.equal(deliveries[0].init.body, deliveries[1].init.body);
+  assert.equal(deliveries[0].init.headers['Idempotency-Key'], deliveries[1].init.headers['Idempotency-Key']);
+  assert.match(deliveries[0].init.headers['Idempotency-Key'], /^contact-join\/[0-9a-f]{64}$/);
+});
+
+test('Joining subjects use the contact name when the optional store name is absent', async t => {
+  const api = await setup(t);
+  await accepted(await api.send({ ...CONTACT, audience: 'producer', name: 'Example Owner', business: '', language: 'he' }));
+  const subject = JSON.parse(api.calls[1].init.body).subject;
+  assert.ok(subject.startsWith(hebrew.contactJoiningSubject + ' | Example Owner | #'));
+  assert.match(subject, /#[A-F0-9]{20}$/);
 });
 
 test('Message, audience, language, and UTC date distinguish delivery keys', async t => {

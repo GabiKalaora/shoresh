@@ -356,6 +356,7 @@ for (const [key,en,he] of [
   ['contactProducerText','Grow produce, make cheese, bake bread or create other good things? Tell us about your farm or business and explore a future partnership.','מגדלים תוצרת, מייצרים גבינות, אופים לחם או יוצרים דברים טובים אחרים? ספרו לנו על המשק או העסק שלכם ונכיר לקראת שיתוף פעולה.'],
   ['contactProducerAction','Discuss a farm partnership','לפנייה לשיתוף פעולה'],
   ['contactProducerSubject','Farm or producer inquiry | SHORESH','פנייה של משק או יצרן לשורש'],
+  ['contactJoiningSubject','Request to join SHORESH','בקשת הצטרפות לשורש'],
   ['contactHelp','Have a question? Get in touch','יש שאלה? דברו איתנו'],
   ['contactDialogCustomerTitle','How can we help?','איך נוכל לעזור?'],
   ['contactDialogCustomerText','A question about a product, a box or the planned deliveries? Write us a little note.','שאלה על מוצר, מארז או המשלוחים המתוכננים? כתבו לנו כמה מילים.'],

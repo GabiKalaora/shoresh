@@ -171,20 +171,22 @@ export async function onRequest({ request, env = {} }) {
   }
   const { contact, language } = input;
   const copy = language === 'he' ? hebrew : dynamicEnglish;
+  const joining = contact.audience === 'producer';
+  let idempotencyKey;
+  try {
+    // Exclude the single-use CAPTCHA token so retries share the same delivery key.
+    // Joining emails use a new namespace because their subject changes the provider payload.
+    idempotencyKey = (joining ? 'contact-join/' : 'contact/') + await digest(JSON.stringify([contact, language, new Date(Date.now()).toISOString().slice(0, 10)]));
+  } catch {
+    return fail('capture_unavailable', 503);
+  }
   const body = {
     from: `SHORESH <${env.CONTACT_FROM_EMAIL}>`,
     to: [storeConfig.contactEmail],
     reply_to: contact.email,
-    subject: copy[contact.audience === 'producer' ? 'contactProducerSubject' : 'contactCustomerSubject'],
+    subject: joining ? `${copy.contactJoiningSubject} | ${contact.business || contact.name} | #${idempotencyKey.slice(-20).toUpperCase()}` : copy.contactCustomerSubject,
     text: `Name: ${contact.name}\nEmail: ${contact.email}\nBusiness: ${contact.business}\n\nMessage:\n${contact.message}`,
   };
-  let idempotencyKey;
-  try {
-    // Exclude the single-use CAPTCHA token so retries share the same delivery key.
-    idempotencyKey = 'contact/' + await digest(JSON.stringify([contact, language, new Date(Date.now()).toISOString().slice(0, 10)]));
-  } catch {
-    return fail('capture_unavailable', 503);
-  }
   try {
     const { response, data } = await providerRequest('https://api.resend.com/emails', {
       method: 'POST',
