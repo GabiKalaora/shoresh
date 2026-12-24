@@ -274,17 +274,25 @@ html[dir=rtl] .map-caption { font-size: 24px; letter-spacing: -.02em; }
 .example-order-summary > div { display: flex; justify-content: space-between; gap: 20px; padding: 8px 0; }
 .example-order-summary dd { margin: 0; text-align: end; }
 .example-order-summary > div:last-child { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 16px; font-size: 17px; }
-.grow-section { margin: 0 7% 50px; background: #f0eee5; border: 1px solid #dddccd; border-radius: 32px; text-align: center; padding: 55px 6%; }
-.grow-intro { font-size: 15px; line-height: 1.9; max-width: 680px; margin: 0 auto 36px; color: var(--muted); }
-.grow-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; text-align: start; margin: 35px 0 25px; }
-.grow-benefits article { border-top: 1px solid #cccdbd; padding-top: 20px; }
+.grow-section { margin: 0 7% 32px; background: #f0eee5; border: 1px solid #dddccd; border-radius: 28px; text-align: center; padding: 32px 4%; }
+.grow-section > .eyebrow { margin-bottom: 8px; }
+.grow-section > h2,html[dir=rtl] .grow-section > h2 { font-size: clamp(30px,3.2vw,44px); line-height: 1.15; margin-bottom: 12px; }
+.grow-intro { font-size: 14px; line-height: 1.65; max-width: 680px; margin: 0 auto 12px; color: var(--muted); }
+.grow-owner-summary { max-width: 760px; margin: 0 auto 16px; font-size: 12px; line-height: 1.7; color: var(--muted); }
+.grow-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; text-align: start; margin: 16px 0; }
+.grow-benefits article { border-top: 1px solid #cccdbd; padding-top: 12px; }
 .grow-benefits article > span { font-size: 12px; color: #8f5037; }
-.grow-benefits h3 { font-size: 25px; margin: 16px 0 13px; }
-.grow-benefits p { font-size: 14px; line-height: 1.9; color: var(--muted); }
-.grow-pilot { max-width: 780px; margin: 32px auto 28px; padding-block: 26px 0; border-top: 1px solid #cccdbd; text-align: start; }
-.grow-pilot h3 { font-size: 28px; margin: 0 0 12px; }
+.grow-benefits h3 { font-size: 20px; margin: 8px 0; }
+.grow-benefits p { font-size: 13px; line-height: 1.65; margin: 0; color: var(--muted); }
+.grow-pilot { max-width: 780px; margin: 16px auto; border-top: 1px solid #cccdbd; text-align: start; }
+.grow-pilot > summary,html[dir=rtl] .grow-pilot > summary { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 10px 0; list-style: none; font-size: 15px; line-height: 1.5; font-weight: 500; cursor: pointer; }
+.grow-pilot > summary::-webkit-details-marker { display: none; }
+.grow-pilot > summary::marker { content: ''; }
+.grow-pilot > summary::after { content: '+'; position: static; flex: none; margin-inline-start: auto; font-size: 22px; line-height: 1; }
+.grow-pilot[open] > summary::after { content: '-'; }
+.grow-pilot > summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 6px; }
 .grow-pilot > p { font-size: 14px; line-height: 1.9; color: var(--muted); }
-.grow-pilot-responsibilities { margin: 20px 0; }
+.grow-pilot-responsibilities { margin: 12px 0; }
 .grow-pilot-responsibilities > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.8fr); gap: 18px; padding-block: 13px; border-bottom: 1px solid #dddccd; font-size: 13px; line-height: 1.85; }
 .grow-pilot-responsibilities dt { font-weight: 500; }
 .grow-pilot-responsibilities dd { margin: 0; color: var(--muted); }
@@ -294,10 +302,12 @@ html[dir=rtl] .map-caption { font-size: 24px; letter-spacing: -.02em; }
 .joining-dropdown > summary { list-style: none; cursor: pointer; max-width: 100%; white-space: normal; }
 .joining-dropdown > summary::-webkit-details-marker { display: none; }
 .joining-dropdown > summary::marker { content: ''; }
+.joining-dropdown > summary::after { content: none; }
 .joining-dropdown > summary .icon { transition: transform .15s ease; }
 .joining-dropdown[open] > summary .icon { transform: rotate(90deg); }
 .joining-dropdown > summary:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 .grow-section > .joining-dropdown { text-align: center; }
+.grow-section > .joining-dropdown > summary { padding: 12px 18px; }
 .contact-inline-panel { margin-top: 20px; border: 1px solid var(--line); border-radius: 24px; background: var(--paper); color: var(--green); text-align: start; }
 .contact-inline-panel .button { white-space: normal; }
 .contact-inline-panel .button > span { min-width: 0; }
@@ -340,8 +350,12 @@ html[dir=rtl] .map-caption { font-size: 24px; letter-spacing: -.02em; }
   .shop-grid .product-footer { flex-direction: row; align-items: center; }
   .producers-section { margin-inline: 4%; padding: 38px 7%; }
   .producer-card { padding: 25px; }
-  .grow-section { margin-inline: 4%; padding: 38px 7%; }
-  .grow-benefits { gap: 18px; }
+  .grow-section { margin-inline: 4%; padding: 26px 6%; }
+  .grow-benefits { gap: 12px; }
+  .grow-benefits article { padding-top: 10px; }
+  .grow-benefits article > span { display: none; }
+  .grow-benefits h3 { font-size: 18px; line-height: 1.5; margin: 0 0 6px; }
+  .grow-benefits p { font-size: 12px; line-height: 1.6; }
   .grow-pilot-responsibilities > div { grid-template-columns: 1fr; gap: 5px; }
   .order-product-preview { grid-template-columns: 80px minmax(0, 1fr); gap: 14px; }
   .order-product-preview img { height: 80px; }

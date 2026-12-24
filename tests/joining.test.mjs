@@ -91,3 +91,16 @@ test('Pilot copy assigns logistics and customer service to the SHORESH owner wit
   assert.match(hebrew.growPilotOperationsText, /לשרשרת הקירור ולשירות הלקוחות/);
   assert.match(hebrew.growPilotOperationsText, /אינם פעילים בדמו/);
 });
+
+test('Compact introduction keeps owner responsibilities visible and pilot details collapsed', async () => {
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /<p class="grow-owner-summary" data-i18n="growOwnerSummary">/);
+  assert.match(html, /<details class="grow-pilot">\s*<summary id="grow-pilot-title" data-i18n="growPilotTitle">/);
+  assert.doesNotMatch(html, /<details class="grow-pilot"[^>]*\bopen\b/);
+  for (const copy of [dynamicEnglish, hebrew]) {
+    assert.equal(typeof copy.growOwnerSummary, 'string');
+    assert.equal(typeof copy.growPilotTitle, 'string');
+  }
+  assert.match(hebrew.growOwnerSummary, /באחריות בעל המיזם/);
+  assert.match(dynamicEnglish.growOwnerSummary, /SHORESH owner will handle/);
+});
