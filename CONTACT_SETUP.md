@@ -28,7 +28,11 @@ Until configured, review validation and the email-app fallback only; do not clai
 
 For a local source preview, run `CF_PAGES_BRANCH=review-direct-email npm run dev` and open `http://localhost:5173/contact-review/`. The static source server disables the email API. For Pages runtime checks, build with the same branch variable and run `npx wrangler pages dev dist`; do not supply real sending credentials without approval.
 
+The owner-authorized preview acceptance test passed on 2026-12-24: a real store/producer inquiry passed Turnstile, returned HTTP 202 with `accepted: true`, and the owner confirmed receipt in the Inbox at `shoreshconnections@gmail.com`. The preview uses the owner-only Resend test sender and the `fetch_redirect_error` compatibility flag. Production remains unchanged; this does not establish production activation or commercial fulfillment. Rotate the chat-shared provider key before broader use.
+
 ### Service Configuration
+
+Provider calls deliberately use `redirect: "error"` to prevent credentials from following redirects. For a Workers compatibility date before `2026-12-22`, enable the `fetch_redirect_error` compatibility flag in the approved environment; otherwise provider requests fail before reaching Turnstile or Resend. Configure Preview first, and apply the same requirement to Production only after approval. A fresh deployment is required after changing compatibility settings.
 
 1. Create a Resend account and a send-capable API key. Prefer a key restricted to the verified sender domain. Verify a business sender/domain in Resend and use a bare address from it in `CONTACT_FROM_EMAIL`.
 2. For initial owner-only testing, `onboarding@resend.dev` is allowed **only if the Resend account is registered with `shoreshconnections@gmail.com`**, because the fixed recipient must be the account's registered owner. If that is not the account address, a verified business sender is required. The API validates syntax, not domain ownership or this provider restriction; Resend must accept the sender/recipient. Never change the recipient based on visitor input.

@@ -587,4 +587,6 @@ test('Setup documentation has required frontmatter and accurately names all bind
   assert.ok(doc.includes('not global enforcement'));
   assert.ok(doc.includes('onboarding@resend.dev'));
   assert.ok(doc.includes('provider might already have accepted'));
+  assert.ok(doc.includes('fetch_redirect_error'));
+  assert.ok(doc.includes('2026-12-22'));
 });
