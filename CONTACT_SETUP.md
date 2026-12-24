@@ -34,6 +34,8 @@ The owner-authorized preview acceptance test passed on 2026-12-24: a real store/
 
 The owner approved promoting the full fictional storefront and example checkout, together with direct joining-request emails, to `https://shoresh-israel.pages.dev/`. Configure Production independently with this exact origin, a production Turnstile widget restricted to `shoresh-israel.pages.dev`, private sending bindings and the `fetch_redirect_error` flag. Preview retains its existing origin and widget. The storefront remains a concept demo: no orders, payments, stock reservations or delivery bookings are created. The Resend onboarding sender supports owner-only testing; a verified business sender and key rotation remain required before broader use.
 
+Production acceptance passed on 2026-12-24: the main-site joining-request test passed its separate Turnstile widget and returned HTTP 202. The owner confirmed that the email arrived in the project Inbox as a new conversation with a distinct store-name/reference subject. The full demo remains noindex and omits the owner studio and dedicated review page. Preview settings remain separate and unchanged.
+
 ### Service Configuration
 
 Provider calls deliberately use `redirect: "error"` to prevent credentials from following redirects. For a Workers compatibility date before `2026-12-22`, enable the `fetch_redirect_error` compatibility flag in the approved environment; otherwise provider requests fail before reaching Turnstile or Resend. Configure Preview first, and apply the same requirement to Production only after approval. A fresh deployment is required after changing compatibility settings.

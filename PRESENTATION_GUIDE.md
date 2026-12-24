@@ -36,13 +36,13 @@ For a presentation, use fictional form details and do not send an email unless y
 - Product search, product-type and example-maker filters.
 - Product dialogs, quantities, a shared browser cart and date selection.
 - Friday-only mixed-cart behavior and a client-side example checkout summary.
-- Customer and farmer message dialogs, real email-draft preparation and copy fallback.
+- Customer and farmer message dialogs, direct website email on main, and email-draft/copy fallback.
 
 ## What Is Not Operational
 
 - No real order, payment, stock reservation, delivery booking or customer account.
 - No confirmed suppliers, food certifications, cold-chain commitments or actual commercial prices.
-- Real direct website email still needs the private Resend/Turnstile configuration and acceptance testing described in [CONTACT_SETUP.md](CONTACT_SETUP.md).
+- Email currently uses Resend's owner-only test sender. A verified business sender and private key rotation are required before broader use; see [CONTACT_SETUP.md](CONTACT_SETUP.md).
 - The public presentation omits the owner studio to prevent accidental writes to main. The existing studio is an owner-only prototype, not farm self-service. Do not claim producers already have their own login.
 
 ## Pilot Discussion
