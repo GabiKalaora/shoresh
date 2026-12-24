@@ -157,15 +157,17 @@ export async function onRequest({ request, env = {} }) {
       method: 'POST',
       body: new URLSearchParams({ secret: env.CONTACT_TURNSTILE_SECRET_KEY, response: input.token }),
     }, 5000);
-    if (debug) console.log(JSON.stringify({
+    const verification = {
       event: 'contact_verification', providerStatus: response.status, success: data?.success === true,
       actionMatches: data?.action === 'contact', hostnameMatches: data?.hostname === new URL(origin).hostname,
       errorCodes: Array.isArray(data?.['error-codes']) ? data['error-codes'].filter(code => ['missing-input-secret', 'invalid-input-secret', 'missing-input-response', 'invalid-input-response', 'bad-request', 'timeout-or-duplicate', 'internal-error'].includes(code)) : [],
-    }));
-    if (!response.ok || data?.success !== true || data.action !== 'contact' || data.hostname !== new URL(origin).hostname) return fail('verification_failed', 403);
+    };
+    if (debug) console.log(JSON.stringify(verification));
+    if (!response.ok || data?.success !== true || data.action !== 'contact' || data.hostname !== new URL(origin).hostname) return fail('verification_failed', 403,
+      debug ? { 'X-Contact-Verification': JSON.stringify(verification) } : {});
   } catch {
     if (debug) console.log(JSON.stringify({ event: 'contact_verification', providerRequestFailed: true }));
-    return fail('verification_failed', 403);
+    return fail('verification_failed', 403, debug ? { 'X-Contact-Verification': '{"event":"contact_verification","providerRequestFailed":true}' } : {});
   }
   const { contact, language } = input;
   const copy = language === 'he' ? hebrew : dynamicEnglish;

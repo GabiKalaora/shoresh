@@ -364,9 +364,11 @@ test('Approved preview diagnostics log only sanitized verification metadata', as
   const origin = 'https://approved-preview.pages.dev';
   const api = await setup(t, { origin, env: { CONTACT_PUBLIC_ORIGIN: origin, CONTACT_DEBUG: 'true' },
     verification: { success: false, 'error-codes': ['invalid-input-secret', ENV.CONTACT_TURNSTILE_SECRET_KEY, CONTACT.email] } });
-  await error(await api.send(), 403, 'verification_failed');
+  const response = await api.send();
+  await error(response, 403, 'verification_failed');
   assert.deepEqual(logs, [{ event: 'contact_verification', providerStatus: 200, success: false,
     actionMatches: false, hostnameMatches: false, errorCodes: ['invalid-input-secret'] }]);
+  assert.deepEqual(JSON.parse(response.headers.get('X-Contact-Verification')), logs[0]);
   assert.equal(api.calls.length, 1);
 });
 
@@ -374,7 +376,9 @@ test('Preview diagnostics never activate on the canonical production origin', as
   const logs = [];
   t.mock.method(console, 'log', value => logs.push(value));
   const api = await setup(t, { env: { CONTACT_DEBUG: 'true' }, verification: { success: false } });
-  await error(await api.send(), 403, 'verification_failed');
+  const response = await api.send();
+  await error(response, 403, 'verification_failed');
+  assert.equal(response.headers.get('X-Contact-Verification'), null);
   assert.deepEqual(logs, []);
 });
 
@@ -384,8 +388,10 @@ test('Preview transport diagnostics do not log private exception details', async
   const origin = 'https://approved-preview.pages.dev';
   const api = await setup(t, { origin, env: { CONTACT_PUBLIC_ORIGIN: origin, CONTACT_DEBUG: 'true' },
     fetch: async () => { throw new Error('private ' + ENV.CONTACT_TURNSTILE_SECRET_KEY); } });
-  await error(await api.send(), 403, 'verification_failed');
+  const response = await api.send();
+  await error(response, 403, 'verification_failed');
   assert.deepEqual(logs, [{ event: 'contact_verification', providerRequestFailed: true }]);
+  assert.deepEqual(JSON.parse(response.headers.get('X-Contact-Verification')), logs[0]);
 });
 
 test('Malformed Turnstile JSON and network errors fail verification only', async t => {
