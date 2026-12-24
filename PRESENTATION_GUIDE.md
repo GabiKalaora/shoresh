@@ -1,7 +1,7 @@
 ---
 doc_type: runbook
 title: SHORESH Farm Owner Presentation
-description: Short walkthrough of the fictional SHORESH concept demo, its working customer journey, honest limitations and proposed pilot discussion.
+description: Three-minute walkthrough of the SHORESH concept demo, review-branch joining form, honest pilot proposal and integration limitations.
 tags:
   - presentation
   - demo
@@ -16,19 +16,22 @@ tags:
 
 ## Positioning
 
-SHORESH is a concept for a shared local-food marketplace. This presentation shows how farmers and makers could be featured, how customers could combine products, and how a pilot could be discussed. It is not an operating shop, a supplier directory, or evidence of existing partnerships.
+SHORESH is a concept for a shared local-food marketplace. This presentation shows how shops, farms and producers could be featured, how customers could combine products, and how a pilot could be discussed. It is not an operating shop, a supplier directory, or evidence of existing partnerships.
 
 All eight maker profiles, product names, contents, prices and the sample delivery fee are fictional presentation examples. Photographs are licensed representative images, not supplier or product photographs. The SHORESH brand and intended Israel service region remain unchanged. Contact details are the owner's approved real project contacts. Specific maker locations are example areas, not business addresses.
 
+**Review scope:** This review branch adds the structured joining fields and proposed-pilot content. Main retains the prior approved demo and email connection until approval and merge. This UI-only commit needs the matching parent controller, model, API and sync changes before the new request can be shown, validated and sent completely. The existing email setup is unchanged.
+
 ## Three-Minute Walkthrough
 
-1. Show the homepage and its eight categories. Point out the concept-demo notice and the Friday Box.
-2. Open a category, filter its products, and open a product dialog. Explain the example maker label and how actual content would be agreed with the producer.
-3. Add products from two categories, including the Friday Box if useful. Open the cart, change quantities, and choose a city/date from the planning examples.
-4. Select **Review example order**. Show products, subtotal, date and the illustrative delivery fee. Explicitly say that this creates no order, collects no personal/payment details and charges nothing.
-5. Return to the homepage and show the farmer contact action. The dialog works with the owner's real email. When private sending is unconfigured, it prepares an email draft automatically; it does not show a fake sent confirmation.
+1. **0:00-0:20:** Show the homepage and its eight categories. Point out the concept-demo notice and the Friday Box.
+2. **0:20-0:50:** Open a category, filter its products, and open a product dialog. Explain the fictional maker label and that real content needs producer approval.
+3. **0:50-1:20:** Add products from two categories, including the Friday Box if useful. Open the cart, change quantities, and choose a planning-example city/date.
+4. **1:20-1:50:** Select **Review example order**. Show products, subtotal, date and the illustrative delivery fee. Say explicitly that this creates no order, collects no personal/payment details and charges nothing.
+5. **1:50-2:20:** Return to [the proposed pilot](index.html#grow-with-us). Show the three benefits and compact responsibilities list. Describe what SHORESH could offer, what the business would provide and which operational duties still need agreement. No commission, prices, coverage or service levels are committed.
+6. **2:20-3:00:** Select **Request to join SHORESH** (**הגשת בקשת הצטרפות לשורש**). In the integrated review, show required shop/farm/business name, location, at least one product category, contact person's name, email and short business description; phone is optional. Categories match the eight market entrances plus Other. Show the notice: a request is not approval, an account, an order or a payment. When website sending is unavailable, prepare an email draft instead; neither a draft nor an on-site acceptance proves inbox receipt.
 
-For a presentation, use fictional form details and do not send an email unless you intend to contact the owner. The approved concept demo is served on the main site; branch review previews remain separate.
+Use fictional form details and do not send an email unless you intend to contact the owner. Preview the new fields only after the parent integration; this standalone UI branch does not yet expose the full form through the old controller. [The review checklist](contact-review.html) describes checks for the integrated version. The approved prior demo remains on main until these changes are approved and merged.
 
 ## What Works
 
@@ -37,6 +40,7 @@ For a presentation, use fictional form details and do not send an email unless y
 - Product dialogs, quantities, a shared browser cart and date selection.
 - Friday-only mixed-cart behavior and a client-side example checkout summary.
 - Customer and farmer message dialogs, direct website email on main, and email-draft/copy fallback.
+- In this review: structured joining-form markup and bilingual pilot content. End-to-end joining behavior depends on the parent integration, not this UI-only commit.
 
 ## What Is Not Operational
 
@@ -47,6 +51,12 @@ For a presentation, use fictional form details and do not send an email unless y
 
 ## Pilot Discussion
 
-Ask the farm owner about product range, pack sizes, seasonal availability, photography, price structure and preferred update workflow. Discuss actual delivery/collection responsibilities, refrigeration where relevant, food details, cancellations and customer service before defining an offer. Agree a small pilot scope rather than promising national coverage or completed automation.
+This is a proposal for discussion, not an agreed offer. Choose a small product selection, trial period and review criteria together before expanding.
+
+- **SHORESH could provide:** product and business-story presentation, owner-edited shared catalog and introductory inquiry handling.
+- **The shop, farm or producer provides:** verified product details and prices, pack sizes, permitted photographs, seasonal availability and relevant food information.
+- **Publishing:** the SHORESH owner manages publication after producer agreement and content approval. There is no producer login or self-service publishing in this demo.
+- **To agree:** preparation, packing, delivery or collection, cold-chain handling, cancellations and customer service, including who owns each responsibility.
+- **Not committed:** commissions, commercial prices, delivery coverage, service levels, completed automation or approval to join. Receiving a joining request starts a conversation only.
 
 Replace the fictional profiles only after obtaining the producer's agreement and verified information. Preserve accurate photo/license credits; do not replace photographers' names with fictional maker identities.

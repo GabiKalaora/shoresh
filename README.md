@@ -1,8 +1,27 @@
+---
+doc_type: meta
+title: SHORESH Concept Demo
+description: Bilingual fictional marketplace demo with an isolated joining-form review, proposed pilot and unchanged main-site email setup.
+tags:
+  - shoresh
+  - demo
+  - joining-form
+  - pilot
+---
+
 # שורש / SHORESH
 
 The main site is the approved **farm-owner concept presentation**, with fictional maker profiles, product names and demo prices. Start with [PRESENTATION_GUIDE.md](PRESENTATION_GUIDE.md). It demonstrates shopping and an example checkout, but creates no order or payment. The owner studio is omitted from both main and presentation previews.
 
 Customer and farm-owner contact use the public email in **config.js**. Contact actions open a small message dialog. Main uses direct website sending through the private contact API when Resend and Turnstile are configured, with an email-draft fallback when unavailable. No signup or contact database is added. See [CONTACT_SETUP.md](CONTACT_SETUP.md) for activation and [CONTACT_REVIEW.md](CONTACT_REVIEW.md) for the earlier delivery examples.
+
+## Joining Form Review
+
+This isolated review branch adds **Request to join SHORESH** (**הגשת בקשת הצטרפות לשורש**) for shops, farms and producers. Required fields are business name, location, at least one product category, contact person's name, email and a short business description; phone is optional. Product choices use the eight featured market categories plus Other. A request is not automatic approval, account creation, an order or a payment.
+
+The homepage keeps its three benefits and adds a compact small-pilot proposal: what SHORESH could offer, verified products/prices/photos/availability from the business, and owner-managed publishing after producer approval. Preparation, delivery/collection, cold chain and customer service remain to agree. There are no agreed commissions, prices, coverage or service-level commitments.
+
+**Main remains on the prior approved version until approval and merge.** This UI/content-only commit needs the parent controller, model, API and sync changes before the new joining form works end to end. Existing contact/email configuration, catalog, images and demo checkout are unchanged. See the walkthrough in [English](PRESENTATION_GUIDE.md) or [Hebrew](PRESENTATION_GUIDE_HE.md), [pilot markup](index.html#grow-with-us) and [review checklist](contact-review.html). The built `/contact-review/` page is included only in branch preview builds.
 
 Public storefront: **https://shoresh-israel.pages.dev/**. The owner studio is not deployed in presentation mode. Cloudflare Pages is connected to GabiKalaora/shoresh and automatically builds the main branch. Legacy GitHub Pages links redirect to this branded address; localhost previews remain local.
 
