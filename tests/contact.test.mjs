@@ -12,7 +12,7 @@ test('Public contact email creates a direct email link', async () => {
   assert.ok(html.includes('<span id="contact-dialog-recipient" dir="ltr">' + storeConfig.contactEmail + '</span>'));
   assert.ok(html.includes('id="contact-open-email" class="button button-green" href="' + emailLink(storeConfig.contactEmail) + '"'));
   const recipients = [...html.matchAll(/href="mailto:([^"?]+)/g)].map(match => match[1]);
-  assert.equal(recipients.length, 6);
+  assert.equal(recipients.length, 4);
   assert.ok(recipients.every(recipient => recipient === storeConfig.contactEmail));
 });
 
@@ -87,10 +87,13 @@ test('Contact messages normalize fields and preserve message line breaks', () =>
   assert.equal(message.message, 'First line\nSecond line');
 });
 
-test('Producer messages accept an optional business without forcing extra fields', () => {
-  const input = { audience: 'producer', name: 'Test Maker', email: 'maker@example.invalid', message: 'A fictional partnership question.' };
-  assert.equal(normalizeContactMessage(input).business, '');
-  assert.equal(normalizeContactMessage({ ...input, business: ' Test Farm ' }).business, 'Test Farm');
+test('Joining requests require business details while phone stays optional', () => {
+  const input = { audience: 'producer', name: 'Test Maker', email: 'maker@example.invalid', message: 'A fictional business description.',
+    business: ' Test Farm ', location: ' Test Town ', productTypes: ['produce'] };
+  assert.equal(normalizeContactMessage(input).business, 'Test Farm');
+  assert.equal(normalizeContactMessage(input).location, 'Test Town');
+  assert.equal(normalizeContactMessage(input).phone, '');
+  assert.throws(() => normalizeContactMessage({ ...input, business: '' }), error => error.field === 'business');
 });
 
 test('Valid reply-address punctuation is accepted and safely encoded', () => {

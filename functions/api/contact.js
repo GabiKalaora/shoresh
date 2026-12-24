@@ -1,4 +1,4 @@
-import { emailLink, normalizeContactMessage } from '../../contact-model.js';
+import { emailLink, normalizeContactMessage, contactEmailText } from '../../contact-model.js';
 import { storeConfig } from '../../config.js';
 import { dynamicEnglish, hebrew } from '../../translations.js';
 
@@ -185,7 +185,7 @@ export async function onRequest({ request, env = {} }) {
     to: [storeConfig.contactEmail],
     reply_to: contact.email,
     subject: joining ? `${copy.contactJoiningSubject} | ${contact.business || contact.name} | #${idempotencyKey.slice(-20).toUpperCase()}` : copy.contactCustomerSubject,
-    text: `Name: ${contact.name}\nEmail: ${contact.email}\nBusiness: ${contact.business}\n\nMessage:\n${contact.message}`,
+    text: contactEmailText(contact, language),
   };
   try {
     const { response, data } = await providerRequest('https://api.resend.com/emails', {

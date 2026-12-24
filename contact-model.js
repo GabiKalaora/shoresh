@@ -1,3 +1,9 @@
+import { categories } from './market.js';
+import { dynamicEnglish, hebrew } from './translations.js';
+
+export const joiningProductTypes = [...categories.filter(category => category.featured).map(({ id, en, he }) => ({ id, en, he })),
+  { id: 'other', en: 'Other', he: 'אחר' }];
+
 export function phoneLink(value) {
   if (typeof value !== 'string' || /[\u0000-\u001f\u007f]/.test(value) || !/^\+[0-9 ()-]+$/.test(value)) return null;
   const number = value.replace(/[ ()-]/g, '');
@@ -27,12 +33,38 @@ export function normalizeContactMessage(input) {
     if (required && !normalized) fail(field);
     return normalized;
   };
+  const joining = input.audience === 'producer';
+  const business = joining ? text('business', 120, true) : '';
   const name = text('name', 80, true);
   const email = text('email', 254, true);
   if (!emailLink(email)) fail('email');
+  let details = {};
+  if (joining) {
+    const location = text('location', 120, true);
+    const selected = input.productTypes;
+    if (!Array.isArray(selected) || !selected.length || selected.length > joiningProductTypes.length ||
+        new Set(selected).size !== selected.length || selected.some(id => !joiningProductTypes.some(type => type.id === id))) fail('productTypes');
+    const phone = text('phone', 32);
+    if (phone && (!/^\+?[0-9 ()-]+$/.test(phone) || !/^\d{7,15}$/.test(phone.replace(/\D/g, '')))) fail('phone');
+    details = { location, productTypes: joiningProductTypes.filter(type => selected.includes(type.id)).map(type => type.id), phone };
+  }
   return {
-    audience: input.audience, name, email,
-    business: input.audience === 'producer' ? text('business', 120) : '',
+    audience: input.audience, name, email, business,
     message: text('message', 2000, true, true),
+    ...details,
   };
+}
+
+export function contactEmailText(contact, language) {
+  if (contact.audience !== 'producer') return `Name: ${contact.name}\nEmail: ${contact.email}\nBusiness: ${contact.business}\n\nMessage:\n${contact.message}`;
+  const copy = language === 'he' ? hebrew : dynamicEnglish;
+  return [
+    `${copy.contactJoiningBusinessLabel}: ${contact.business}`,
+    `${copy.contactLocationLabel}: ${contact.location}`,
+    `${copy.contactProductTypesLabel}: ${contact.productTypes.map(id => joiningProductTypes.find(type => type.id === id)[language]).join(', ')}`,
+    `${copy.contactPersonLabel}: ${contact.name}`,
+    `${copy.contactReplyEmail}: ${contact.email}`,
+    ...(contact.phone ? [`${copy.contactApplicantPhoneLabel}: ${contact.phone}`] : []),
+    '', `${copy.contactBusinessDescriptionLabel}:`, contact.message, '', copy.contactJoiningNotice,
+  ].join('\n');
 }

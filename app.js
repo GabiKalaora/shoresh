@@ -157,7 +157,7 @@ function renderLanguage() {
   document.querySelectorAll('[data-product-aria]').forEach(el=>{const product=byId.get(el.dataset.productAria);if(product)el.setAttribute('aria-label',product.title[language]);});
   document.querySelectorAll('[data-price]').forEach(el=>{el.textContent=money(byId.get(el.dataset.price)?.price);});
   document.querySelectorAll('[data-add-to-cart]').forEach(el=>{const product=byId.get(el.dataset.addToCart);el.disabled=!product;if(product)el.setAttribute('aria-label',t('addNamedProduct',{name:product.title[language]}));});
-  document.querySelectorAll('[data-contact]').forEach(link=>{
+  document.querySelectorAll('a[data-contact]').forEach(link=>{
     const href=emailLink(storeConfig.contactEmail,t(link.dataset.contact==='producer'?'contactProducerSubject':'contactCustomerSubject'));
     link.hidden=!href;if(href)link.href=href;
   });

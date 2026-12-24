@@ -1,8 +1,27 @@
+---
+doc_type: meta
+title: SHORESH Concept Demo
+description: Bilingual fictional marketplace demo with an approved inline joining form, proposed pilot and unchanged main-site email setup.
+tags:
+  - shoresh
+  - demo
+  - joining-form
+  - pilot
+---
+
 # שורש / SHORESH
 
 The main site is the approved **farm-owner concept presentation**, with fictional maker profiles, product names and demo prices. Start with [PRESENTATION_GUIDE.md](PRESENTATION_GUIDE.md). It demonstrates shopping and an example checkout, but creates no order or payment. The owner studio is omitted from both main and presentation previews.
 
-Customer and farm-owner contact use the public email in **config.js**. Contact actions open a small message dialog. Main uses direct website sending through the private contact API when Resend and Turnstile are configured, with an email-draft fallback when unavailable. No signup or contact database is added. See [CONTACT_SETUP.md](CONTACT_SETUP.md) for activation and [CONTACT_REVIEW.md](CONTACT_REVIEW.md) for the earlier delivery examples.
+Customer and farm-owner contact use the public email in **config.js**. Customer inquiries open a message dialog; joining requests expand in place on the main site. Main uses direct website sending through the private contact API when Resend and Turnstile are configured, with an email-draft fallback when unavailable. No signup or contact database is added. See [CONTACT_SETUP.md](CONTACT_SETUP.md) for activation and [CONTACT_REVIEW.md](CONTACT_REVIEW.md) for the earlier delivery examples.
+
+## Joining Requests
+
+The approved main site includes an expandable **Request to join SHORESH** (**הגשת בקשת הצטרפות לשורש**) form for shops, farms and producers, opening and closing where the action is selected without a modal overlay. Required fields are business name, location, at least one product category, contact person's name, email and a short business description; phone is optional. Product choices use the eight featured market categories plus Other. A request is not automatic approval, account creation, an order or a payment.
+
+The homepage shows three brief benefits and a visible owner-responsibility summary. Detailed pilot information is collapsed under **Pilot details and responsibilities**, separate from the joining-form dropdown. The SHORESH owner will be responsible for delivery and collection, cold-chain handling and customer service. Preparation, packing and operating details remain to agree; operational services are not active in this demo. There are no agreed commissions, prices, coverage or service-level commitments.
+
+The owner approved promotion of the structured form, inline opening and compact pilot section to main on 2026-12-24. Shared validation, structured email formatting, API and generated pages are integrated. The existing email connection and keys are unchanged. Catalog, images and demo checkout are unchanged. See the walkthrough in [English](PRESENTATION_GUIDE.md) or [Hebrew](PRESENTATION_GUIDE_HE.md), [pilot markup](index.html#grow-with-us) and [review checklist](contact-review.html). The built `/contact-review/` page is included only in branch preview builds.
 
 Public storefront: **https://shoresh-israel.pages.dev/**. The owner studio is not deployed in presentation mode. Cloudflare Pages is connected to GabiKalaora/shoresh and automatically builds the main branch. Legacy GitHub Pages links redirect to this branded address; localhost previews remain local.
 

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { storeConfig } from '../config.js';
 import { dynamicEnglish, hebrew } from '../translations.js';
+import { contactEmailText, normalizeContactMessage } from '../contact-model.js';
 
 const ORIGIN = storeConfig.publicOrigin;
 const VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
@@ -20,6 +21,7 @@ const CONTACT = {
   audience: 'customer', name: 'Example Visitor', email: 'visitor@example.invalid',
   message: 'A fictional delivery question.', language: 'en', website: '', turnstileToken: 'fake-fresh-token',
 };
+const JOINING = { ...CONTACT, audience: 'producer', business: 'Example Store', location: 'Example Town', productTypes: ['produce'] };
 let instance = 0;
 
 async function setup(t, options = {}) {
@@ -287,12 +289,12 @@ test('Required fields cannot be omitted', async t => {
   assert.equal(api.calls.length, 0);
 });
 
-test('Shared model exact limits and optional producer business are accepted', async t => {
+test('Shared model exact limits and optional joining phone are accepted', async t => {
   const api = await setup(t);
   const email = `${'a'.repeat(64)}@${'b'.repeat(63)}.${'c'.repeat(63)}.${'d'.repeat(61)}`;
   assert.equal(email.length, 254);
-  await accepted(await api.send({ ...CONTACT, audience: 'producer', name: 'n'.repeat(80), email, business: 'b'.repeat(120), message: 'm'.repeat(2000) }));
-  await accepted(await api.send({ ...CONTACT, audience: 'producer' }));
+  await accepted(await api.send({ ...JOINING, name: 'n'.repeat(80), email, business: 'b'.repeat(120), location: 'l'.repeat(120), message: 'm'.repeat(2000) }));
+  await accepted(await api.send(JOINING));
 });
 
 for (const audience of ['customer', 'producer']) {
@@ -301,7 +303,8 @@ for (const audience of ['customer', 'producer']) {
       const api = await setup(t);
       const input = {
         ...CONTACT, audience, language, name: ' Example Visitor ', email: " o'connor+tag@example.invalid ",
-        business: ' Example Farm ', message: ' First line\r\n<script>alert(1)</script>\tlast line ',
+        business: ' Example Farm ', location: ' Example Town ', productTypes: ['cheese', 'produce'], phone: '053-829-8810',
+        message: ' First line\r\n<script>alert(1)</script>\tlast line ',
         to: 'attacker@example.invalid', from: 'spoof@example.invalid', reply_to: 'spoof@example.invalid',
         subject: 'Injected\r\nBcc:attacker@example.invalid', bcc: 'attacker@example.invalid', html: '<h1>Injected</h1>',
       };
@@ -318,7 +321,8 @@ for (const audience of ['customer', 'producer']) {
       assert.deepEqual(JSON.parse(resend.init.body), {
         from: `SHORESH <${ENV.CONTACT_FROM_EMAIL}>`, to: [storeConfig.contactEmail], reply_to: "o'connor+tag@example.invalid",
         subject: audience === 'producer' ? `${copy.contactJoiningSubject} | Example Farm | #${key.slice(-20).toUpperCase()}` : copy.contactCustomerSubject,
-        text: `Name: Example Visitor\nEmail: o'connor+tag@example.invalid\nBusiness: ${audience === 'producer' ? 'Example Farm' : ''}\n\nMessage:\nFirst line\n<script>alert(1)</script>\tlast line`,
+        text: audience === 'producer' ? contactEmailText(normalizeContactMessage(input), language) :
+          `Name: Example Visitor\nEmail: o'connor+tag@example.invalid\nBusiness: \n\nMessage:\nFirst line\n<script>alert(1)</script>\tlast line`,
       });
       assert.equal(resend.init.headers.Authorization, `Bearer ${ENV.RESEND_API_KEY}`);
       assert.equal(resend.init.headers['Content-Type'], 'application/json');
@@ -493,7 +497,7 @@ for (const language of ['he', 'en']) {
   test(`Different store owners and requests have distinct joining subjects: ${language}`, async t => {
     t.mock.method(Date, 'now', () => Date.parse('2026-12-24T12:00:00Z'));
     const api = await setup(t);
-    const input = { ...CONTACT, audience: 'producer', language, business: 'Example Store' };
+    const input = { ...JOINING, language };
     await accepted(await api.send({ ...input, email: 'first@example.invalid' }));
     await accepted(await api.send({ ...input, email: 'second@example.invalid' }));
     await accepted(await api.send({ ...input, email: 'first@example.invalid', message: 'A different joining request.' }));
@@ -511,27 +515,35 @@ for (const language of ['he', 'en']) {
 test('Joining retries preserve the complete provider payload and use a new key namespace', async t => {
   t.mock.method(Date, 'now', () => Date.parse('2026-12-24T12:00:00Z'));
   const api = await setup(t);
-  await accepted(await api.send({ ...CONTACT, audience: 'producer', name: ' Example Visitor ', business: ' Example Store ', message: ' First\r\nSecond ' }));
-  await accepted(await api.send({ ...CONTACT, audience: 'producer', business: 'Example Store', message: 'First\nSecond', turnstileToken: 'another-fresh-fake-token' }));
+  await accepted(await api.send({ ...JOINING, name: ' Example Visitor ', business: ' Example Store ', message: ' First\r\nSecond ', productTypes: ['cheese', 'produce'] }));
+  await accepted(await api.send({ ...JOINING, message: 'First\nSecond', productTypes: ['produce', 'cheese'], turnstileToken: 'another-fresh-fake-token' }));
   const deliveries = api.calls.filter(call => call.url === RESEND_URL);
   assert.equal(deliveries[0].init.body, deliveries[1].init.body);
   assert.equal(deliveries[0].init.headers['Idempotency-Key'], deliveries[1].init.headers['Idempotency-Key']);
   assert.match(deliveries[0].init.headers['Idempotency-Key'], /^contact-join\/[0-9a-f]{64}$/);
 });
 
-test('Joining subjects use the contact name when the optional store name is absent', async t => {
+test('Joining requests without a business name fail before any provider calls', async t => {
   const api = await setup(t);
-  await accepted(await api.send({ ...CONTACT, audience: 'producer', name: 'Example Owner', business: '', language: 'he' }));
-  const subject = JSON.parse(api.calls[1].init.body).subject;
-  assert.ok(subject.startsWith(hebrew.contactJoiningSubject + ' | Example Owner | #'));
-  assert.match(subject, /#[A-F0-9]{20}$/);
+  await error(await api.send({ ...JOINING, business: '', language: 'he' }), 400, 'invalid_contact');
+  assert.equal(api.calls.length, 0);
 });
+
+for (const [field, value] of [['location', ''], ['location', 'x'.repeat(121)], ['location', 'Town\nHeader'],
+  ['productTypes', []], ['productTypes', 'produce'], ['productTypes', ['unknown']], ['productTypes', ['produce', 'produce']],
+  ['phone', 'call-me'], ['phone', '053\n8298810'], ['message', ' ']]) {
+  test(`Invalid structured joining field is rejected before providers: ${field} ${JSON.stringify(value)}`, async t => {
+    const api = await setup(t);
+    await error(await api.send({ ...JOINING, [field]: value }), 400, 'invalid_contact');
+    assert.equal(api.calls.length, 0);
+  });
+}
 
 test('Message, audience, language, and UTC date distinguish delivery keys', async t => {
   let now = Date.parse('2026-12-22T23:59:59Z');
   t.mock.method(Date, 'now', () => now);
   const api = await setup(t);
-  for (const input of [CONTACT, { ...CONTACT, message: 'Different' }, { ...CONTACT, audience: 'producer' }, { ...CONTACT, language: 'he' }]) {
+  for (const input of [CONTACT, { ...CONTACT, message: 'Different' }, JOINING, { ...CONTACT, language: 'he' }]) {
     await accepted(await api.send(input));
   }
   now = Date.parse('2026-12-23T00:00:00Z');
