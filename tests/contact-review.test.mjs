@@ -8,6 +8,7 @@ test('Contact review reuses the real dialogs and contact options without indexin
   const source = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const main = await readFile(new URL('../contact-review.html', import.meta.url), 'utf8');
   const html = renderContactReview(source, main);
+  assert.ok(html.includes('data-i18n="contactReviewScope">' + hebrew.contactReviewScope + '</p>'));
   assert.equal((html.match(/<main\b/g) || []).length, 1);
   assert.equal((html.match(/id="contact-dialog"/g) || []).length, 1);
   assert.equal((html.match(/id="contact-message-form"/g) || []).length, 1);

@@ -1,5 +1,5 @@
 import { storeConfig } from './config.js';
-import { emailLink, normalizeContactMessage } from './contact-model.js';
+import { emailLink, normalizeContactMessage, contactEmailText, joiningProductTypes } from './contact-model.js';
 
 export function initContactDialog({ t }) {
   const $ = id => document.getElementById(id);
@@ -69,23 +69,29 @@ export function initContactDialog({ t }) {
     $('contact-dialog-title').textContent = t(producer ? 'contactDialogProducerTitle' : 'contactDialogCustomerTitle');
     $('contact-dialog-description').textContent = t(producer ? 'contactDialogProducerText' : 'contactDialogCustomerText');
     $('contact-dialog-recipient').textContent = storeConfig.contactEmail;
-    $('contact-business-field').hidden = !producer;
-    $('contact-business').disabled = !producer || busy;
+    dialog.querySelectorAll('[data-producer-field]').forEach(field => { field.hidden = !producer; });
+    form.querySelector('[for="contact-name"]').textContent = t(producer ? 'contactPersonLabel' : 'contactNameLabel');
+    form.querySelector('[for="contact-message"]').textContent = t(producer ? 'contactBusinessDescriptionLabel' : 'contactMessageLabel');
+    $('contact-message').placeholder = t(producer ? 'contactBusinessDescriptionPlaceholder' : 'contactMessagePlaceholder');
+    dialog.querySelectorAll('[data-join-product-type]').forEach(label => {
+      const type = joiningProductTypes.find(type => type.id === label.dataset.joinProductType);
+      if (type) label.textContent = type[document.documentElement.lang];
+    });
     form.querySelector('.contact-delivery').hidden = direct;
     $('contact-security').hidden = delivery !== 'direct' || !capability?.enabled;
     $('contact-use-email').hidden = delivery !== 'direct';
     $('contact-use-email').disabled = busy;
     $('contact-delivery-note').textContent = t(delivery === 'direct' ? sendError || directStatus : delivery === 'demo' ? 'contactDemoNotice' : 'contactDraftNotice');
-    $('contact-primary-label').textContent = t(busy ? delivery === 'direct' ? 'contactSending' : 'contactWorking' : delivery === 'direct' ? sendError ? 'contactRetrySending' : 'contactSendMessage' : delivery === 'demo' ? 'contactPreviewSend' : 'contactPrepareDraft');
+    $('contact-primary-label').textContent = t(busy ? delivery === 'direct' ? 'contactSending' : 'contactWorking' : delivery === 'direct' ? sendError ? 'contactRetrySending' : producer ? 'contactProducerAction' : 'contactSendMessage' : delivery === 'demo' ? 'contactPreviewSend' : 'contactPrepareDraft');
     $('contact-primary').disabled = busy || !emailLink(storeConfig.contactEmail) || (delivery === 'direct' && (!capability?.enabled || !token));
     $('contact-message-count').textContent = t('contactMessageCount', { count: $('contact-message').value.length });
     form.hidden = state === 'draft' || state === 'demo' || state === 'sent';
     form.setAttribute('aria-busy', String(busy));
-    form.querySelectorAll('input,textarea').forEach(input => { input.disabled = busy || (input.id === 'contact-business' && !producer); });
+    form.querySelectorAll('input,textarea').forEach(input => { input.disabled = busy || (!producer && Boolean(input.closest('[data-producer-field]'))); });
     form.querySelectorAll('[name="contact-delivery"]').forEach(input => { input.checked = input.value === delivery; });
     $('contact-result').hidden = state !== 'draft' && state !== 'demo' && state !== 'sent';
-    $('contact-result-title').textContent = t(state === 'sent' ? 'contactAcceptedTitle' : state === 'demo' ? 'contactDemoResultTitle' : 'contactDraftResultTitle');
-    $('contact-result-text').textContent = t(state === 'sent' ? 'contactAcceptedText' : state === 'demo' ? 'contactDemoResultText' : 'contactDraftResultText');
+    $('contact-result-title').textContent = t(state === 'sent' ? producer ? 'contactJoiningAcceptedTitle' : 'contactAcceptedTitle' : state === 'demo' ? 'contactDemoResultTitle' : 'contactDraftResultTitle');
+    $('contact-result-text').textContent = t(state === 'sent' ? producer ? 'contactJoiningAcceptedText' : 'contactAcceptedText' : state === 'demo' ? 'contactDemoResultText' : 'contactDraftResultText');
     $('contact-edit-message').textContent = t(state === 'sent' ? 'contactAnotherMessage' : 'contactEditMessage');
     $('contact-open-email').hidden = state !== 'draft';
     $('contact-copy-message').hidden = state !== 'draft';
@@ -107,7 +113,10 @@ export function initContactDialog({ t }) {
     sendError = '';
     if (direct) delivery = 'direct';
     const nextAudience = trigger.dataset.contact === 'producer' ? 'producer' : 'customer';
-    if (nextAudience !== audience) { $('contact-message').value = ''; $('contact-business').value = ''; }
+    if (nextAudience !== audience) {
+      for (const id of ['contact-message', 'contact-business', 'contact-location', 'contact-phone']) $(id).value = '';
+      form.querySelectorAll('[name="productTypes"]').forEach(input => { input.checked = false; });
+    }
     audience = nextAudience;
     opener = trigger;
     state = 'editing';
@@ -118,7 +127,7 @@ export function initContactDialog({ t }) {
     render();
     dialog.showModal();
     document.body.classList.add('dialog-open');
-    (innerWidth <= 600 ? $('contact-dialog-title') : $('contact-name')).focus({ preventScroll: true });
+    (innerWidth <= 600 ? $('contact-dialog-title') : $(audience === 'producer' ? 'contact-business' : 'contact-name')).focus({ preventScroll: true });
     if (delivery === 'direct') prepareDirect(currentSession);
   }
 
@@ -134,6 +143,7 @@ export function initContactDialog({ t }) {
   });
   form.addEventListener('change', event => {
     if (!direct && event.target.name === 'contact-delivery') { delivery = event.target.value === 'demo' ? 'demo' : 'draft'; clearError(); render(); }
+    if (event.target.name === 'productTypes') { clearError(); sendError = ''; render(); }
   });
   form.addEventListener('input', event => { if (event.target.name !== 'contact-delivery') { clearError(); sendError = ''; render(); } });
   form.addEventListener('submit', async event => {
@@ -143,19 +153,23 @@ export function initContactDialog({ t }) {
     clearError();
     let message;
     try {
-      message = normalizeContactMessage({ audience, name: $('contact-name').value, email: $('contact-email').value, business: $('contact-business').value, message: $('contact-message').value });
+      message = normalizeContactMessage({ audience, name: $('contact-name').value, email: $('contact-email').value, business: $('contact-business').value,
+        location: $('contact-location').value, phone: $('contact-phone').value,
+        productTypes: [...form.querySelectorAll('[name="productTypes"]:checked')].map(input => input.value), message: $('contact-message').value });
     } catch (error) {
       errorField = error.field || 'message';
       render();
-      $('contact-' + errorField).setAttribute('aria-invalid', 'true');
-      $('contact-' + errorField).focus();
+      const field = errorField === 'productTypes' ? $('contact-product-types-field') : $('contact-' + errorField);
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
       return;
     }
     const version = ++generation;
     if (delivery === 'draft') {
-      draftBody = [t('contactNameLabel') + ': ' + message.name, t('contactReplyEmail') + ': ' + message.email,
-        ...(message.business ? [t('contactBusinessLabel') + ': ' + message.business] : []), '', message.message].join('\n');
-      const href = emailLink(storeConfig.contactEmail, t(audience === 'producer' ? 'contactProducerSubject' : 'contactCustomerSubject'), draftBody);
+      draftBody = audience === 'producer' ? contactEmailText(message, document.documentElement.lang) :
+        [t('contactNameLabel') + ': ' + message.name, t('contactReplyEmail') + ': ' + message.email, '', message.message].join('\n');
+      const subject = audience === 'producer' ? t('contactJoiningSubject') + ' | ' + message.business : t('contactCustomerSubject');
+      const href = emailLink(storeConfig.contactEmail, subject, draftBody);
       if (!href) { errorField = 'email'; render(); return; }
       $('contact-open-email').href = href;
       state = 'draft';

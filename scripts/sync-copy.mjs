@@ -4,7 +4,7 @@ import { hebrew } from '../translations.js';
 import { storeConfig } from '../config.js';
 import { writeCatalogPages } from './render-catalog.mjs';
 import { writeStorefrontPages } from './render-storefront-pages.mjs';
-import { emailLink, phoneLink } from '../contact-model.js';
+import { emailLink, phoneLink, joiningProductTypes } from '../contact-model.js';
 
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -34,6 +34,10 @@ export async function syncFallbackCopy() {
     + storeConfig.deliveryCities.map(city => '<option value="' + escape(city.id) + '">' + escape(city.he) + '</option>').join('');
   html = html.replace(/(<select id="delivery-city"[^>]*>)[\s\S]*?(<\/select>)/,
     (match, start, end) => start + options + end);
+  const joiningOptions = joiningProductTypes.map(type => '<label><input type="checkbox" name="productTypes" value="' + escape(type.id)
+    + '" aria-describedby="contact-product-types-hint contact-field-error"><span data-join-product-type="' + escape(type.id) + '">' + escape(type.he) + '</span></label>').join('');
+  html = html.replace(/(<div id="contact-product-type-options"[^>]*>)[\s\S]*?(<\/div>)/,
+    (match, start, end) => start + joiningOptions + end);
   html = html.replace(/(<a\b[^>]*\b(?:data-contact(?:="(?:customer|producer)"|-address)|id="contact-open-email")(?=[\s>])[^>]*>)([\s\S]*?)(<\/a>)/g,
     (match, start, content, end) => {
       const audience = start.match(/\bdata-contact="(customer|producer)"/)?.[1];

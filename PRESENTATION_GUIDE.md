@@ -20,7 +20,7 @@ SHORESH is a concept for a shared local-food marketplace. This presentation show
 
 All eight maker profiles, product names, contents, prices and the sample delivery fee are fictional presentation examples. Photographs are licensed representative images, not supplier or product photographs. The SHORESH brand and intended Israel service region remain unchanged. Contact details are the owner's approved real project contacts. Specific maker locations are example areas, not business addresses.
 
-**Review scope:** This review branch adds the structured joining fields and proposed-pilot content. Main retains the prior approved demo and email connection until approval and merge. This UI-only commit needs the matching parent controller, model, API and sync changes before the new request can be shown, validated and sent completely. The existing email setup is unchanged.
+**Review scope:** This review branch integrates the structured joining fields, shared validation/email formatting and proposed-pilot content. Main retains the prior approved demo and email connection until approval and merge. The existing email setup and keys are unchanged. Review the form at https://review-direct-email.shoresh-israel.pages.dev/; submit only when you intend to contact the owner.
 
 ## Three-Minute Walkthrough
 
@@ -31,7 +31,7 @@ All eight maker profiles, product names, contents, prices and the sample deliver
 5. **1:50-2:20:** Return to [the proposed pilot](index.html#grow-with-us). Show the three benefits and compact responsibilities list. Describe what SHORESH could offer, what the business would provide and which operational duties still need agreement. No commission, prices, coverage or service levels are committed.
 6. **2:20-3:00:** Select **Request to join SHORESH** (**הגשת בקשת הצטרפות לשורש**). In the integrated review, show required shop/farm/business name, location, at least one product category, contact person's name, email and short business description; phone is optional. Categories match the eight market entrances plus Other. Show the notice: a request is not approval, an account, an order or a payment. When website sending is unavailable, prepare an email draft instead; neither a draft nor an on-site acceptance proves inbox receipt.
 
-Use fictional form details and do not send an email unless you intend to contact the owner. Preview the new fields only after the parent integration; this standalone UI branch does not yet expose the full form through the old controller. [The review checklist](contact-review.html) describes checks for the integrated version. The approved prior demo remains on main until these changes are approved and merged.
+Use fictional form details and do not send an email unless you intend to contact the owner. The form validates the joining details and forwards a clearly structured email with the existing distinct request subject; draft fallback includes the same details. [The review checklist](contact-review.html) describes the checks. The approved prior demo remains on main until these changes are approved and merged.
 
 ## What Works
 
@@ -40,7 +40,7 @@ Use fictional form details and do not send an email unless you intend to contact
 - Product dialogs, quantities, a shared browser cart and date selection.
 - Friday-only mixed-cart behavior and a client-side example checkout summary.
 - Customer and farmer message dialogs, direct website email on main, and email-draft/copy fallback.
-- In this review: structured joining-form markup and bilingual pilot content. End-to-end joining behavior depends on the parent integration, not this UI-only commit.
+- In this review: required joining details, optional phone, product-category selection, structured email/draft formatting and bilingual pilot content. Customer inquiries retain their existing fields and behavior.
 
 ## What Is Not Operational
 

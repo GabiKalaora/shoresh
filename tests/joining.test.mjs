@@ -1,0 +1,70 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { normalizeContactMessage, contactEmailText, joiningProductTypes } from '../contact-model.js';
+import { dynamicEnglish, hebrew } from '../translations.js';
+
+const input = { audience: 'producer', business: ' Example Store ', location: ' Example Town ',
+  productTypes: ['produce', 'cheese'], name: ' Example Owner ', email: ' owner@example.invalid ',
+  message: ' A short business description.\r\nSeasonal products. ' };
+
+test('Joining requests normalize required details and canonical product choices', () => {
+  assert.deepEqual(normalizeContactMessage(input), { audience: 'producer', business: 'Example Store', location: 'Example Town',
+    productTypes: ['cheese', 'produce'], name: 'Example Owner', email: 'owner@example.invalid', phone: '',
+    message: 'A short business description.\nSeasonal products.' });
+  assert.deepEqual(normalizeContactMessage(input), normalizeContactMessage({ ...input, productTypes: ['cheese', 'produce'] }));
+  assert.equal(joiningProductTypes.length, 9);
+  assert.equal(new Set(joiningProductTypes.map(type => type.id)).size, 9);
+  assert.ok(joiningProductTypes.some(type => type.id === 'other'));
+});
+
+test('Optional applicant phones accept local and international formatting', () => {
+  for (const phone of ['', '053-829-8810', '+972 53-829-8810', '(03) 1234567']) {
+    assert.equal(normalizeContactMessage({ ...input, phone }).phone, phone);
+  }
+});
+
+for (const [field, value] of [['business', ''], ['business', 'x'.repeat(121)], ['business', 'Store\r\nBcc:test'],
+  ['location', ''], ['location', null], ['location', 'x'.repeat(121)], ['productTypes', undefined], ['productTypes', []],
+  ['productTypes', ['all']], ['productTypes', ['pantry']], ['productTypes', ['produce', 'produce']], ['productTypes', [1]],
+  ['phone', '123'], ['phone', '+1234567890123456'], ['phone', 'javascript:alert(1)'], ['phone', '053\n8298810'], ['message', '']]) {
+  test(`Joining validation identifies invalid ${field}: ${JSON.stringify(value)}`, () => {
+    assert.throws(() => normalizeContactMessage({ ...input, [field]: value }), error => error.field === field);
+  });
+}
+
+test('Customer payload and email remain unchanged and omit producer-only details', () => {
+  const customer = normalizeContactMessage({ ...input, audience: 'customer' });
+  assert.deepEqual(customer, { audience: 'customer', name: 'Example Owner', email: 'owner@example.invalid', business: '',
+    message: 'A short business description.\nSeasonal products.' });
+  assert.equal(contactEmailText(customer, 'he'), 'Name: Example Owner\nEmail: owner@example.invalid\nBusiness: \n\nMessage:\nA short business description.\nSeasonal products.');
+});
+
+for (const language of ['he', 'en']) {
+  test(`Structured email includes every joining detail without implying approval: ${language}`, () => {
+    const copy = language === 'he' ? hebrew : dynamicEnglish;
+    const contact = normalizeContactMessage({ ...input, phone: '053-829-8810' });
+    const body = contactEmailText(contact, language);
+    for (const value of [contact.business, contact.location, contact.name, contact.email, contact.phone, contact.message,
+      joiningProductTypes.find(type => type.id === 'cheese')[language], joiningProductTypes.find(type => type.id === 'produce')[language], copy.contactJoiningNotice]) {
+      assert.ok(body.includes(value));
+    }
+    assert.doesNotMatch(body, /undefined|null/);
+    assert.ok(!contactEmailText(normalizeContactMessage(input), language).includes(copy.contactApplicantPhoneLabel));
+  });
+}
+
+test('Joining markup has required business/location, optional phone and checkbox choices', async () => {
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  for (const id of ['contact-business', 'contact-location']) assert.match(html, new RegExp('<input id="' + id + '"[^>]*required'));
+  const phone = html.match(/<input id="contact-phone"[^>]*>/)?.[0];
+  assert.ok(phone);
+  assert.doesNotMatch(phone, /\brequired\b/);
+  assert.equal([...html.matchAll(/name="productTypes"/g)].length, joiningProductTypes.length);
+  assert.ok(html.includes('data-i18n="contactJoiningNotice"'));
+  for (const key of ['contactLocationLabel', 'contactProductTypesLabel', 'contactPersonLabel', 'contactBusinessDescriptionLabel',
+    'contactJoiningAcceptedTitle', 'contactJoiningAcceptedText', 'contactErrorLocation', 'contactErrorProductTypes', 'contactErrorPhone']) {
+    assert.equal(typeof dynamicEnglish[key], 'string', key);
+    assert.equal(typeof hebrew[key], 'string', key);
+  }
+});
