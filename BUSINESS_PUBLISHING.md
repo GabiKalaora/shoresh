@@ -1,19 +1,21 @@
 ---
 doc_type: architecture
 title: Business Profiles And Private Product Drafts
-description: Development workflow from approved joining requests to private fictional profiles, bilingual product previews and explicit public catalog publication.
+description: Owner workflow from approved joining requests to private fictional profiles, bilingual product previews and explicit public catalog publication.
 tags:
   - admin
   - business
   - catalog
   - publishing
   - privacy
-  - development
+  - operations
 ---
 
 # Business And Product Workflow
 
-This branch develops the next owner workflow without changing the production site, its database, credentials or email connection. All examples and new public business profiles remain explicitly fictional. No real customers or businesses are required for testing.
+The owner approved this workflow for main after real publication testing in an isolated review branch. All examples and new public business profiles remain explicitly fictional. The production email connection and existing credentials remain unchanged; test-branch businesses and products are not imported into main.
+
+Production workspace: https://shoresh-israel.pages.dev/manage/. Select an approved request, create/open its private business profile, save a product draft, preview both languages, then explicitly confirm publication. The steps below describe the private/public boundary and recovery requirements.
 
 ## Owner Steps
 
@@ -49,7 +51,7 @@ The new APIs retain the existing fixed-owner GitHub verification, exact-origin c
 | `BUSINESS_PUBLISH_BRANCH` | Defaults to `main`; a test override must match `e2e-business-...` and its exact `https://<branch>.shoresh-israel.pages.dev` origin. Never accepted from client input. |
 | `ADMIN_WORKFLOW_BUILD` | Existing management build switch, unchanged. |
 
-Apply the new migration and enable flags only after separate production approval. This development work does not mutate the currently deployed database or add production bindings.
+Production uses the existing `JOINING_DB` binding to `shoresh-joining`. Apply migration 0002 before setting `BUSINESS_WORKFLOW_ENABLED=true` and `BUSINESS_PUBLISH_ENABLED=true`. The production publication target is `main` (default or explicit `BUSINESS_PUBLISH_BRANCH=main`), never the e2e branch. Keep Preview's test database and target separate. A fresh deployment is required after adding bindings. No existing Resend/Turnstile key or origin is changed.
 
 ## Publication Safety
 
@@ -72,7 +74,7 @@ PORT=5188 node scripts/serve-admin-review.mjs
 
 Open `http://127.0.0.1:5188/manage/`. The explicit seed command inserts only a labeled fictional approved request into ignored local SQLite. Owner login still verifies the owner's GitHub token. The local contact endpoint and all publication writes are disabled; neither emails nor real GitHub publication are used in browser tests.
 
-The original production `/manage/` and `/admin/` remain unchanged until this branch is approved and deployed. Local rows live only in `.wrangler/admin-review.sqlite`; never commit that database or private exports.
+The local review remains isolated from production `/manage/` and `/admin/`. Local rows live only in `.wrangler/admin-review.sqlite`; never commit that database or private exports. Local publication stays disabled even though production publication is explicitly enabled.
 
 ## Validation
 
