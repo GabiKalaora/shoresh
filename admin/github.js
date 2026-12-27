@@ -62,6 +62,7 @@ export class GitHubCatalog {
     return { head: ref.object.sha, tree: commit.tree.sha, catalog };
   }
   async saveProduct(input, { original = null, photo = null } = {}) {
+    if (this.settings.catalogWritesEnabled === false) throw new Error('Catalog publication is disabled in this review. Main remains unchanged.');
     if (!this.#connected) throw new Error('Connect to your GitHub account before saving.');
     const product = normalizeProduct(input);
     const snapshot = await this.readSnapshot();

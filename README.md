@@ -1,7 +1,7 @@
 ---
 doc_type: meta
 title: SHORESH Concept Demo
-description: Bilingual fictional marketplace demo with an approved inline joining form, proposed pilot and unchanged main-site email setup.
+description: Bilingual fictional marketplace demo with private joining management, owner catalog editing and unchanged email credentials.
 tags:
   - shoresh
   - demo
@@ -11,9 +11,9 @@ tags:
 
 # שורש / SHORESH
 
-The main site is the approved **farm-owner concept presentation**, with fictional maker profiles, product names and demo prices. Start with [PRESENTATION_GUIDE.md](PRESENTATION_GUIDE.md). It demonstrates shopping and an example checkout, but creates no order or payment. The owner studio is omitted from both main and presentation previews.
+The main site is the approved **farm-owner concept presentation**, with fictional maker profiles, product names and demo prices. Start with [PRESENTATION_GUIDE.md](PRESENTATION_GUIDE.md). It demonstrates shopping and an example checkout, but creates no order or payment. Separately enabled owner management is available at **/manage/**, with the product editor at **/admin/**; neither is producer self-service.
 
-Customer and farm-owner contact use the public email in **config.js**. Customer inquiries open a message dialog; joining requests expand in place on the main site. Main uses direct website sending through the private contact API when Resend and Turnstile are configured, with an email-draft fallback when unavailable. No signup or contact database is added. See [CONTACT_SETUP.md](CONTACT_SETUP.md) for activation and [CONTACT_REVIEW.md](CONTACT_REVIEW.md) for the earlier delivery examples.
+Customer and farm-owner contact use the public email in **config.js**. Customer inquiries open a message dialog; joining requests expand in place on the main site. Main uses direct website sending through the private contact API when Resend and Turnstile are configured, with an email-draft fallback when unavailable. Enabled [private joining management](ADMIN_WORKFLOW.md) also records verified joining requests in D1 for owner handling; customer inquiries remain email-only. There is no producer signup. See [CONTACT_SETUP.md](CONTACT_SETUP.md) for email activation and [CONTACT_REVIEW.md](CONTACT_REVIEW.md) for the earlier delivery examples.
 
 ## Joining Requests
 
@@ -23,7 +23,7 @@ The homepage shows three brief benefits and a visible owner-responsibility summa
 
 The owner approved promotion of the structured form, inline opening and compact pilot section to main on 2026-12-24. Shared validation, structured email formatting, API and generated pages are integrated. The existing email connection and keys are unchanged. Catalog, images and demo checkout are unchanged. See the walkthrough in [English](PRESENTATION_GUIDE.md) or [Hebrew](PRESENTATION_GUIDE_HE.md), [pilot markup](index.html#grow-with-us) and [review checklist](contact-review.html). The built `/contact-review/` page is included only in branch preview builds.
 
-Public storefront: **https://shoresh-israel.pages.dev/**. The owner studio is not deployed in presentation mode. Cloudflare Pages is connected to GabiKalaora/shoresh and automatically builds the main branch. Legacy GitHub Pages links redirect to this branded address; localhost previews remain local.
+Public storefront: **https://shoresh-israel.pages.dev/**. Owner management: **https://shoresh-israel.pages.dev/manage/**. Cloudflare Pages is connected to GabiKalaora/shoresh and automatically builds the main branch. Owner management is explicitly enabled without turning off presentation mode. Legacy GitHub Pages links redirect to this branded address; localhost previews remain local.
 
 The market now has independent category pages and one shared cart. Examples: [Cheese](https://shoresh-israel.pages.dev/categories/cheese/), [Baskets & Boxes](https://shoresh-israel.pages.dev/categories/baskets-boxes/), [All products](https://shoresh-israel.pages.dev/shop/) and [Cart](https://shoresh-israel.pages.dev/cart/). Category pages include all published products in their category, with product-type and maker filters and search. The homepage focuses on category navigation and the Friday Box; product cards are shown on category pages and the all-products page.
 
@@ -73,9 +73,9 @@ Replace sample packages and prices with real offers and photos; connect checkout
 
 The delivery regions are planning examples covering Jerusalem and the Judean Hills, Central Israel, the Sharon, the North, and the South. Confirm towns, arrival times, and fees before opening orders. Fictional example offers include honey (₪39), olive oil (₪59), and red wine (₪85); these are not supplier quotes. All products and payments remain in presentation mode. Wine is presented for adults aged 18 and above.
 
-## Owner Studio Prototype (Not Deployed)
+## Owner Studio
 
-The published demo does not include **/admin/**. The following describes the existing prototype for future private development with presentation mode disabled. Its editor checks the GabiKalaora GitHub identity and repository access; GitHub enforces every write permission. Do not expose this prototype as producer self-service.
+When owner management is enabled, **/admin/** is the owner's product editor and **/manage/** handles private joining requests. The editor checks the GabiKalaora GitHub identity and repository access; GitHub enforces every write permission. Production catalog saves are explicit owner actions. Preview catalog saves are blocked. This is not producer self-service; see [ADMIN_WORKFLOW.md](ADMIN_WORKFLOW.md).
 
 Create a **fine-grained personal access token** in [GitHub settings](https://github.com/settings/personal-access-tokens/new). Choose GabiKalaora as resource owner, select only the **shoresh** repository, and grant **Contents: read and write**. Paste it into the studio. The token stays in memory in that browser tab and is sent only in an Authorization header to api.github.com. It is never stored in GitHub files or browser storage. Refreshing or closing the tab disconnects it. Do not paste a token into chat or share it with customers.
 

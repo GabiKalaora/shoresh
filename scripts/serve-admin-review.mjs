@@ -1,0 +1,47 @@
+import http from 'node:http';
+import { readFile, stat, mkdir } from 'node:fs/promises';
+import path from 'node:path';
+import { Readable } from 'node:stream';
+import { localD1 } from './local-d1.mjs';
+import { onRequest } from '../functions/api/admin/requests.js';
+
+const root = path.resolve('dist');
+const port = Number(process.env.PORT || 5186);
+const localOrigin = 'http://127.0.0.1:' + port;
+const apiOrigin = 'https://review-admin-workflow.shoresh-israel.pages.dev';
+await mkdir('.wrangler', { recursive: true });
+const db = localD1('.wrangler/admin-review.sqlite');
+if (!db.sqlite.prepare("SELECT name FROM sqlite_master WHERE name = 'joining_requests'").get()) {
+  db.sqlite.exec(await readFile('migrations/0001_joining_workflow.sql', 'utf8'));
+}
+const types = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css',
+  '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ttf': 'font/ttf' };
+http.createServer(async (incoming, outgoing) => {
+  try {
+    const url = new URL(incoming.url, localOrigin);
+    if (url.pathname === '/api/admin/requests') {
+      const headers = new Headers();
+      for (const [key, value] of Object.entries(incoming.headers)) if (value !== undefined) headers.set(key, String(value));
+      // This loopback-only server normalizes its development origin; production keeps exact HTTPS checks.
+      if (headers.get('Origin') === localOrigin) headers.set('Origin', apiOrigin);
+      const method = incoming.method;
+      const request = new Request(apiOrigin + url.pathname + url.search, { method, headers,
+        ...(['GET', 'HEAD'].includes(method) ? {} : { body: Readable.toWeb(incoming), duplex: 'half' }) });
+      const response = await onRequest({ request, env: { ADMIN_WORKFLOW_ENABLED: 'true', ADMIN_PUBLIC_ORIGIN: apiOrigin, JOINING_DB: db } });
+      outgoing.writeHead(response.status, Object.fromEntries(response.headers)); outgoing.end(await response.text()); return;
+    }
+    if (url.pathname.startsWith('/api/')) {
+      outgoing.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+      outgoing.end(JSON.stringify({ enabled: false, ok: false, error: 'capture_unavailable' })); return;
+    }
+    const requested = decodeURIComponent(url.pathname);
+    const file = path.resolve(root, '.' + (requested.endsWith('/') ? requested + 'index.html' : requested));
+    const relative = path.relative(root, file);
+    if (relative.startsWith('..') || path.isAbsolute(relative) || relative.split(path.sep).some(part => part.startsWith('.')) || !(await stat(file)).isFile()) {
+      outgoing.writeHead(404); outgoing.end('Not found'); return;
+    }
+    outgoing.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream',
+      'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY' });
+    outgoing.end(await readFile(file));
+  } catch { outgoing.writeHead(503); outgoing.end('Review unavailable'); }
+}).listen(port, '127.0.0.1', () => console.log('Private admin local review: ' + localOrigin + '/manage/ (no live email; local SQLite)'));

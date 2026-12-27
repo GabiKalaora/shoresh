@@ -40,6 +40,7 @@ function setBusy(value) {
   for (const id of ['save-draft', 'publish-product', 'new-product', 'reload-catalog', 'disconnect']) $(id).disabled = value;
   for (const id of fields) $(id).disabled = value;
   $('product-photo').disabled = value;
+  for (const id of ['save-draft', 'publish-product']) $(id).disabled = value || settings.catalogWritesEnabled === false;
   document.querySelectorAll('.catalog-item').forEach(button => { button.disabled = value; });
 }
 function imageUrl(src) {
@@ -135,7 +136,11 @@ $('connect-form').addEventListener('submit', async event => {
     const connection = await client.connect(); state.client = client; state.catalog = connection.snapshot.catalog;
     $('account-name').textContent = connection.login + ' / ' + settings.repository;
     $('login-panel').hidden = true; $('studio-panel').hidden = false;
-    openProduct(state.catalog.products[0] || null, false); status('studio-status');
+    const requested = new URLSearchParams(location.search).get('product');
+    openProduct(state.catalog.products.find(product => product.id === requested) || state.catalog.products[0] || null, false);
+    if (settings.catalogWritesEnabled === false) {
+      setBusy(false); status('studio-status', 'Read-only catalog review. Draft saves and publication to main are disabled.');
+    } else status('studio-status');
   } catch (error) { client.disconnect(); status('login-status', error.message || 'Could not connect to GitHub.', 'error'); }
   finally { $('connect-button').disabled = false; }
 });

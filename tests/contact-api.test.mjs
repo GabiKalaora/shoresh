@@ -619,7 +619,7 @@ test('Absent or malformed trusted IP headers bypass only the secondary local lim
   assert.equal(api.calls.filter(call => call.url === VERIFY_URL).length, 12);
 });
 
-test('Handler logs nothing by default and source has no persistent-storage dependency', async t => {
+test('Handler logs nothing by default and private joining storage remains explicitly opt-in', async t => {
   for (const method of ['log', 'warn', 'error', 'info', 'debug']) {
     t.mock.method(console, method, () => assert.fail(`Unexpected app log: ${method}`));
   }
@@ -629,6 +629,7 @@ test('Handler logs nothing by default and source has no persistent-storage depen
   assert.doesNotMatch(source, /\b(?:D1|DATABASE|localStorage|sessionStorage|indexedDB|waitlist|subscribe)\b|env\.(?:DB|KV|R2)|\.put\(|node:fs/);
   assert.match(source, /const rateLimits = new Map\(\)/);
   assert.match(source, /digest\(`\$\{rateSalt\}:\$\{ip\}`\)/);
+  assert.match(source, /const workflow = joining && env.ADMIN_WORKFLOW_ENABLED === 'true'/);
 });
 
 test('Setup documentation has required frontmatter and accurately names all bindings', async () => {

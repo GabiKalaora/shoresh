@@ -47,7 +47,7 @@ Use fictional form details and do not send an email unless you intend to contact
 - No real order, payment, stock reservation, delivery booking or customer account.
 - No confirmed suppliers, food certifications, cold-chain commitments or actual commercial prices.
 - Email currently uses Resend's owner-only test sender. A verified business sender and private key rotation are required before broader use; see [CONTACT_SETUP.md](CONTACT_SETUP.md).
-- The public presentation omits the owner studio to prevent accidental writes to main. The existing studio is an owner-only prototype, not farm self-service. Do not claim producers already have their own login.
+- Owner management is separate at `/manage/`, with explicit catalog editing at `/admin/`. GitHub owner access is required; preview catalog saves are blocked. These are not producer accounts or farm self-service. See [ADMIN_WORKFLOW.md](ADMIN_WORKFLOW.md).
 
 ## Pilot Discussion
 

@@ -8,6 +8,10 @@
     "start": "npm run sync-copy && node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
     "sync-copy": "node scripts/sync-copy.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "test:admin-ui": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
   }
 }
