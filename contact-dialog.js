@@ -76,6 +76,8 @@ export function initContactDialog({ t }) {
     $('contact-dialog-description').textContent = t(producer ? 'contactDialogProducerText' : 'contactDialogCustomerText');
     $('contact-dialog-recipient').textContent = storeConfig.contactEmail;
     panel.querySelectorAll('[data-producer-field]').forEach(field => { field.hidden = !producer; });
+    const workflowNotice = $('contact-workflow-notice');
+    if (workflowNotice) workflowNotice.hidden = !(producer && delivery === 'direct' && capability?.joiningWorkflow === true);
     form.querySelector('[for="contact-name"]').textContent = t(producer ? 'contactPersonLabel' : 'contactNameLabel');
     form.querySelector('[for="contact-message"]').textContent = t(producer ? 'contactBusinessDescriptionLabel' : 'contactMessageLabel');
     $('contact-message').placeholder = t(producer ? 'contactBusinessDescriptionPlaceholder' : 'contactMessagePlaceholder');

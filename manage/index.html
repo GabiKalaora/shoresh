@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#2c4437">
+  <title>SHORESH | ניהול הצטרפות</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../font.css">
+  <link rel="stylesheet" href="./manage.css">
+  <script type="module" src="./manage.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">מעבר לתוכן</a>
+  <header class="site-header">
+    <a class="logo" href="../" dir="ltr" aria-label="SHORESH">shoresh<span>.</span></a>
+    <span class="owner-label" data-i18n="ownerWorkspace">מרחב הבעלים</span>
+    <div class="header-actions">
+      <button id="language-switch" class="text-button" type="button" lang="en">English</button>
+      <a class="store-link" href="../" data-i18n="storefront">לחנות</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="page-heading">
+      <div><p class="eyebrow" data-i18n="eyebrow">שורש · חיבורים מקומיים</p><h1 data-i18n="heading">מקום לחיבורים חדשים.</h1><p class="subtitle" data-i18n="subtitle">מהיכרות ראשונה ועד מוצרים מוכנים לפרסום, בקצב הנכון.</p></div>
+      <div id="session-actions" class="session-actions" hidden><span class="owner-badge" dir="ltr">GabiKalaora</span><button id="disconnect" class="secondary-button" type="button" data-i18n="disconnect">ניתוק</button></div>
+    </div>
+    <nav class="view-nav" data-label="views" aria-label="תצוגות">
+      <button id="requests-tab" class="view-tab active" type="button" aria-pressed="true" aria-controls="requests-view" data-i18n="requestsTab">בקשות הצטרפות</button>
+      <button id="catalog-tab" class="view-tab" type="button" aria-pressed="false" aria-controls="catalog-view" data-i18n="catalogTab">הקטלוג הציבורי</button>
+      <span class="nav-note" data-i18n="privateNote">בקשות והערות נשארות פרטיות</span>
+    </nav>
+    <p id="boot-status" class="status" role="status">הממשק נטען. אם הודעה זו נשארת, יש לבדוק שקובצי הממשק ומודל התהליך זמינים יחד.</p>
+    <section id="requests-view" aria-labelledby="requests-tab">
+      <section id="login-panel" class="login-panel" aria-labelledby="login-heading">
+        <div class="welcome-copy"><p class="eyebrow" data-i18n="welcomeEyebrow">מעט תשומת לב, מאחורי הקלעים</p><h2 id="login-heading" data-i18n="welcomeHeading">האנשים שמאחורי<br>הדברים הטובים.</h2><p data-i18n="welcomeText">כל בקשה מתחילה בהיכרות. כאן אפשר לקרוא, לתעד ולבחור את הצעד הבא, בלי לפרסם או לשלוח הודעות אוטומטיות.</p><ol class="welcome-stages"><li data-i18n="welcomeOne">היכרות</li><li data-i18n="welcomeTwo">התאמה לפיילוט</li><li data-i18n="welcomeThree">מוצרים לפרסום</li></ol></div>
+        <div class="connect-card"><p class="eyebrow" data-i18n="ownerOnly">גישה לבעלים בלבד</p><h2 data-i18n="connectHeading">טוב לחזור לשורש.</h2><p data-i18n="tokenExplanation">החיבור נעשה עם טוקן GitHub שלך; מומלץ PAT אישי מסוג fine-grained. הוא נשלח רק ל־API הפרטי באותו אתר, והשרת מאמת אותו מול GitHub ומוודא שהחשבון הוא GabiKalaora.</p><form id="connect-form" method="post"><label for="github-token" data-i18n="tokenLabel">GitHub access token</label><input id="github-token" type="password" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="255" placeholder="github_pat_..." required aria-describedby="token-privacy login-status"><button id="connect-button" class="primary-button" type="submit" data-i18n="connect">חיבור למרחב הפרטי</button></form><p id="login-status" class="status" role="status" aria-live="polite"></p><p id="token-privacy" class="fine-print" data-i18n="tokenPrivacy">הטוקן נשמר בזיכרון הלשונית בלבד, לא באחסון או בכתובת. אין צורך במפתחות דוא״ל. רענון, סגירה או ניתוק מסיימים את החיבור.</p></div>
+      </section>
+      <section id="dashboard" hidden aria-label="בקשות פרטיות" data-label="dashboard">
+        <nav id="status-nav" class="status-nav" aria-label="שלבי הבקשות" data-label="stageNavigation"></nav>
+        <div class="dashboard-toolbar"><p class="fine-print" data-i18n="workflowNotice">שינוי שלב שומר תיעוד פרטי בלבד. אין הודעות אישור ללקוחות, אין שליחת דוא״ל ואין פרסום אוטומטי.</p><button id="refresh" class="secondary-button" type="button" data-i18n="refresh">רענון בקשות ופרטים</button></div>
+        <p id="global-status" class="status" role="status" aria-live="polite"></p>
+        <div class="workspace">
+          <aside class="request-sidebar" aria-labelledby="list-heading"><div class="section-top"><h2 id="list-heading">בקשות חדשות</h2><span id="loaded-count" class="fine-print"></span></div><label for="request-search" class="search-label" data-i18n="searchLabel">חיפוש בבקשות שנטענו בלבד</label><input id="request-search" type="search" data-placeholder="searchPlaceholder" placeholder="עסק, איש קשר או מספר בקשה" autocomplete="off"><p id="list-status" class="status compact-status" role="status" aria-live="polite"></p><div id="request-list" class="request-list"></div><button id="load-more" class="secondary-button load-more" type="button" hidden data-i18n="loadMore">טעינת בקשות נוספות</button></aside>
+          <section class="detail-panel" aria-labelledby="detail-heading"><div id="detail-empty" class="detail-empty"><span class="seed-mark" aria-hidden="true"></span><h2 data-i18n="selectHeading">כל חיבור מתחיל בהקשבה.</h2><p data-i18n="selectText">בחרו בקשה כדי לקרוא את הפרטים ולתכנן את הצעד הבא.</p></div><p id="detail-status" class="status" role="status" aria-live="polite"></p>
+            <div id="detail-content" hidden><div class="detail-top"><div><p id="request-reference" class="eyebrow" dir="ltr"></p><h2 id="detail-heading" tabindex="-1" dir="auto"></h2><p id="request-location" class="fine-print" dir="auto"></p></div><span id="request-stage" class="stage-badge"></span></div><dl id="contact-details" class="contact-details"></dl><section class="description-block"><h3 data-i18n="description">על העסק</h3><p id="request-message" class="plain-text" dir="auto"></p></section>
+              <form id="update-form" method="post"><fieldset id="editor-fields"><legend data-i18n="nextStep">הצעד הבא</legend><label for="next-stage" data-i18n="stageLabel">שלב הבקשה</label><select id="next-stage"></select><p class="fine-print" data-i18n="productsMeaning">״מוצרים לפרסום״ הוא שלב הכנה בלבד. הוא אינו מפרסם דבר בחנות.</p><details id="association-panel" class="association-panel"><summary><span data-i18n="association">שיוך מוצרים ציבוריים · רשות</span><span id="association-count" class="count-chip"></span></summary><p id="association-help" class="fine-print" data-i18n="associationHelp">שיוך זמין רק לעסק מאושר או למוצרים לפרסום, עד 50 מוצרים. מעבר לשלב אחר מסיר את השיוכים הפרטיים בשמירה, לא את המוצרים בקטלוג.</p><div id="association-options" class="association-options"></div></details><div class="note-label"><label for="private-note" data-i18n="noteLabel">הערה פרטית לצעד הזה</label><span id="note-count" class="fine-print" dir="ltr">0 / 1500</span></div><textarea id="private-note" rows="4" maxlength="1500" dir="auto" data-placeholder="notePlaceholder" placeholder="מה סוכם, ומה כדאי לזכור להמשך?" aria-describedby="note-count note-help editor-status"></textarea><p id="note-help" class="fine-print" data-i18n="noteHelp">ההערה מצטרפת להיסטוריה הפרטית. היא לא נשלחת למבקש.</p><div class="save-row"><button id="save-update" class="primary-button" type="submit" data-i18n="save">שמירת הצעד</button><span class="fine-print" data-i18n="privateSave">נשמר רק במאגר הבקשות הפרטי</span></div></fieldset><p id="editor-status" class="status" role="status" aria-live="polite"></p></form>
+              <details class="timeline-panel" open><summary data-i18n="history">היסטוריה והערות</summary><ol id="request-history" class="timeline"></ol></details>
+              <details class="danger-zone"><summary data-i18n="deleteHeading">מחיקת בקשה</summary><p class="fine-print" data-i18n="deleteWarning">מחיקה לצמיתות מסירה את הבקשה ואת כל ההערות הפרטיות. היא אינה מחזירה הודעות דוא״ל שכבר נשלחו.</p><button id="delete-request" class="danger-button" type="button" data-i18n="delete">מחיקה לצמיתות</button></details>
+            </div>
+          </section>
+        </div>
+      </section>
+    </section>
+    <section id="catalog-view" hidden aria-labelledby="catalog-tab"><div class="catalog-heading"><div><p class="eyebrow" data-i18n="catalogEyebrow">מה שכבר נמצא על המדף</p><h2 data-i18n="catalogHeading">הקטלוג הציבורי.</h2></div><span class="stage-badge" data-i18n="readOnly">קריאה בלבד</span></div><p class="catalog-notice" data-i18n="catalogNotice">אלו המוצרים מהקטלוג הציבורי, לא מבקשות ההצטרפות. הקישור לסטודיו זמין רק בסביבת סקירת הענף שהופעלה במפורש, לקריאה בלבד; פרסום הקטלוג חסום בסקירה.</p><label for="catalog-search" class="search-label" data-i18n="catalogSearchLabel">חיפוש בקטלוג הציבורי</label><input id="catalog-search" class="catalog-search" type="search" data-placeholder="catalogSearchPlaceholder" placeholder="שם מוצר" autocomplete="off"><p id="catalog-count" class="fine-print" aria-live="polite"></p><div id="public-catalog" class="public-catalog"></div></section>
+    <noscript><p class="status">יש להפעיל JavaScript כדי להתחבר. אין כאן נתוני בקשות ציבוריים. Enable JavaScript to connect; request records are private.</p></noscript>
+  </main>
+  <footer><span dir="ltr">SHORESH OWNER WORKSPACE</span><span data-i18n="footer">שורשים מקומיים. חיבורים עם תשומת לב.</span></footer>
+</body>
+</html>

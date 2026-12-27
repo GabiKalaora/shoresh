@@ -375,6 +375,7 @@ for (const [key,en,he] of [
   ['contactBusinessDescriptionLabel','Short business description · required','תיאור קצר של העסק · חובה'],
   ['contactBusinessDescriptionPlaceholder','Tell us about your business, products and what you would like to explore in a small pilot.','ספרו על העסק, המוצרים ומה תרצו לבדוק במסגרת פיילוט קטן.'],
   ['contactJoiningNotice','This is a joining request only, not automatic approval, account creation, an order or a payment. Participation, pilot details and responsibilities will be discussed together.','זו בקשת הצטרפות בלבד, לא אישור אוטומטי, פתיחת חשבון, הזמנה או תשלום. ההשתתפות, פרטי הפיילוט וחלוקת האחריות יידונו יחד.'],
+  ['contactWorkflowNotice','Joining requests are also kept in a private store for handling and recordkeeping by the SHORESH owner. Use the displayed email for questions or deletion requests.','בקשת ההצטרפות נשמרת גם במאגר פרטי לצורך טיפול ותיעוד על ידי בעל המיזם. לשאלות או לבקשת מחיקה, פנו בדוא״ל המוצג.'],
   ['contactMessageLabel','Your message','ההודעה שלכם'],
   ['contactMessagePlaceholder','What would you like to ask or share?','מה תרצו לשאול או לשתף?'],
   ['contactMessageCount','{count} / 2000 characters','{count} / 2000 תווים'],
@@ -425,12 +426,12 @@ for (const [key,en,he] of [
 
 Object.assign(dynamicEnglish, {
   privacyBody1: 'Your cart and language choice are kept in your browser. Contact details are processed only when you choose to send a message.',
-  privacyBody2: 'Website messages are forwarded through Resend to the SHORESH owner. Turnstile protects the form. There is no contact database or marketing subscription, but email-provider and mailbox retention still apply.',
+  privacyBody2: 'Website messages are forwarded through Resend to the SHORESH owner. Turnstile protects the form. When private joining management is enabled, joining requests are also kept in a private Cloudflare database accessible only to the owner, with private handling notes and stages. Customer inquiries are not stored in that database. There is no marketing subscription. Email-provider and mailbox retention still apply.',
   privacyBody3: 'Use the displayed contact email for privacy or deletion requests. Do not include unnecessary sensitive information. Email drafts are sent in your own mail application; orders and payments remain inactive.',
 });
 Object.assign(hebrew, {
   privacyBody1: 'העגלה ובחירת השפה נשמרות בדפדפן שלכם. פרטי קשר מעובדים רק כאשר אתם בוחרים לשלוח הודעה.',
-  privacyBody2: 'הודעות מהאתר מועברות דרך Resend לבעלים של שורש. Turnstile מגן על הטופס. אין מאגר פניות או הרשמה לדיוור שיווקי, אך ההודעות כפופות לשמירה אצל ספק הדוא״ל ובתיבת הדואר.',
+  privacyBody2: 'הודעות מהאתר מועברות דרך Resend לבעלים של שורש. Turnstile מגן על הטופס. כאשר ניהול ההצטרפות הפרטי מופעל, בקשות ההצטרפות נשמרות גם במאגר פרטי ב־Cloudflare, הנגיש לבעל המיזם בלבד, עם הערות טיפול ושלבים פרטיים. פניות לקוחות אינן נשמרות במאגר הזה. אין הרשמה לדיוור שיווקי. ההודעות כפופות גם לשמירה אצל ספק הדוא״ל ובתיבת הדואר.',
   privacyBody3: 'לפניות פרטיות או מחיקה, השתמשו בדוא״ל המוצג באתר. אל תכללו מידע רגיש שאינו נדרש. טיוטות נשלחות באפליקציית הדואר שלכם; ההזמנות והתשלומים עדיין אינם פעילים.',
 });
 

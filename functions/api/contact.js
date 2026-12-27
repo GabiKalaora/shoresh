@@ -1,6 +1,7 @@
 import { emailLink, normalizeContactMessage, contactEmailText } from '../../contact-model.js';
 import { storeConfig } from '../../config.js';
 import { dynamicEnglish, hebrew } from '../../translations.js';
+import { captureJoiningRequest, recordJoiningDelivery } from '../../joining-workflow-store.js';
 
 const BODY_LIMIT = 16 * 1024;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
@@ -131,7 +132,8 @@ export async function onRequest({ request, env = {} }) {
   const sameOrigin = requestOrigin === origin && (fetchSite === null || fetchSite === 'same-origin');
   if (request.method === 'GET') {
     if (!configured || (requestOrigin !== null && requestOrigin !== origin) || (fetchSite !== null && fetchSite !== 'same-origin')) return json({ enabled: false });
-    return json({ enabled: true, turnstileSiteKey: env.CONTACT_TURNSTILE_SITE_KEY });
+    return json({ enabled: true, turnstileSiteKey: env.CONTACT_TURNSTILE_SITE_KEY,
+      ...(env.ADMIN_WORKFLOW_ENABLED === 'true' ? { joiningWorkflow: Boolean(env.JOINING_DB) } : {}) });
   }
   if (request.method !== 'POST') return fail('invalid_contact', 405, { Allow: 'GET, POST' });
   if (!configured) return fail('capture_unavailable', 503);
@@ -180,6 +182,19 @@ export async function onRequest({ request, env = {} }) {
   } catch {
     return fail('capture_unavailable', 503);
   }
+  let workflowId;
+  const workflow = joining && env.ADMIN_WORKFLOW_ENABLED === 'true';
+  if (workflow) {
+    try {
+      if (!env.JOINING_DB) return fail('capture_unavailable', 503);
+      workflowId = await captureJoiningRequest(env.JOINING_DB, contact, language, idempotencyKey);
+    } catch { return fail('capture_unavailable', 503); }
+  }
+  const recordDelivery = async delivery => {
+    if (!workflowId) return;
+    // The request is already durable; a notification-status failure must not resend or misreport email acceptance.
+    try { await recordJoiningDelivery(env.JOINING_DB, workflowId, delivery); } catch { /* Remains pending for owner review. */ }
+  };
   const body = {
     from: `SHORESH <${env.CONTACT_FROM_EMAIL}>`,
     to: [storeConfig.contactEmail],
@@ -193,10 +208,14 @@ export async function onRequest({ request, env = {} }) {
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey },
       body: JSON.stringify(body),
     }, 8000);
-    if (!response.ok) return fail('delivery_failed', 502);
-    if (typeof data?.id !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(data.id)) return fail('delivery_unknown', 504);
+    if (!response.ok) { await recordDelivery('failed'); return fail('delivery_failed', 502); }
+    if (typeof data?.id !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(data.id)) {
+      await recordDelivery('unknown'); return fail('delivery_unknown', 504);
+    }
+    await recordDelivery('accepted');
     return json({ ok: true, accepted: true }, 202);
   } catch {
+    await recordDelivery('unknown');
     return fail('delivery_unknown', 504);
   }
 }
