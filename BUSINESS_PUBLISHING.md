@@ -53,7 +53,7 @@ Apply the new migration and enable flags only after separate production approval
 
 ## Publication Safety
 
-Publication requires the still-approved parent request, current business/draft versions, complete bilingual content, valid licensed imagery and explicit owner confirmation. One atomic GitHub commit updates both public files, preserving unrelated catalog/profile entries and refusing changed target records. The main ref update uses `force: false`.
+Publication requires the still-approved parent request, current business/draft versions, complete bilingual content, valid licensed imagery and explicit owner confirmation. One atomic GitHub commit updates both public files, preserving unrelated catalog/profile entries and refusing changed target records. The selected ref update uses `force: false`; the frozen payload includes the branch to prevent cross-target recovery.
 
 The private draft is reserved with a frozen public payload before GitHub changes. The candidate commit hash is stored in D1 before the public ref is advanced. Known failures before advancing the ref can release the reservation. A ref timeout or a private metadata failure after public acceptance is marked uncertain; it is not blindly retried.
 
@@ -85,3 +85,5 @@ npm run test:admin-ui
 Native tests use isolated SQLite and synthetic GitHub responses for approval, private editing, version guards, public-field allowlisting, atomic publication, target conflicts and uncertain-result recovery. Storefront tests build a temporary fictional profile/product together and preserve existing IDs. Playwright tests exercise both languages and desktop/mobile widths, private saves/previews, failed-save retention, disabled preview publication, explicit mocked confirmation, and session cleanup.
 
 No live provider key, real email, customer data, production database or real GitHub mutation is needed by these tests.
+
+The separate [real publication E2E run](PUBLICATION_E2E_HE.md) passed on the isolated review branch, including a real GitHub commit, private D1 state, successful Pages deployment, bilingual catalog rendering and browser-cart verification. It did not modify main or Production. The runbook records exact operator steps, commands, evidence, and safe pre-publication restart handling.
