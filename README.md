@@ -17,6 +17,8 @@ Customer and farm-owner contact use the public email in **config.js**. Customer 
 
 ## Joining Requests
 
+This development branch extends approved requests into [private business profiles, product drafts and bilingual previews](BUSINESS_PUBLISHING.md). Publishing is a separate confirmed operation, disabled in local/preview review. The production site and current credentials are unchanged by this branch.
+
 The approved main site includes an expandable **Request to join SHORESH** (**הגשת בקשת הצטרפות לשורש**) form for shops, farms and producers, opening and closing where the action is selected without a modal overlay. Required fields are business name, location, at least one product category, contact person's name, email and a short business description; phone is optional. Product choices use the eight featured market categories plus Other. A request is not automatic approval, account creation, an order or a payment.
 
 The homepage shows three brief benefits and a visible owner-responsibility summary. Detailed pilot information is collapsed under **Pilot details and responsibilities**, separate from the joining-form dropdown. The SHORESH owner will be responsible for delivery and collection, cold-chain handling and customer service. Preparation, packing and operating details remain to agree; operational services are not active in this demo. There are no agreed commissions, prices, coverage or service-level commitments.

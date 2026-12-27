@@ -1,4 +1,5 @@
 // Producer personas are fictional presentation examples, not actual SHORESH suppliers.
+import { businesses } from './business-data.js';
 export const categories = [
   { id: 'all', he: 'הכול', en: 'All' },
   { id: 'oliveOil', he: 'שמנים', en: 'Oils', featured: true, image: './assets/olive-oil.webp', description: { he: 'מהזית, אל המטבח שלכם', en: 'From the olive grove to your kitchen' } },
@@ -24,7 +25,7 @@ const subcategories = {
 };
 for (const category of categories) { category.slug = slugs[category.id]; category.subcategories = subcategories[category.id] || []; }
 export const categoryPath = id => id === 'all' ? './shop/' : './categories/' + slugs[id] + '/';
-export const producers = [
+const demoProducers = [
   { id: 'brook-field', name: { he: 'משק נחל ושדה', en: 'Brook & Field Farm' }, location: { he: 'אזור גבעות לדוגמה', en: 'Example hill region' }, type: { he: 'מהשדה', en: 'Seasonal produce' }, description: { he: 'משק משפחתי בדיוני להדגמת מבחר ירקות, פירות ומארזי עונה.', en: 'A fictional family farm illustrating vegetables, fruit and seasonal boxes.' }, category: 'produce', fictional: true },
   { id: 'valley-dairy', name: { he: 'מחלבת נוף העמק', en: 'Valley View Dairy' }, location: { he: 'אזור עמק לדוגמה', en: 'Example valley region' }, type: { he: 'מהמחלבה', en: 'Goat dairy' }, description: { he: 'מחלבה בדיונית להדגמת גבינות עיזים טריות, גבינות בשלות ומבחרי אירוח.', en: 'A fictional dairy illustrating fresh goat cheeses, matured cheeses and sharing selections.' }, category: 'cheese', fictional: true },
   { id: 'stone-grain', name: { he: 'מאפיית אבן ושיבולת', en: 'Stone & Grain Bakery' }, location: { he: 'כפר לדוגמה', en: 'Example village' }, type: { he: 'מהמאפייה', en: 'Sourdough bakery' }, description: { he: 'מאפייה בדיונית להדגמת כיכרות מחמצת כפריות ולחמי כוסמין.', en: 'A fictional bakery illustrating rustic sourdough and spelt loaves.' }, category: 'bread', fictional: true },
@@ -34,6 +35,7 @@ export const producers = [
   { id: 'village-table', name: { he: 'מעדניית שולחן הכפר', en: 'Village Table Deli' }, location: { he: 'מרכז כפר לדוגמה', en: 'Example village centre' }, type: { he: 'מהמעדנייה', en: 'Deli' }, description: { he: 'מעדנייה בדיונית להדגמת מארזי אירוח וצנצנות ירקות כבושים.', en: 'A fictional deli illustrating sharing boxes and jars of pickled vegetables.' }, category: 'boxes', fictional: true },
   { id: 'field-bloom', name: { he: 'מכוורת פריחת השדה', en: 'Field Bloom Apiary' }, location: { he: 'אחו פרחים לדוגמה', en: 'Example flower meadow' }, type: { he: 'מהמכוורת', en: 'Apiary' }, description: { he: 'מכוורת בדיונית להדגמת דבש פרחי בר וצנצנות למזווה המשפחתי.', en: 'A fictional apiary illustrating wildflower honey and family pantry jars.' }, category: 'honey', fictional: true },
 ];
+export const producers = [...demoProducers, ...businesses];
 export const deliveryCities = [
   { id: 'jerusalem', region: 'jerusalem', he: 'ירושלים', en: 'Jerusalem' },
   { id: 'beit-shemesh', region: 'jerusalem', he: 'בית שמש', en: 'Beit Shemesh' },

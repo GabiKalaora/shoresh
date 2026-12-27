@@ -2,6 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { normalizeCatalog } from '../catalog-model.js';
 import { hebrew } from '../translations.js';
 import { categories, producers, categoryPath } from '../market.js';
+import { normalizePublicBusinesses } from '../business-model.js';
 
 export const escapeHtml = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
@@ -28,8 +29,13 @@ export function renderProductCard(product) {
 }
 
 export async function writeCatalogPages() {
+  const publicProfiles = normalizePublicBusinesses(JSON.parse(await readFile(new URL('../content/businesses.json', import.meta.url), 'utf8')));
+  await writeFile(new URL('../business-data.js', import.meta.url), 'export const businesses = ' + JSON.stringify(publicProfiles.businesses, null, 2) + ';\n');
+  // Imports are cached during generation; refresh the shared list before rendering all pages.
+  producers.splice(0, producers.length, ...producers.filter(producer => !producer.id.startsWith('business-')), ...publicProfiles.businesses);
   const catalog = normalizeCatalog(JSON.parse(await readFile(new URL('../content/products.json', import.meta.url), 'utf8')));
   const products = catalog.products.filter(product => product.published);
+  if (products.some(product => product.producerId && !producers.some(producer => producer.id === product.producerId))) throw new Error('Published product references an unknown business');
   const file = new URL('../index.html', import.meta.url);
   let html = await readFile(file, 'utf8');
   const gallery = categories.filter(category => category.featured && products.some(product => product.category === category.id)).map(category => {

@@ -1,6 +1,7 @@
 import { joiningWorkflowStages, joiningTransitions } from '../joining-workflow-model.js';
 import { products } from '../catalog-data.js';
 import { joiningProductTypes, emailLink } from '../contact-model.js';
+import { initBusinesses } from './businesses.js';
 
 const $ = id => document.getElementById(id);
 const copy = {
@@ -11,6 +12,8 @@ const copy = {
   subtitle: ['מהיכרות ראשונה ועד מוצרים מוכנים לפרסום, בקצב הנכון.', 'From a first introduction to products ready to publish, at a thoughtful pace.'],
   disconnect: ['ניתוק', 'Disconnect'], views: ['תצוגות', 'Views'],
   requestsTab: ['בקשות הצטרפות', 'Joining requests'], catalogTab: ['הקטלוג הציבורי', 'Public catalog'],
+  businessesTab: ['עסקים ומוצרים פרטיים', 'Private businesses & products'],
+  requestBusiness: ['יצירה או פתיחה של עסק פרטי', 'Create or open private business'],
   privateNote: ['בקשות והערות נשארות פרטיות', 'Requests and notes stay private'],
   welcomeEyebrow: ['מעט תשומת לב, מאחורי הקלעים', 'A LITTLE CARE BEHIND THE SCENES'],
   welcomeHeading: ['האנשים שמאחורי הדברים הטובים.', 'The people behind the good things.'],
@@ -34,9 +37,9 @@ const copy = {
   noteHelp: ['ההערה מצטרפת להיסטוריה הפרטית. היא לא נשלחת למבקש.', 'The note joins the private history. It is not sent to the applicant.'],
   save: ['שמירת הצעד', 'Save this step'], privateSave: ['נשמר רק במאגר הבקשות הפרטי', 'Saved only in the private request store'],
   history: ['היסטוריה והערות', 'History and notes'], deleteHeading: ['מחיקת בקשה', 'Delete request'],
-  deleteWarning: ['מחיקה לצמיתות מסירה את הבקשה ואת כל ההערות הפרטיות. היא אינה מחזירה הודעות דוא״ל שכבר נשלחו.', 'Permanent deletion removes the request and all private notes. It does not recall emails already sent.'],
+  deleteWarning: ['מחיקה לצמיתות מסירה את הבקשה, ההערות וכל פרופיל וטיוטות פרטיים מקושרים. עותקים ציבוריים ב־GitHub אינם מוסרים, ודוא״ל שכבר נשלח אינו מוחזר.', 'Permanent deletion removes the request, notes and linked PRIVATE business profile and drafts. Public GitHub copies are not unpublished, and sent emails are not recalled.'],
   delete: ['מחיקה לצמיתות', 'Delete permanently'],
-  deleteConfirm: ['למחוק לצמיתות את הבקשה ואת כל ההערות הפרטיות שלה? לא ניתן לבטל זאת או להחזיר דוא״ל שכבר נשלח.', 'Permanently delete this request and all its private notes? This cannot be undone and will not recall emails already sent.'],
+  deleteConfirm: ['למחוק לצמיתות את הבקשה, ההערות וכל פרופיל וטיוטות פרטיים מקושרים? לא ניתן לבטל זאת. עותקים ציבוריים ב־GitHub לא יוסרו ודוא״ל שכבר נשלח לא יוחזר.', 'Permanently delete this request, notes and linked PRIVATE profile and drafts? This cannot be undone. Public GitHub copies will not be unpublished and sent emails will not be recalled.'],
   catalogEyebrow: ['מה שכבר נמצא על המדף', 'ALREADY ON THE SHELF'], catalogHeading: ['הקטלוג הציבורי.', 'The public collection.'],
   readOnly: ['קריאה בלבד', 'Read-only'],
   catalogNotice: ['אלו המוצרים מהקטלוג הציבורי, לא מבקשות ההצטרפות. הקישור לסטודיו זמין רק בסביבת סקירת הענף שהופעלה במפורש, לקריאה בלבד; פרסום הקטלוג חסום בסקירה.', 'These are public catalog products, not joining-request records. Studio links are available only in explicitly enabled branch review, read-only; catalog publication is blocked in review.'],
@@ -87,7 +90,13 @@ const stageName = id => joiningWorkflowStages.find(stage => stage.id === id)?.[l
 const productName = product => product.title?.[language] || product.title?.he || product.id;
 const eligible = status => ['approved', 'products'].includes(status);
 const stale = () => Object.assign(new Error('stale'), { code: 'stale' });
-const failure = code => Object.assign(new Error('private_api_error'), { code });
+const failure = (code, issues = [], status) => Object.assign(new Error('private_api_error'), { code, issues, status });
+const apiErrors = new Set(['invalid_request', 'invalid_transition', 'conflict', 'not_found', 'not_approved', 'invalid_profile', 'invalid_draft',
+  'publication_invalid', 'publication_disabled', 'publication_conflict', 'publication_uncertain', 'publication_pending',
+  'storage_unavailable', 'auth_unavailable', 'unauthorized', 'forbidden']);
+const businesses = initBusinesses({ api: (query, method, body, current, resource = 'businesses') =>
+  privateAPI(query, method, body, generation, current, resource), language: () => language, connected: () => state.connected,
+  onChange: () => controls() });
 
 function element(tag, text = '', className = '') {
   const node = document.createElement(tag);
@@ -116,12 +125,13 @@ function dirty() {
 function mayDiscard() { return !dirty() || window.confirm(t('discard')); }
 
 // Generations also cover authentication failures, so an old 401 cannot end a new session.
-async function privateAPI(query = '', method = 'GET', body, session = generation, current = () => true) {
+async function privateAPI(query = '', method = 'GET', body, session = generation, current = () => true, resource = 'requests') {
   try {
-    const response = await fetch('../api/admin/requests' + query, {
+    if (!['requests', 'businesses', 'publish'].includes(resource)) throw failure('invalid_request');
+    const response = await fetch('../api/admin/' + resource + query, {
       method, mode: 'same-origin', credentials: 'omit', cache: 'no-store', redirect: 'error',
       headers: { Authorization: 'Bearer ' + token, Accept: 'application/json', ...(method === 'GET' ? {} : { 'Content-Type': 'application/json' }) },
-      ...(body === undefined ? {} : { body: JSON.stringify(body) }), signal: AbortSignal.timeout(10000),
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }), signal: AbortSignal.timeout(resource === 'publish' ? 60000 : 10000),
     });
     if (session !== generation || !current()) throw stale();
     if ([401, 403].includes(response.status)) {
@@ -132,9 +142,11 @@ async function privateAPI(query = '', method = 'GET', body, session = generation
     const data = await response.json().catch(() => null);
     if (session !== generation || !current()) throw stale();
     if (!response.ok || data?.ok !== true) {
-      const code = response.status === 409 ? 'conflict' : response.status === 404 ? 'not_found'
-        : data?.error?.code || data?.error || data?.code;
-      throw failure(['invalid_request', 'invalid_transition', 'conflict', 'not_found', 'auth_unavailable', 'unauthorized', 'forbidden'].includes(code) ? code : 'unavailable');
+      const reported = data?.error?.code || data?.error || data?.code;
+      const code = response.status === 409 ? (apiErrors.has(reported) ? reported : 'conflict') : response.status === 404 ? 'not_found' : reported;
+      const issues = data?.error?.issues || data?.issues;
+      throw failure(apiErrors.has(code) ? code : 'unavailable', Array.isArray(issues)
+        ? issues.filter(value => typeof value === 'string' && /^(?:profile\.(?:name|location|type|description)\.(?:he|en)|product\.(?:title|description|image\.alt)\.(?:he|en)|product\.(?:image|price)|rightsConfirmed)$/.test(value)).slice(0, 40) : [], response.status);
     }
     return data;
   } catch (error) {
@@ -164,6 +176,7 @@ function clearSession(message = 'disconnected') {
   listGeneration++;
   detailGeneration++;
   token = '';
+  businesses.reset();
   Object.assign(state, { connected: false, connecting: false, tab: 'requests', filter: 'new', rows: [], counts: null,
     cursor: null, selected: null, detail: null, events: [], listLoading: false, detailLoading: false,
     saving: false, conflict: false, loginStatus: message, listStatus: '', detailStatus: '', editorStatus: '', notice: '' });
@@ -189,7 +202,10 @@ function controls() {
   $('request-search').disabled = state.saving;
   for (const button of $('status-nav').querySelectorAll('button')) button.disabled = blocked || state.listLoading;
   for (const button of $('request-list').querySelectorAll('button')) button.disabled = state.saving;
-  for (const id of ['requests-tab', 'catalog-tab']) $(id).disabled = state.saving;
+  for (const id of ['requests-tab', 'catalog-tab']) $(id).disabled = state.saving || businesses.busy();
+  $('businesses-tab').disabled = !state.connected || state.saving || businesses.busy();
+  $('request-business').hidden = !state.detail || !eligible(state.detail.status);
+  $('request-business').disabled = !state.connected || !state.detail || state.saving || state.detailLoading || state.conflict || businesses.busy() || dirty();
   $('editor-fields').disabled = state.saving || state.detailLoading || !state.detail || state.conflict;
   $('save-update').disabled = !state.detail || state.conflict || state.saving || state.detailLoading || !dirty();
   $('delete-request').disabled = !state.detail || state.conflict || state.saving || state.detailLoading;
@@ -337,10 +353,11 @@ function render() {
   $('language-switch').lang = language === 'he' ? 'en' : 'he';
   $('requests-view').hidden = state.tab !== 'requests';
   $('catalog-view').hidden = state.tab !== 'catalog';
+  $('businesses-view').hidden = state.tab !== 'businesses' || !state.connected;
   $('login-panel').hidden = state.connected;
   $('dashboard').hidden = !state.connected;
   $('session-actions').hidden = !state.connected && !state.connecting;
-  for (const tab of ['requests', 'catalog']) {
+  for (const tab of ['requests', 'catalog', 'businesses']) {
     $(tab + '-tab').classList.toggle('active', state.tab === tab);
     $(tab + '-tab').setAttribute('aria-pressed', String(state.tab === tab));
   }
@@ -351,6 +368,7 @@ function render() {
   renderList();
   renderDetail(false);
   renderCatalog();
+  businesses.render();
   controls();
 }
 
@@ -412,10 +430,22 @@ $('connect-form').addEventListener('submit', event => {
 });
 $('disconnect').addEventListener('click', () => { clearSession(); $('github-token').focus(); });
 $('language-switch').addEventListener('click', () => { language = language === 'he' ? 'en' : 'he'; render(); });
-for (const tab of ['requests', 'catalog']) $(tab + '-tab').addEventListener('click', () => {
-  if (state.tab === tab || state.saving || !mayDiscard()) return;
+for (const tab of ['requests', 'catalog', 'businesses']) $(tab + '-tab').addEventListener('click', () => {
+  if (state.tab === tab || state.saving || businesses.busy() || (tab === 'businesses' && !state.connected) || !mayDiscard() || !businesses.mayLeave()) return;
   if (state.detail) { $('private-note').value = ''; state.editorStatus = ''; renderDetail(); }
   state.tab = tab; render();
+  if (tab === 'businesses') businesses.load();
+});
+$('request-business').addEventListener('click', async () => {
+  if (!state.connected || !state.detail || !eligible(state.detail.status) || state.saving || state.detailLoading || state.conflict || dirty()) return;
+  const record = state.detail, session = generation;
+  state.saving = true; controls();
+  try {
+    await businesses.createFromRequest(record, () => session === generation && state.selected === record.id);
+    if (session === generation && state.connected) { state.tab = 'businesses'; render(); }
+  } finally {
+    if (session === generation) { state.saving = false; render(); }
+  }
 });
 $('request-search').addEventListener('input', () => { renderList(); controls(); });
 $('catalog-search').addEventListener('input', renderCatalog);
@@ -470,6 +500,7 @@ $('delete-request').addEventListener('click', async () => {
     detailGeneration++;
     state.detail = null; state.events = []; state.selected = null; state.detailStatus = ''; state.editorStatus = ''; state.notice = 'deleted';
     state.rows = state.rows.filter(item => item.id !== record.id);
+    businesses.reset();
     $('private-note').value = '';
     renderDetail();
     await loadList();
@@ -480,7 +511,7 @@ $('delete-request').addEventListener('click', async () => {
     if (session === generation) { state.saving = false; render(); }
   }
 });
-window.addEventListener('beforeunload', event => { if (dirty()) { event.preventDefault(); event.returnValue = ''; } });
+window.addEventListener('beforeunload', event => { if (dirty() || businesses.dirty()) { event.preventDefault(); event.returnValue = ''; } });
 window.addEventListener('pagehide', () => clearSession());
 try {
   const response = await fetch('../admin/settings.json', { credentials: 'omit', cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(5000) });

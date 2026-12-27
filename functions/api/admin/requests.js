@@ -104,6 +104,11 @@ export async function onRequest({ request, env = {} }) {
     const row = await db.prepare('SELECT * FROM joining_requests WHERE id = ?').bind(input.id).first();
     if (!row) return fail('not_found', 404);
     if (row.version !== input.version) return fail('conflict', 409);
+    if (env.BUSINESS_WORKFLOW_ENABLED === 'true' && (request.method === 'DELETE' || !['approved', 'products'].includes(input.status))) {
+      const active = await db.prepare(`SELECT d.id FROM businesses b JOIN business_drafts d ON d.business_id = b.id
+        WHERE b.request_id = ? AND d.publication_state IN ('publishing', 'uncertain') LIMIT 1`).bind(input.id).first();
+      if (active) return fail('publication_pending', 409);
+    }
     if (request.method === 'DELETE') {
       const result = await db.prepare('DELETE FROM joining_requests WHERE id = ? AND version = ?').bind(input.id, input.version).run();
       return result.meta.changes ? json({ ok: true }) : fail('conflict', 409);
@@ -118,5 +123,6 @@ export async function onRequest({ request, env = {} }) {
         .bind(input.status, JSON.stringify(input.catalogProductIds), now, input.id, input.version),
     ]);
     return results[1].meta.changes ? json({ ok: true }) : fail('conflict', 409);
-  } catch { return fail('storage_unavailable', 503); }
+  } catch (error) { return fail(error.message?.includes('publication_pending') ? 'publication_pending' : 'storage_unavailable',
+    error.message?.includes('publication_pending') ? 409 : 503); }
 }
