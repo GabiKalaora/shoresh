@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import { normalizeCatalog } from '../catalog-model.js';
+import { products as catalogProducts } from '../catalog-data.js';
 import { normalizePublicBusinesses, publicBusiness, publicationIssues } from '../business-model.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -31,7 +32,7 @@ const productFields = {
   label: { he: '\u05de\u05d5\u05e6\u05e8 \u05d1\u05d3\u05d9\u05d5\u05e0\u05d9 \u05dc\u05d1\u05d3\u05d9\u05e7\u05d4', en: 'Fictional test product' },
   details: { he: '\u05e6\u05e0\u05e6\u05e0\u05ea \u05d1\u05d3\u05d9\u05e7\u05d4 \u05d1\u05d3\u05d9\u05d5\u05e0\u05d9\u05ea', en: 'Fictional test jar' },
 };
-const image = { src: './assets/honey.webp', alt: {
+const image = { src: catalogProducts.find(product => product.id === 'honey')?.image.src, alt: {
   he: '\u05ea\u05de\u05d5\u05e0\u05ea \u05d3\u05d1\u05e9 \u05de\u05d9\u05d9\u05e6\u05d2\u05ea \u05dc\u05d1\u05d3\u05d9\u05e7\u05d4 \u05d1\u05d3\u05d9\u05d5\u05e0\u05d9\u05ea', en: 'Representative honey image for a fictional test' },
 };
 const resultKeys = new Set(['publicationEnabled', 'legacyPublicationBlocked', 'seeded', 'contacting', 'pilot', 'approved',
@@ -43,6 +44,7 @@ const resultKeys = new Set(['publicationEnabled', 'legacyPublicationBlocked', 's
 const screenshotPattern = /^(?:preview-(?:he|en)|storefront-(?:he|en)-(?:1440|390|320))\.png$/;
 const errorNames = new Set(['Error', 'TypeError', 'ReferenceError', 'SyntaxError', 'RangeError', 'URIError', 'EvalError']);
 let mode = 'invalid', branch, target, token = '', browser, evidence, evidenceDir, evidenceFile;
+let restartEvidence;
 const pageErrors = [];
 
 class DriverError extends Error {
@@ -191,7 +193,7 @@ async function preview(page, language) {
   const img = dialog.locator('img');
   check(await img.getAttribute('alt') === image.alt[language], 'PREVIEW_IMAGE_FAILED');
   await img.evaluate(img => img.decode());
-  check(await img.evaluate(img => img.naturalWidth > 0 && new URL(img.src).pathname === '/assets/honey.webp'), 'PREVIEW_IMAGE_FAILED');
+  check(await img.evaluate((img, pathname) => img.naturalWidth > 0 && new URL(img.src).pathname === pathname, new URL(image.src, target).pathname), 'PREVIEW_IMAGE_FAILED');
   check(await dialog.locator('.business-issues li').count() === 0, 'PREVIEW_ISSUES');
   await screenshot(page, dialog, 'preview-' + language + '.png');
   await page.locator('#business-preview-close').click();
@@ -297,6 +299,7 @@ async function publish() {
   check(equal((await detail()).business.profile, profile), 'PROFILE_NOT_SAVED');
   await progress('profile-saved', { profileSaved: true });
   await enabled(page, '#business-new-draft');
+  await progress('creating-draft');
   await page.locator('#business-new-draft').click();
   for (const field of ['title', 'description', 'label', 'details', 'alt']) for (const language of ['he', 'en']) {
     await page.locator('#draft-' + field + '-' + language).fill((field === 'alt' ? image.alt : productFields[field])[language]);
@@ -307,6 +310,7 @@ async function publish() {
   await page.locator('#draft-fulfillment').selectOption('standard');
   await page.locator('#draft-image').selectOption(image.src);
   await page.locator('#draft-rights').check();
+  await progress('draft-fields-filled');
   await enabled(page, '#business-save-draft');
   await page.locator('#business-save-draft').click();
   await saved(page, '#business-save-draft');
@@ -425,7 +429,7 @@ async function storefrontCard(page, language) {
   await card.scrollIntoViewIfNeeded();
   await img.evaluate(img => img.decode());
   check(await img.getAttribute('alt') === image.alt[language]
-    && await img.evaluate(img => img.naturalWidth > 0 && new URL(img.src).pathname === '/assets/honey.webp'), 'STOREFRONT_IMAGE_FAILED');
+    && await img.evaluate((img, pathname) => img.naturalWidth > 0 && new URL(img.src).pathname === pathname, new URL(image.src, target).pathname), 'STOREFRONT_IMAGE_FAILED');
   check(await page.locator('html').getAttribute('lang') === language
     && await page.locator('html').getAttribute('dir') === (language === 'he' ? 'rtl' : 'ltr'), 'STOREFRONT_DIRECTION_FAILED');
   return card;
@@ -444,7 +448,7 @@ async function verifyStorefront() {
     check(response.status === 401, 'ANONYMOUS_PRIVATE_API_NOT_401');
     await response.body?.cancel();
   }
-  const response = await fetch(target + '/assets/honey.webp', { credentials: 'omit', redirect: 'error',
+  const response = await fetch(new URL(image.src, target), { credentials: 'omit', redirect: 'error',
     cache: 'no-store', signal: AbortSignal.timeout(15000) });
   check(response.ok && /^image\/webp(?:;|$)/i.test(response.headers.get('Content-Type') || ''), 'PUBLIC_IMAGE_UNHEALTHY');
   await response.body?.cancel();
@@ -500,12 +504,14 @@ async function verifyStorefront() {
 }
 
 try {
-  check(process.argv.length === 3 && ['publish', 'verify-storefront'].includes(process.argv[2]), 'INVALID_MODE');
+  const restart = process.argv.length === 4 && process.argv[3] === '--restart-before-publication' && process.argv[2] === 'publish';
+  check((process.argv.length === 3 || restart) && ['publish', 'verify-storefront'].includes(process.argv[2]), 'INVALID_MODE');
   mode = process.argv[2];
   branch = process.env.E2E_PUBLICATION_BRANCH;
   check(typeof branch === 'string' && branchPattern.test(branch), 'UNSAFE_PUBLICATION_BRANCH');
   check(process.env.E2E_PUBLICATION_CONFIRM === branch, 'PUBLICATION_NOT_CONFIRMED');
   target = 'https://' + branch + '.shoresh-israel.pages.dev';
+  check(typeof image.src === 'string' && /^\.\/assets\/[a-zA-Z0-9/_-]+\.webp$/.test(image.src), 'INVALID_CATALOG_IMAGE');
   check(new URL(target).origin === target && new URL(target).hostname === branch + '.shoresh-israel.pages.dev', 'UNSAFE_PUBLICATION_URL');
   check(!process.env.DEBUG && !process.env.PWDEBUG && !process.env.GH_DEBUG
     && !process.env.NODE_OPTIONS, 'UNSAFE_DEBUG_ENVIRONMENT');
@@ -517,8 +523,16 @@ try {
     check((await lstat(directory)).isDirectory() && !(await lstat(directory)).isSymbolicLink(), 'UNSAFE_EVIDENCE_DIRECTORY');
   }
   if (mode === 'publish') {
-    await writeFile(evidenceFile, '', { flag: 'wx', mode: 0o600 }).catch(() => { throw new DriverError('EVIDENCE_EXISTS_OR_UNWRITABLE'); });
-    evidence = { version: 1, branch, targetURL: target, mode, phase: 'starting', result: 'IN_PROGRESS', results: {}, screenshots: [], pageErrors: [] };
+    if (restart) {
+      check((await lstat(evidenceFile)).isFile() && !(await lstat(evidenceFile)).isSymbolicLink(), 'UNSAFE_EVIDENCE_FILE');
+      restartEvidence = JSON.parse(await readFile(evidenceFile, 'utf8'));
+      check(restartEvidence.branch === branch && restartEvidence.targetURL === target && restartEvidence.result === 'FAIL'
+        && !restartEvidence.results?.publicationRequested && !restartEvidence.commit
+        && shaPattern.test(restartEvidence.branchBefore || '') && shaPattern.test(restartEvidence.mainBefore || ''), 'RESTART_NOT_SAFE');
+    } else {
+      await writeFile(evidenceFile, '', { flag: 'wx', mode: 0o600 }).catch(() => { throw new DriverError('EVIDENCE_EXISTS_OR_UNWRITABLE'); });
+      evidence = { version: 1, branch, targetURL: target, mode, phase: 'starting', result: 'IN_PROGRESS', results: {}, screenshots: [], pageErrors: [] };
+    }
   } else {
     check((await lstat(evidenceFile)).isFile() && !(await lstat(evidenceFile)).isSymbolicLink(), 'UNSAFE_EVIDENCE_FILE');
     evidence = readEvidence(JSON.parse(await readFile(evidenceFile, 'utf8')));
@@ -530,16 +544,25 @@ try {
   check(gh(['api', '--hostname', 'github.com', 'user', '--jq', '.login']) === 'GabiKalaora', 'GITHUB_OWNER_MISMATCH');
   token = gh(['auth', 'token', '--hostname', 'github.com']);
   check(/^(?:github_pat_[A-Za-z0-9_]{20,240}|(?:ghp|gho)_[A-Za-z0-9]{20,100})$/.test(token), 'UNSUPPORTED_OWNER_TOKEN');
+  if (restartEvidence) {
+    check(await head(branch) === restartEvidence.branchBefore && await head('main') === restartEvidence.mainBefore, 'RESTART_REF_CHANGED');
+    await rename(evidenceFile, path.join(evidenceDir, 'evidence-failed-' + Date.now() + '.json'));
+    await writeFile(evidenceFile, '', { flag: 'wx', mode: 0o600 });
+    evidence = { version: 1, branch, targetURL: target, mode, phase: 'starting', result: 'IN_PROGRESS', results: {}, screenshots: [], pageErrors: [] };
+    await saveEvidence();
+  }
   if (mode === 'publish') await publish();
   else await verifyStorefront();
 } catch (error) {
   const code = error instanceof DriverError ? error.code : 'DRIVER_FAILED';
+  const detail = code === 'DRIVER_FAILED' ? String(error.message || '').split(token || '\u0000').join('[REDACTED]').slice(0, 500) : undefined;
   if (evidence) {
     evidence.result = 'FAIL';
     evidence.errorCode = code;
+    if (detail) evidence.errorDetail = detail;
     await saveEvidence().catch(() => {});
   }
-  console.error(JSON.stringify({ mode, code }));
+  console.error(JSON.stringify({ mode, code, phase: evidence?.phase, detail }));
   process.exitCode = 1;
 } finally {
   if (browser) await browser.close().catch(async () => {
