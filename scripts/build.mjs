@@ -5,7 +5,7 @@ import { syncFallbackCopy } from './sync-copy.mjs';
 await syncFallbackCopy();
 const preview = process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== 'main';
 const workflow = process.env.ADMIN_WORKFLOW_BUILD === 'true';
-const files = ['index.html', 'styles.css', 'theme.css', 'font.css', 'app.js', 'contact-model.js', 'contact-dialog.js', 'presentation-model.js', 'market.js', 'cart-model.js', 'branded-url.js', 'catalog-data.js', 'catalog-model.js', 'config.js', 'schedule.js', 'translations.js'];
+const files = ['index.html', 'styles.css', 'theme.css', 'font.css', 'app.js', 'contact-model.js', 'contact-dialog.js', 'presentation-model.js', 'market.js', 'business-data.js', 'cart-model.js', 'branded-url.js', 'catalog-data.js', 'catalog-model.js', 'config.js', 'schedule.js', 'translations.js'];
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
 for (const file of files) await copyFile(file, 'dist/' + file);
@@ -16,6 +16,7 @@ if (!preview && !storeConfig.presentationMode) await cp('admin', 'dist/admin', {
 if (workflow) {
   await cp('manage', 'dist/manage', { recursive: true });
   await copyFile('joining-workflow-model.js', 'dist/joining-workflow-model.js');
+  await copyFile('business-model.js', 'dist/business-model.js');
   await cp('admin', 'dist/admin', { recursive: true });
   const settings = JSON.parse(await readFile('admin/settings.json', 'utf8'));
   await writeFile('dist/admin/settings.json', JSON.stringify({ ...settings, catalogWritesEnabled: !preview }, null, 2) + '\n');

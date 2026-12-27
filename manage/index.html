@@ -11,6 +11,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../font.css">
   <link rel="stylesheet" href="./manage.css">
+  <link rel="stylesheet" href="./businesses.css">
   <script type="module" src="./manage.js"></script>
 </head>
 <body>
@@ -30,6 +31,7 @@
     </div>
     <nav class="view-nav" data-label="views" aria-label="תצוגות">
       <button id="requests-tab" class="view-tab active" type="button" aria-pressed="true" aria-controls="requests-view" data-i18n="requestsTab">בקשות הצטרפות</button>
+      <button id="businesses-tab" class="view-tab" type="button" disabled aria-pressed="false" aria-controls="businesses-view" data-i18n="businessesTab">עסקים ומוצרים פרטיים</button>
       <button id="catalog-tab" class="view-tab" type="button" aria-pressed="false" aria-controls="catalog-view" data-i18n="catalogTab">הקטלוג הציבורי</button>
       <span class="nav-note" data-i18n="privateNote">בקשות והערות נשארות פרטיות</span>
     </nav>
@@ -48,13 +50,15 @@
           <section class="detail-panel" aria-labelledby="detail-heading"><div id="detail-empty" class="detail-empty"><span class="seed-mark" aria-hidden="true"></span><h2 data-i18n="selectHeading">כל חיבור מתחיל בהקשבה.</h2><p data-i18n="selectText">בחרו בקשה כדי לקרוא את הפרטים ולתכנן את הצעד הבא.</p></div><p id="detail-status" class="status" role="status" aria-live="polite"></p>
             <div id="detail-content" hidden><div class="detail-top"><div><p id="request-reference" class="eyebrow" dir="ltr"></p><h2 id="detail-heading" tabindex="-1" dir="auto"></h2><p id="request-location" class="fine-print" dir="auto"></p></div><span id="request-stage" class="stage-badge"></span></div><dl id="contact-details" class="contact-details"></dl><section class="description-block"><h3 data-i18n="description">על העסק</h3><p id="request-message" class="plain-text" dir="auto"></p></section>
               <form id="update-form" method="post"><fieldset id="editor-fields"><legend data-i18n="nextStep">הצעד הבא</legend><label for="next-stage" data-i18n="stageLabel">שלב הבקשה</label><select id="next-stage"></select><p class="fine-print" data-i18n="productsMeaning">״מוצרים לפרסום״ הוא שלב הכנה בלבד. הוא אינו מפרסם דבר בחנות.</p><details id="association-panel" class="association-panel"><summary><span data-i18n="association">שיוך מוצרים ציבוריים · רשות</span><span id="association-count" class="count-chip"></span></summary><p id="association-help" class="fine-print" data-i18n="associationHelp">שיוך זמין רק לעסק מאושר או למוצרים לפרסום, עד 50 מוצרים. מעבר לשלב אחר מסיר את השיוכים הפרטיים בשמירה, לא את המוצרים בקטלוג.</p><div id="association-options" class="association-options"></div></details><div class="note-label"><label for="private-note" data-i18n="noteLabel">הערה פרטית לצעד הזה</label><span id="note-count" class="fine-print" dir="ltr">0 / 1500</span></div><textarea id="private-note" rows="4" maxlength="1500" dir="auto" data-placeholder="notePlaceholder" placeholder="מה סוכם, ומה כדאי לזכור להמשך?" aria-describedby="note-count note-help editor-status"></textarea><p id="note-help" class="fine-print" data-i18n="noteHelp">ההערה מצטרפת להיסטוריה הפרטית. היא לא נשלחת למבקש.</p><div class="save-row"><button id="save-update" class="primary-button" type="submit" data-i18n="save">שמירת הצעד</button><span class="fine-print" data-i18n="privateSave">נשמר רק במאגר הבקשות הפרטי</span></div></fieldset><p id="editor-status" class="status" role="status" aria-live="polite"></p></form>
+              <div class="save-row"><button id="request-business" class="secondary-button" type="button" hidden data-i18n="requestBusiness">יצירה או פתיחה של עסק פרטי</button></div>
               <details class="timeline-panel" open><summary data-i18n="history">היסטוריה והערות</summary><ol id="request-history" class="timeline"></ol></details>
-              <details class="danger-zone"><summary data-i18n="deleteHeading">מחיקת בקשה</summary><p class="fine-print" data-i18n="deleteWarning">מחיקה לצמיתות מסירה את הבקשה ואת כל ההערות הפרטיות. היא אינה מחזירה הודעות דוא״ל שכבר נשלחו.</p><button id="delete-request" class="danger-button" type="button" data-i18n="delete">מחיקה לצמיתות</button></details>
+              <details class="danger-zone"><summary data-i18n="deleteHeading">מחיקת בקשה</summary><p class="fine-print" data-i18n="deleteWarning">מחיקה לצמיתות מסירה גם את הפרופיל והטיוטות הפרטיים המקושרים. עותקים ציבוריים ב־GitHub אינם מוסרים, ודוא״ל שכבר נשלח אינו מוחזר.</p><button id="delete-request" class="danger-button" type="button" data-i18n="delete">מחיקה לצמיתות</button></details>
             </div>
           </section>
         </div>
       </section>
     </section>
+    <section id="businesses-view" hidden aria-labelledby="businesses-tab"></section>
     <section id="catalog-view" hidden aria-labelledby="catalog-tab"><div class="catalog-heading"><div><p class="eyebrow" data-i18n="catalogEyebrow">מה שכבר נמצא על המדף</p><h2 data-i18n="catalogHeading">הקטלוג הציבורי.</h2></div><span class="stage-badge" data-i18n="readOnly">קריאה בלבד</span></div><p class="catalog-notice" data-i18n="catalogNotice">אלו המוצרים מהקטלוג הציבורי, לא מבקשות ההצטרפות. הקישור לסטודיו זמין רק בסביבת סקירת הענף שהופעלה במפורש, לקריאה בלבד; פרסום הקטלוג חסום בסקירה.</p><label for="catalog-search" class="search-label" data-i18n="catalogSearchLabel">חיפוש בקטלוג הציבורי</label><input id="catalog-search" class="catalog-search" type="search" data-placeholder="catalogSearchPlaceholder" placeholder="שם מוצר" autocomplete="off"><p id="catalog-count" class="fine-print" aria-live="polite"></p><div id="public-catalog" class="public-catalog"></div></section>
     <noscript><p class="status">יש להפעיל JavaScript כדי להתחבר. אין כאן נתוני בקשות ציבוריים. Enable JavaScript to connect; request records are private.</p></noscript>
   </main>

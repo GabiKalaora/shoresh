@@ -44,6 +44,8 @@ Production uses the dedicated `shoresh-joining` D1 database with `migrations/000
 
 ## Owner Catalog
 
+The [business/profile and private-draft workflow](BUSINESS_PUBLISHING.md) extends approved requests in Production. Its separate workflow/publication flags and migration are required. Ordinary local/preview environments remain non-publishing; the restricted e2e target uses its own database and branch.
+
 The public catalog tab is read-only. In Production it links to the owner product editor at https://shoresh-israel.pages.dev/admin/. The editor checks the GitHub owner and writes products/photos to the public repository only after an explicit save or publish action. Product drafts are public source data even when omitted from the storefront; never place applicant details or private notes there.
 
 Catalog changes trigger a normal main deployment. Request-stage changes do not create products, publish businesses or send approval emails. Existing products can be associated privately for planning; real business profiles and their public product relationships still require verified content and a deliberate publishing workflow. Non-main preview builds disable catalog saves and publication in both the UI and GitHub client.

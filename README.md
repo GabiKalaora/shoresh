@@ -17,6 +17,8 @@ Customer and farm-owner contact use the public email in **config.js**. Customer 
 
 ## Joining Requests
 
+Approved requests extend into [private business profiles, product drafts and bilingual previews](BUSINESS_PUBLISHING.md). Production publication is a separate confirmed operation; local and ordinary preview publication remains disabled. The isolated e2e target is configured separately. Existing credentials are unchanged, and the e2e test product is not imported into main.
+
 The approved main site includes an expandable **Request to join SHORESH** (**הגשת בקשת הצטרפות לשורש**) form for shops, farms and producers, opening and closing where the action is selected without a modal overlay. Required fields are business name, location, at least one product category, contact person's name, email and a short business description; phone is optional. Product choices use the eight featured market categories plus Other. A request is not automatic approval, account creation, an order or a payment.
 
 The homepage shows three brief benefits and a visible owner-responsibility summary. Detailed pilot information is collapsed under **Pilot details and responsibilities**, separate from the joining-form dropdown. The SHORESH owner will be responsible for delivery and collection, cold-chain handling and customer service. Preparation, packing and operating details remain to agree; operational services are not active in this demo. There are no agreed commissions, prices, coverage or service-level commitments.
@@ -29,7 +31,7 @@ The market now has independent category pages and one shared cart. Examples: [Ch
 
 Add products from multiple categories, adjust quantities and choose one city/date for the cart. The cart is saved in the visitor’s browser, with current prices calculated from the catalog. A Friday-only product restricts a mixed cart to common Friday dates; removing it restores ordinary weekday choices. Example checkout displays a simulated summary; real checkout remains inactive. No order is submitted by this presentation.
 
-Category and cart HTML is rebuilt into the ignored **generated/** directory during sync/build, then copied into **dist/**. Product source remains **content/products.json**. Update product types and content in source; the prototype owner studio is not deployed. Details are in [COMMERCE_FEATURES.md](COMMERCE_FEATURES.md).
+Category and cart HTML is rebuilt into the ignored **generated/** directory during sync/build, then copied into **dist/**. Public product source remains **content/products.json** and public business profiles use **content/businesses.json**. Private business/product drafts stay in D1 until explicit publication. Details are in [COMMERCE_FEATURES.md](COMMERCE_FEATURES.md) and [BUSINESS_PUBLISHING.md](BUSINESS_PUBLISHING.md).
 
 A fast, bilingual concept market for produce boxes, cheeses, breads, honey, olive oil, wines and pickles, with a dedicated Friday Box. The presentation uses fictional makers and offers while keeping Israel as the intended future region. The storefront has no framework/runtime dependencies; the optional direct-contact API is separate and needs private service configuration.
 
