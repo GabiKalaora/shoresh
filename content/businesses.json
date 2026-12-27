@@ -1,4 +1,26 @@
 {
   "version": 1,
-  "businesses": []
+  "businesses": [
+    {
+      "id": "business-63895b49-3754-43bd-995f-f096d8816c77",
+      "name": {
+        "he": "מכוורת בדיקת פרסום",
+        "en": "Publication Test Apiary"
+      },
+      "location": {
+        "he": "אזור בדיקה בדיוני",
+        "en": "Fictional test area"
+      },
+      "type": {
+        "he": "מכוורת בדיונית לבדיקה",
+        "en": "Fictional test apiary"
+      },
+      "description": {
+        "he": "עסק בדיוני לבדיקת פרסום בלבד.",
+        "en": "Explicitly fictional business for publication testing only."
+      },
+      "category": "honey",
+      "fictional": true
+    }
+  ]
 }
