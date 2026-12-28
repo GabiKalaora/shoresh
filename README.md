@@ -73,6 +73,8 @@ Replace sample packages and prices with real offers and photos; connect checkout
 
 ## Nationwide collection
 
+Regional supplier research and onboarding are organized under [customer-relations](customer-relations/README.md): [Hebrew market report](customer-relations/MARKET_RESEARCH_JUDEAN_GUSH_HE.md), [all candidate profiles in PDF](customer-relations/SHORESH_MARKET_ONBOARDING_HE.pdf), and [filterable lead data](customer-relations/MARKET_LEADS_JUDEAN_GUSH.csv). These are research candidates, not approved suppliers or storefront records.
+
 The delivery regions are planning examples covering Jerusalem and the Judean Hills, Central Israel, the Sharon, the North, and the South. Confirm towns, arrival times, and fees before opening orders. Fictional example offers include honey (₪39), olive oil (₪59), and red wine (₪85); these are not supplier quotes. All products and payments remain in presentation mode. Wine is presented for adults aged 18 and above.
 
 ## Owner Studio
