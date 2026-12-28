@@ -9,6 +9,7 @@ import { normalizeCatalog } from '../catalog-model.js';
 import { storeConfig } from '../config.js';
 import { cartDeliveryDates } from '../cart-model.js';
 import { exampleOrder } from '../presentation-model.js';
+import { dynamicEnglish, hebrew } from '../translations.js';
 
 test('Presentation makers are fictional, internally linked and consistently assigned', async () => {
   const catalog = normalizeCatalog(JSON.parse(await readFile(new URL('../content/products.json', import.meta.url), 'utf8')));
@@ -16,6 +17,42 @@ test('Presentation makers are fictional, internally linked and consistently assi
   assert.equal(ids.size, producers.length);
   assert.ok(producers.every(producer => producer.fictional === true && !producer.source && categories.some(category => category.id === producer.category)));
   assert.ok(catalog.products.every(product => !product.producerId || ids.has(product.producerId)));
+});
+
+test('Storefront copy stays clean while checkout explicitly submits no order or payment', async () => {
+  const catalog = normalizeCatalog(JSON.parse(await readFile(new URL('../content/products.json', import.meta.url), 'utf8')));
+  const demoCopy = /להמחשה|לדוגמה|פיקטיבי|בדיוני|\b(?:fictional|illustrative|example|demo|simulation)\b/i;
+  for (const language of ['he', 'en']) {
+    const copy = language === 'he' ? hebrew : dynamicEnglish;
+    for (const key of ['announcement', 'fridayPriceNote', 'producerFilter', 'allProducers', 'producerInspiration',
+      'producersEyebrow', 'producersIntro', 'producerDirectory', 'growIntro', 'mapFootnote',
+      'deliveryPreviewNote', 'faq1Answer', 'cartPaymentInactive', 'exampleCheckout', 'exampleCheckoutRequired',
+      'exampleOrderTitle', 'exampleOrderNotice', 'exampleOrderProducts', 'exampleDeliveryFee', 'exampleOrderTotal', 'exampleBackToCart']) {
+      assert.equal(typeof copy[key], 'string', key);
+      assert.doesNotMatch(copy[key], demoCopy, key);
+    }
+    for (const product of catalog.products) {
+      for (const field of ['description', 'label', 'details']) assert.doesNotMatch(product[field][language], demoCopy, product.id);
+    }
+    for (const producer of producers) {
+      for (const field of ['location', 'description']) assert.doesNotMatch(producer[field][language], demoCopy, producer.id);
+    }
+  }
+  for (const copy of [dynamicEnglish, hebrew]) {
+    for (const key of ['cartPaymentInactive', 'exampleOrderNotice']) {
+      assert.match(copy[key], /No order is submitted|לא נשלחת הזמנה/i);
+      assert.match(copy[key], /no payment is collected|לא מתבצע חיוב/i);
+      assert.match(copy[key], /no delivery is booked|לא מוזמן משלוח|הזמנת משלוח/i);
+    }
+  }
+  for (const path of ['index.html', 'generated/shop/index.html', 'generated/cart/index.html',
+    ...categories.filter(category => category.id !== 'all').map(category => 'generated/categories/' + category.slug + '/index.html')]) {
+    const html = await readFile(new URL('../' + path, import.meta.url), 'utf8');
+    assert.doesNotMatch(html, /data-i18n="(?:sampleBadge|collectionNote|fictionalMaker|producerSourceNote)"/, path);
+    assert.match(html, /data-i18n="exampleOrderNotice"/, path);
+  }
+  assert.equal(storeConfig.presentationMode, true);
+  assert.ok(catalog.products.every(product => !product.paymentUrl));
 });
 
 const products = [

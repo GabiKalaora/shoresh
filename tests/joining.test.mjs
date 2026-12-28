@@ -85,11 +85,11 @@ test('Pilot copy assigns logistics and customer service to the SHORESH owner wit
   assert.match(dynamicEnglish.growPilotOperationsText, /SHORESH owner will be responsible/);
   assert.match(dynamicEnglish.growPilotOperationsText, /delivery and collection/);
   assert.match(dynamicEnglish.growPilotOperationsText, /cold-chain handling and customer service/);
-  assert.match(dynamicEnglish.growPilotOperationsText, /not active in this demo/);
+  assert.match(dynamicEnglish.growPilotOperationsText, /not active yet/);
   assert.match(hebrew.growPilotOperationsText, /בעל המיזם יהיה אחראי/);
   assert.match(hebrew.growPilotOperationsText, /משלוח ואיסוף/);
   assert.match(hebrew.growPilotOperationsText, /לשרשרת הקירור ולשירות הלקוחות/);
-  assert.match(hebrew.growPilotOperationsText, /אינם פעילים בדמו/);
+  assert.match(hebrew.growPilotOperationsText, /אינם פעילים/);
 });
 
 test('Compact introduction keeps owner responsibilities visible and pilot details collapsed', async () => {

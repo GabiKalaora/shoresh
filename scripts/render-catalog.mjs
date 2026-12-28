@@ -53,7 +53,7 @@ export async function writeCatalogPages() {
   html = html.replace(/(<select id="order-product"[^>]*>)[\s\S]*?(<\/select>)/, (match,start,end)=>start+options+end);
   const profiles = producers.map(producer => '<article class="producer-card"><p class="eyebrow" data-maker="' + producer.id + '" data-maker-field="type">' + escapeHtml(producer.type.he) + '</p>'
     + '<h3 data-maker="' + producer.id + '" data-maker-field="name">' + escapeHtml(producer.name.he) + '</h3><p class="producer-location" data-maker="' + producer.id + '" data-maker-field="location">' + escapeHtml(producer.location.he) + '</p>'
-    + '<p data-maker="' + producer.id + '" data-maker-field="description">' + escapeHtml(producer.description.he) + '</p><p class="producer-demo-label" data-i18n="fictionalMaker">' + escapeHtml(hebrew.fictionalMaker) + '</p><a class="text-link" href="' + categoryPath(producer.category) + '"><span data-i18n="producerDirectory">' + escapeHtml(hebrew.producerDirectory) + '</span>' + arrow + '</a></article>').join('\n');
+    + '<p data-maker="' + producer.id + '" data-maker-field="description">' + escapeHtml(producer.description.he) + '</p><a class="text-link" href="' + categoryPath(producer.category) + '"><span data-i18n="producerDirectory">' + escapeHtml(hebrew.producerDirectory) + '</span>' + arrow + '</a></article>').join('\n');
   html = html.replace(/<!-- producers:start -->[\s\S]*?<!-- producers:end -->/, () => '<!-- producers:start -->\n<div class="producers-grid">' + profiles + '</div>\n<!-- producers:end -->');
   html = html.replace(/(<strong\b[^>]*data-price="([^"]+)"[^>]*>)[\s\S]*?(<\/strong>)/g,
     (match, start, id, end) => { const product=products.find(item=>item.id===id);return product?start+escapeHtml(money(product.price))+end:match; });

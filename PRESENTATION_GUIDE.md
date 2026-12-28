@@ -24,10 +24,10 @@ All eight maker profiles, product names, contents, prices and the sample deliver
 
 ## Three-Minute Walkthrough
 
-1. **0:00-0:20:** Show the homepage and its eight categories. Point out the concept-demo notice and the Friday Box.
-2. **0:20-0:50:** Open a category, filter its products, and open a product dialog. Explain the fictional maker label and that real content needs producer approval.
+1. **0:00-0:20:** Show the homepage, its eight categories and the Friday Box. Explain verbally that this is a simulation: repeated demo labels have been removed from the storefront for presentation.
+2. **0:20-0:50:** Open a category, filter its products, and open a product dialog. Explain that the makers are fictional and real content needs producer approval.
 3. **0:50-1:20:** Add products from two categories, including the Friday Box if useful. Open the cart, change quantities, and choose a planning-example city/date.
-4. **1:20-1:50:** Select **Review example order**. Show products, subtotal, date and the illustrative delivery fee. Say explicitly that this creates no order, collects no personal/payment details and charges nothing.
+4. **1:20-1:50:** Select **Review order summary**. Show products, subtotal, date and the illustrative delivery fee. The summary notice states that this creates no order, collects no personal/payment details, books no delivery and charges nothing.
 5. **1:50-2:20:** Return to [the proposed pilot](index.html#grow-with-us). Show the brief benefits and visible owner-responsibility summary. Expand **Pilot details and responsibilities** only if needed. The SHORESH owner will handle delivery and collection, cold chain and customer service; preparation, packing and operating details still need agreement. These services are not active in the demo. No commission, prices, coverage or service levels are committed.
 6. **2:20-3:00:** Expand **Request to join SHORESH** (**הגשת בקשת הצטרפות לשורש**) in the same page location, without leaving the section or opening a modal. Show required shop/farm/business name, location, at least one product category, contact person's name, email and short business description; phone is optional. Categories match the eight market entrances plus Other. Collapse and reopen to show that the draft fields are retained. A request is not approval, an account, an order or a payment. When website sending is unavailable, prepare an email draft instead; neither a draft nor an on-site acceptance proves inbox receipt.
 

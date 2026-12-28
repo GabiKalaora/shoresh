@@ -11,16 +11,16 @@ export const products = [
       "en": "Seasonal Colours Box"
     },
     "description": {
-      "he": "מארז לדוגמה של ירקות לבישול, עלים לסלט ופירות עונתיים. רעיון צבעוני לארוחות השבוע.",
-      "en": "An illustrative box of cooking vegetables, salad leaves and seasonal fruit. A colourful idea for the week's meals."
+      "he": "מארז של ירקות לבישול, עלים לסלט ופירות עונתיים. צבע וטעם לארוחות השבוע.",
+      "en": "A box of cooking vegetables, salad leaves and seasonal fruit. Colour and flavour for the week's meals."
     },
     "label": {
       "he": "מהשדה למטבח",
       "en": "FROM FIELD TO KITCHEN"
     },
     "details": {
-      "he": "תכולה לדוגמה · כ־5 ק״ג · ל־2–3 אנשים",
-      "en": "Example contents · Approx. 5 kg · 2–3 people"
+      "he": "כ־5 ק״ג · ל־2–3 אנשים",
+      "en": "Approx. 5 kg · 2–3 people"
     },
     "image": {
       "src": "./assets/harvest-box.webp",
@@ -46,16 +46,16 @@ export const products = [
       "en": "Village Flavours Selection"
     },
     "description": {
-      "he": "מבחר לדוגמה של לחם מחמצת, גבינות, זיתים, ממרח ושמן זית. רעיון לשולחן קטן של טעמים משותפים.",
-      "en": "An illustrative selection of sourdough, cheeses, olives, a spread and olive oil. An idea for a small sharing table."
+      "he": "מבחר של לחם מחמצת, גבינות, זיתים, ממרח ושמן זית. טעמים טובים לשולחן קטן ומשותף.",
+      "en": "A selection of sourdough, cheeses, olives, a spread and olive oil. Good flavours for a small table made for sharing."
     },
     "label": {
       "he": "כל הטוב על השולחן",
       "en": "A TABLE WORTH SHARING"
     },
     "details": {
-      "he": "תכולה לדוגמה · 5 פריטים · ל־2–3 אנשים · מכיל חלב וגלוטן",
-      "en": "Example contents · 5 items · 2–3 people · Contains milk and gluten"
+      "he": "5 פריטים · ל־2–3 אנשים · מכיל חלב וגלוטן",
+      "en": "5 items · 2–3 people · Contains milk and gluten"
     },
     "image": {
       "src": "./assets/cheese-board.webp",
@@ -81,16 +81,16 @@ export const products = [
       "en": "SHORESH Slow Friday Box"
     },
     "description": {
-      "he": "מארז שורש לדוגמה עם מחמצת, גבינות, דבש קטן, זיתים, ירקות וממרח. רעיון לארוחת שישי בנחת.",
-      "en": "An illustrative SHORESH box with sourdough, cheeses, a small honey jar, olives, vegetables and a spread. An idea for a slower Friday meal."
+      "he": "מארז שורש עם מחמצת, גבינות, דבש קטן, זיתים, ירקות וממרח. כל הטעמים לארוחת שישי בנחת.",
+      "en": "A SHORESH box with sourdough, cheeses, a small honey jar, olives, vegetables and a spread. A selection to savour over an unhurried Friday meal."
     },
     "label": {
       "he": "המסורת של שישי",
       "en": "THE FRIDAY RITUAL"
     },
     "details": {
-      "he": "תכולה לדוגמה · 6 פריטים · ל־3–4 אנשים · שישי בלבד · מכיל חלב וגלוטן",
-      "en": "Example contents · 6 items · 3–4 people · Fridays only · Contains milk and gluten"
+      "he": "6 פריטים · ל־3–4 אנשים · שישי בלבד · מכיל חלב וגלוטן",
+      "en": "6 items · 3–4 people · Fridays only · Contains milk and gluten"
     },
     "image": {
       "src": "./assets/cheese-board.webp",
@@ -116,16 +116,16 @@ export const products = [
       "en": "Family Abundance Box"
     },
     "description": {
-      "he": "מארז משפחתי לדוגמה של ירקות, פירות ועשבי תיבול. רעיון לבישולים, לסלטים ולקופסאות האוכל.",
-      "en": "An illustrative family box of vegetables, fruit and herbs. An idea for cooking, salads and lunchboxes."
+      "he": "מארז משפחתי של ירקות, פירות ועשבי תיבול. שפע לבישולים, לסלטים ולקופסאות האוכל.",
+      "en": "A family box of vegetables, fruit and herbs. Plenty to enjoy in home cooking, salads and lunchboxes."
     },
     "label": {
       "he": "יותר מקום לטוב",
       "en": "MORE GOOD THINGS"
     },
     "details": {
-      "he": "תכולה לדוגמה · כ־7 ק״ג · ל־4–5 אנשים",
-      "en": "Example contents · Approx. 7 kg · 4–5 people"
+      "he": "כ־7 ק״ג · ל־4–5 אנשים",
+      "en": "Approx. 7 kg · 4–5 people"
     },
     "image": {
       "src": "./assets/harvest-box.webp",
@@ -151,8 +151,8 @@ export const products = [
       "en": "Kitchen Greens Bundle"
     },
     "description": {
-      "he": "צרור לדוגמה של עלי סלט, ירוקים לבישול ועשבי תיבול. רעיון לתוספת ירוקה בארוחת הצהריים או הערב.",
-      "en": "An illustrative bundle of salad leaves, cooking greens and herbs. An idea for a green addition to lunch or dinner."
+      "he": "צרור של עלי סלט, ירוקים לבישול ועשבי תיבול. תוספת ירוקה לארוחת הצהריים או הערב.",
+      "en": "A bundle of salad leaves, cooking greens and herbs. A green addition to lunch or dinner."
     },
     "label": {
       "he": "טרי וירוק",
@@ -186,8 +186,8 @@ export const products = [
       "en": "Skillet Mushroom Medley"
     },
     "description": {
-      "he": "מארז פטריות גורמה לדוגמה למטבח הביתי. רעיון לצריבה במחבת, לריזוטו או לתבנית ירקות.",
-      "en": "An illustrative gourmet mushroom pack for home cooking. An idea for pan-searing, risotto or roasted vegetables."
+      "he": "מארז פטריות גורמה למטבח הביתי. לצריבה במחבת, לריזוטו או לתבנית ירקות.",
+      "en": "A gourmet mushroom pack for home cooking. Enjoy pan-seared, in risotto or with roasted vegetables."
     },
     "label": {
       "he": "משהו טוב צומח",
@@ -221,8 +221,8 @@ export const products = [
       "en": "Morning Soft Goat Cheese"
     },
     "description": {
-      "he": "גבינת עיזים רכה לדוגמה, בסגנון עדין למריחה. רעיון לפרוסת לחם עם ירקות או לצלחת בוקר.",
-      "en": "An illustrative soft goat cheese in a gentle, spreadable style. An idea for bread with vegetables or a breakfast plate."
+      "he": "גבינת עיזים רכה ועדינה למריחה. לפרוסת לחם עם ירקות או לצלחת בוקר.",
+      "en": "A mild, spreadable soft goat cheese. Enjoy on bread with vegetables or as part of a breakfast plate."
     },
     "label": {
       "he": "מהמחלבה",
@@ -256,8 +256,8 @@ export const products = [
       "en": "Sharing Cheese Trio"
     },
     "description": {
-      "he": "מבחר לדוגמה של שלוש גבינות בסגנונות טריים ובשלים. רעיון לצלחת משותפת לצד לחם וכוס יין.",
-      "en": "An illustrative trio of fresh and matured-style cheeses. An idea for a sharing plate with bread and a glass of wine."
+      "he": "מבחר של שלוש גבינות בסגנונות טריים ובשלים. לצלחת משותפת לצד לחם וכוס יין.",
+      "en": "A trio of fresh and matured-style cheeses. A sharing plate to enjoy with bread and a glass of wine."
     },
     "label": {
       "he": "פותחים ומשתפים",
@@ -291,8 +291,8 @@ export const products = [
       "en": "Golden Crust Sourdough"
     },
     "description": {
-      "he": "כיכר מחמצת כפרית לדוגמה עם קרום זהוב ופנים רך. רעיון לפרוסה עבה עם שמן זית או לטוסט של בוקר.",
-      "en": "An illustrative rustic sourdough with a golden crust and soft centre. An idea for thick slices with olive oil or morning toast."
+      "he": "כיכר מחמצת כפרית עם קרום זהוב ופנים רך. לפרוסה עבה עם שמן זית או לטוסט של בוקר.",
+      "en": "A rustic sourdough with a golden crust and soft centre. Enjoy thick slices with olive oil or toasted for breakfast."
     },
     "label": {
       "he": "מהתנור",
@@ -326,8 +326,8 @@ export const products = [
       "en": "Morning Spelt Sourdough"
     },
     "description": {
-      "he": "כיכר מחמצת כוסמין לדוגמה בסגנון כפרי. רעיון לפרוסות קלויות עם גבינה, דבש או ממרח.",
-      "en": "An illustrative rustic-style spelt sourdough. An idea for toasted slices with cheese, honey or a spread."
+      "he": "כיכר מחמצת כוסמין בסגנון כפרי. לפרוסות קלויות עם גבינה, דבש או ממרח.",
+      "en": "A rustic-style spelt sourdough. Enjoy toasted slices with cheese, honey or a favourite spread."
     },
     "label": {
       "he": "פרוסה של נחת",
@@ -361,8 +361,8 @@ export const products = [
       "en": "Meadow Wildflower Honey"
     },
     "description": {
-      "he": "צנצנת דבש פרחי בר לדוגמה בגוון זהוב. רעיון לזילוף על יוגורט, למריחה על לחם או לתה.",
-      "en": "An illustrative jar of golden wildflower honey. An idea for yoghurt, bread or a cup of tea."
+      "he": "צנצנת דבש פרחי בר בגוון זהוב. לזילוף על יוגורט, למריחה על לחם או לתה.",
+      "en": "A jar of golden wildflower honey. Drizzle over yoghurt, spread on bread or stir into a cup of tea."
     },
     "label": {
       "he": "מתיקות בצנצנת",
@@ -396,8 +396,8 @@ export const products = [
       "en": "Sweet Week Honey Jar"
     },
     "description": {
-      "he": "צנצנת דבש משפחתית לדוגמה למזווה. רעיון למתיקות בבישול, באפייה ובשולחן הבוקר.",
-      "en": "An illustrative family honey jar for the pantry. An idea for sweetness in cooking, baking and breakfast."
+      "he": "צנצנת דבש משפחתית למזווה. מתיקות לבישול, לאפייה ולשולחן הבוקר.",
+      "en": "A family honey jar for the pantry. A touch of sweetness for cooking, baking and breakfast."
     },
     "label": {
       "he": "טוב שיש בבית",
@@ -431,8 +431,8 @@ export const products = [
       "en": "Nabali Finishing Olive Oil"
     },
     "description": {
-      "he": "שמן זית נאבאלי לדוגמה בבקבוק לשולחן. רעיון לזילוף על סלט, לטבילת לחם ולסיום מנה.",
-      "en": "An illustrative bottle of Nabali olive oil for the table. An idea for salad, bread dipping or finishing a dish."
+      "he": "שמן זית נאבאלי בבקבוק לשולחן. לזילוף על סלט, לטבילת לחם ולסיום מנה.",
+      "en": "A bottle of Nabali olive oil for the table. Drizzle over salad, dip with bread or add a finishing touch to a dish."
     },
     "label": {
       "he": "מבית הבד",
@@ -466,8 +466,8 @@ export const products = [
       "en": "Home Kitchen Olive Oil"
     },
     "description": {
-      "he": "בקבוק שמן זית גדול לדוגמה לבישולי היומיום. רעיון לתבנית ירקות, לתבשילים ולארוחות משפחתיות.",
-      "en": "An illustrative larger olive oil bottle for everyday cooking. An idea for roast vegetables, stews and family meals."
+      "he": "בקבוק שמן זית גדול לבישולי היומיום. לתבנית ירקות, לתבשילים ולארוחות משפחתיות.",
+      "en": "A larger olive oil bottle for everyday cooking. For roast vegetables, stews and family meals."
     },
     "label": {
       "he": "לכל יום טוב",
@@ -501,8 +501,8 @@ export const products = [
       "en": "Easy Evening Red Wine"
     },
     "description": {
-      "he": "בקבוק יין אדום לדוגמה בסגנון פירותי. רעיון לארוחת ערב ולשיחה סביב השולחן.",
-      "en": "An illustrative red wine bottle in a fruity style. An idea for dinner and conversation around the table."
+      "he": "בקבוק יין אדום בסגנון פירותי. לארוחת ערב ולשיחה סביב השולחן.",
+      "en": "A bottle of fruity-style red wine. For dinner and conversation around the table."
     },
     "label": {
       "he": "מהכרם לשולחן",
@@ -536,8 +536,8 @@ export const products = [
       "en": "Gathering Red Wine Duo"
     },
     "description": {
-      "he": "צמד בקבוקי יין אדום לדוגמה לאירוח. רעיון לשולחן חברים או למארז מתנה.",
-      "en": "An illustrative pair of red wine bottles for sharing. An idea for a table of friends or a gift box."
+      "he": "צמד בקבוקי יין אדום לאירוח. לשולחן חברים או למארז מתנה.",
+      "en": "A pair of red wine bottles for sharing. For a gathering of friends or a gift box."
     },
     "label": {
       "he": "לחיי המפגש",
@@ -571,8 +571,8 @@ export const products = [
       "en": "Salad Picual Olive Oil"
     },
     "description": {
-      "he": "שמן זית פיקואל לדוגמה בסגנון ירוק ומודגש. רעיון לסלט עגבניות, ללחם ולירקות צלויים.",
-      "en": "An illustrative Picual olive oil in a bold, green style. An idea for tomato salad, bread and roasted vegetables."
+      "he": "שמן זית פיקואל בסגנון ירוק ומודגש. לסלט עגבניות, ללחם ולירקות צלויים.",
+      "en": "A Picual olive oil in a bold, green style. Pair with tomato salad, bread and roasted vegetables."
     },
     "label": {
       "he": "אופי ירוק",
@@ -606,8 +606,8 @@ export const products = [
       "en": "Peppery Coratina Olive Oil"
     },
     "description": {
-      "he": "שמן זית קורטינה לדוגמה בסגנון פלפלי. רעיון לקטניות, לתבשילי ירקות ולזילוף לפני ההגשה.",
-      "en": "An illustrative Coratina olive oil in a peppery style. An idea for pulses, vegetable dishes and a finishing drizzle."
+      "he": "שמן זית קורטינה בסגנון פלפלי. לקטניות, לתבשילי ירקות ולזילוף לפני ההגשה.",
+      "en": "A peppery-style Coratina olive oil. For pulses, vegetable dishes and a finishing drizzle."
     },
     "label": {
       "he": "טעם שנשאר",
@@ -641,8 +641,8 @@ export const products = [
       "en": "Slicing Matured Goat Cheese"
     },
     "description": {
-      "he": "גבינת עיזים בשלה לדוגמה לפרוסות דקות. רעיון לצלחת ערב עם פרי עונתי ולחם.",
-      "en": "An illustrative matured goat cheese for thin slices. An idea for an evening plate with seasonal fruit and bread."
+      "he": "גבינת עיזים בשלה לפרוסות דקות. לצלחת ערב עם פרי עונתי ולחם.",
+      "en": "A matured goat cheese for thin slices. Enjoy on an evening plate with seasonal fruit and bread."
     },
     "label": {
       "he": "מלאת אופי",
@@ -676,8 +676,8 @@ export const products = [
       "en": "Salad Bowl Feta-style Cheese"
     },
     "description": {
-      "he": "גבינה לבנה לדוגמה בסגנון פטה, עם מליחות עדינה. רעיון לסלט קצוץ, לירקות צלויים וללחם.",
-      "en": "An illustrative gently salty, feta-style white cheese. An idea for chopped salad, roasted vegetables and bread."
+      "he": "גבינה לבנה בסגנון פטה, עם מליחות עדינה. לסלט קצוץ, לירקות צלויים וללחם.",
+      "en": "A gently salty, feta-style white cheese. For chopped salad, roasted vegetables and bread."
     },
     "label": {
       "he": "לסלט ולשולחן",
@@ -711,8 +711,8 @@ export const products = [
       "en": "Evening Opener White Wine"
     },
     "description": {
-      "he": "יין לבן לדוגמה בסגנון רענן ופירותי. רעיון להגשה צוננת לצד גבינות וארוחת ערב קלילה.",
-      "en": "An illustrative white wine in a fresh, fruity style. An idea for chilled serving with cheeses and a lighter dinner."
+      "he": "יין לבן בסגנון רענן ופירותי. להגשה צוננת לצד גבינות וארוחת ערב קלילה.",
+      "en": "A white wine in a fresh, fruity style. Serve chilled with cheeses and a lighter dinner."
     },
     "label": {
       "he": "רעננות בכוס",
@@ -746,8 +746,8 @@ export const products = [
       "en": "Lunch Break Rosé"
     },
     "description": {
-      "he": "יין רוזה לדוגמה בסגנון יבש ועדין. רעיון לארוחת צהריים עם חברים או לפיקניק.",
-      "en": "An illustrative rosé in a gentle, dry style. An idea for lunch with friends or a picnic."
+      "he": "יין רוזה בסגנון יבש ועדין. לארוחת צהריים עם חברים או לפיקניק.",
+      "en": "A rosé in a gentle, dry style. For lunch with friends or a picnic."
     },
     "label": {
       "he": "פותחים בנחת",
@@ -781,8 +781,8 @@ export const products = [
       "en": "Apple Break Pack"
     },
     "description": {
-      "he": "מארז תפוחים עונתיים לדוגמה. רעיון לנשנוש פריך, לסלט או לתבנית בתנור.",
-      "en": "An illustrative pack of seasonal apples. An idea for a crisp snack, a salad or baking."
+      "he": "מארז תפוחים עונתיים. לנשנוש פריך, לסלט או לתבנית בתנור.",
+      "en": "A pack of seasonal apples. Enjoy as a crisp snack, in a salad or baked."
     },
     "label": {
       "he": "פריך ועונתי",
@@ -816,8 +816,8 @@ export const products = [
       "en": "Fruit Bowl Clementines"
     },
     "description": {
-      "he": "מארז קלמנטינות לדוגמה לקערת הפירות. רעיון לקופסת האוכל ולמשהו מתוק באמצע היום.",
-      "en": "An illustrative clementine pack for the fruit bowl. An idea for a lunchbox or a sweet pause in the day."
+      "he": "מארז קלמנטינות לקערת הפירות. לקופסת האוכל ולמשהו מתוק באמצע היום.",
+      "en": "A clementine pack for the fruit bowl. For a lunchbox or a sweet pause in the day."
     },
     "label": {
       "he": "מתיקות של חורף",
@@ -851,16 +851,16 @@ export const products = [
       "en": "A Moment Outside Picnic Basket"
     },
     "description": {
-      "he": "סלסלה לדוגמה עם מחמצת, גבינות, זיתים, דבש קטן וממרח. רעיון לארוחת צהריים לשניים בחוץ.",
-      "en": "An illustrative basket with sourdough, cheeses, olives, a small honey jar and a spread. An idea for lunch for two outside."
+      "he": "סלסלה עם מחמצת, גבינות, זיתים, דבש קטן וממרח. לארוחת צהריים לשניים בחוץ.",
+      "en": "A basket with sourdough, cheeses, olives, a small honey jar and a spread. For an outdoor lunch for two."
     },
     "label": {
       "he": "יוצאים לנחת",
       "en": "A LITTLE TIME OUTSIDE"
     },
     "details": {
-      "he": "תכולה לדוגמה · ל־2 אנשים · 5 פריטים · מכיל חלב וגלוטן",
-      "en": "Example contents · 2 people · 5 items · Contains milk and gluten"
+      "he": "ל־2 אנשים · 5 פריטים · מכיל חלב וגלוטן",
+      "en": "2 people · 5 items · Contains milk and gluten"
     },
     "image": {
       "src": "./assets/cheese-board.webp",
@@ -886,16 +886,16 @@ export const products = [
       "en": "Sandwich Pickled Cucumbers"
     },
     "description": {
-      "he": "צנצנת מלפפונים כבושים לדוגמה. רעיון לתוספת חמצמצה לצד כריך או ארוחה משותפת.",
-      "en": "An illustrative jar of pickled cucumbers. An idea for a tangy accompaniment to a sandwich or shared meal."
+      "he": "צנצנת מלפפונים כבושים. תוספת חמצמצה לצד כריך או ארוחה משותפת.",
+      "en": "A jar of pickled cucumbers. A tangy accompaniment to a sandwich or shared meal."
     },
     "label": {
-      "he": "מוצר לדוגמה",
-      "en": "SAMPLE PRODUCT"
+      "he": "נגיעה חמצמצה",
+      "en": "A TANGY TOUCH"
     },
     "details": {
-      "he": "תכולה לדוגמה · צנצנת 450 גרם",
-      "en": "Example contents · 450 g jar"
+      "he": "צנצנת 450 גרם",
+      "en": "450 g jar"
     },
     "image": {
       "src": "./assets/pickles-jars.webp",
@@ -921,16 +921,16 @@ export const products = [
       "en": "Colourful Pickled Vegetable Medley"
     },
     "description": {
-      "he": "צנצנת לדוגמה של גזר, כרובית ופלפל כבושים. רעיון לתוספת צבעונית לשולחן ולצלחת.",
-      "en": "An illustrative jar of pickled carrot, cauliflower and pepper. An idea for a colourful addition to the table."
+      "he": "צנצנת של גזר, כרובית ופלפל כבושים. תוספת צבעונית לשולחן ולצלחת.",
+      "en": "A jar of pickled carrot, cauliflower and pepper. A colourful addition to the table."
     },
     "label": {
-      "he": "מוצר לדוגמה",
-      "en": "SAMPLE PRODUCT"
+      "he": "צבע בצנצנת",
+      "en": "COLOUR IN A JAR"
     },
     "details": {
-      "he": "תכולה לדוגמה · צנצנת 500 גרם",
-      "en": "Example contents · 500 g jar"
+      "he": "צנצנת 500 גרם",
+      "en": "500 g jar"
     },
     "image": {
       "src": "./assets/pickles-jars.webp",
@@ -956,16 +956,16 @@ export const products = [
       "en": "Side Plate Pickled Cabbage"
     },
     "description": {
-      "he": "צנצנת כרוב כבוש לדוגמה. רעיון לתוספת קטנה לצד ארוחה או בתוך כריך.",
-      "en": "An illustrative jar of pickled cabbage. An idea for a small side with a meal or inside a sandwich."
+      "he": "צנצנת כרוב כבוש. תוספת קטנה לצד ארוחה או בתוך כריך.",
+      "en": "A jar of pickled cabbage. A small side to enjoy with a meal or inside a sandwich."
     },
     "label": {
-      "he": "מוצר לדוגמה",
-      "en": "SAMPLE PRODUCT"
+      "he": "טעם לצד המנה",
+      "en": "FLAVOUR ON THE SIDE"
     },
     "details": {
-      "he": "תכולה לדוגמה · צנצנת 400 גרם",
-      "en": "Example contents · 400 g jar"
+      "he": "צנצנת 400 גרם",
+      "en": "400 g jar"
     },
     "image": {
       "src": "./assets/pickles-jars.webp",
