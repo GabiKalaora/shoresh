@@ -27,7 +27,7 @@ http.createServer(async (request, response) => {
     if (relative.startsWith('..') || path.isAbsolute(relative) || relative.split(path.sep).some(part => part.startsWith('.'))) {
       response.writeHead(403); response.end('Forbidden'); return;
     }
-    const generated = /^(?:categories\/[a-z-]+|shop|cart)\/index[.]html$/.test(relative) || (preview && relative === 'contact-review/index.html');
+    const generated = /^(?:categories\/[a-z-]+|shop|cart|for-producers)\/index[.]html$/.test(relative) || (preview && relative === 'contact-review/index.html');
     if (!publicFiles.has(relative) && !relative.startsWith('assets' + path.sep) && !relative.startsWith('admin' + path.sep) && !generated) {
       response.writeHead(404); response.end('Not found'); return;
     }
