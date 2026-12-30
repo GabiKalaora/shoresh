@@ -4,6 +4,14 @@ import { dynamicEnglish, hebrew } from './translations.js';
 export const joiningProductTypes = [...categories.filter(category => category.featured).map(({ id, en, he }) => ({ id, en, he })),
   { id: 'other', en: 'Other', he: 'אחר' }];
 
+export const joiningBusinessTypes = [
+  { id: 'farmer', en: 'Farmer', he: 'חקלאי/ת' },
+  { id: 'grower', en: 'Grower', he: 'מגדל/ת' },
+  { id: 'boutiqueStore', en: 'Boutique store', he: 'חנות בוטיק' },
+  { id: 'foodProducer', en: 'Food producer', he: 'יצרן/ית מזון' },
+  { id: 'other', en: 'Other', he: 'אחר' },
+];
+
 export function phoneLink(value) {
   if (typeof value !== 'string' || /[\u0000-\u001f\u007f]/.test(value) || !/^\+[0-9 ()-]+$/.test(value)) return null;
   const number = value.replace(/[ ()-]/g, '');
@@ -46,7 +54,10 @@ export function normalizeContactMessage(input) {
         new Set(selected).size !== selected.length || selected.some(id => !joiningProductTypes.some(type => type.id === id))) fail('productTypes');
     const phone = text('phone', 32);
     if (phone && (!/^\+?[0-9 ()-]+$/.test(phone) || !/^\d{7,15}$/.test(phone.replace(/\D/g, '')))) fail('phone');
-    details = { location, productTypes: joiningProductTypes.filter(type => selected.includes(type.id)).map(type => type.id), phone };
+    const businessType = text('businessType', 20);
+    if (businessType && !joiningBusinessTypes.some(type => type.id === businessType)) fail('businessType');
+    details = { location, productTypes: joiningProductTypes.filter(type => selected.includes(type.id)).map(type => type.id), phone,
+      ...(businessType ? { businessType } : {}) };
   }
   return {
     audience: input.audience, name, email, business,
@@ -61,6 +72,7 @@ export function contactEmailText(contact, language) {
   return [
     `${copy.contactJoiningBusinessLabel}: ${contact.business}`,
     `${copy.contactLocationLabel}: ${contact.location}`,
+    ...(contact.businessType ? [`${copy.contactBusinessTypeLabel}: ${joiningBusinessTypes.find(type => type.id === contact.businessType)[language]}`] : []),
     `${copy.contactProductTypesLabel}: ${contact.productTypes.map(id => joiningProductTypes.find(type => type.id === id)[language]).join(', ')}`,
     `${copy.contactPersonLabel}: ${contact.name}`,
     `${copy.contactReplyEmail}: ${contact.email}`,

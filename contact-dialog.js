@@ -95,7 +95,7 @@ export function initContactDialog({ t }) {
     $('contact-message-count').textContent = t('contactMessageCount', { count: $('contact-message').value.length });
     form.hidden = state === 'draft' || state === 'demo' || state === 'sent';
     form.setAttribute('aria-busy', String(busy));
-    form.querySelectorAll('input,textarea').forEach(input => { input.disabled = busy || (!producer && Boolean(input.closest('[data-producer-field]'))); });
+    form.querySelectorAll('input,textarea,select').forEach(input => { input.disabled = busy || (!producer && Boolean(input.closest('[data-producer-field]'))); });
     form.querySelectorAll('[name="contact-delivery"]').forEach(input => { input.checked = input.value === delivery; });
     $('contact-result').hidden = state !== 'draft' && state !== 'demo' && state !== 'sent';
     $('contact-result-title').textContent = t(state === 'sent' ? producer ? 'contactJoiningAcceptedTitle' : 'contactAcceptedTitle' : state === 'demo' ? 'contactDemoResultTitle' : 'contactDraftResultTitle');
@@ -122,7 +122,7 @@ export function initContactDialog({ t }) {
     if (direct) delivery = 'direct';
     const nextAudience = trigger.dataset.contact === 'producer' ? 'producer' : 'customer';
     if (nextAudience !== audience) {
-      for (const id of ['contact-message', 'contact-business', 'contact-location', 'contact-phone']) $(id).value = '';
+      for (const id of ['contact-message', 'contact-business', 'contact-location', 'contact-phone', 'contact-business-type']) $(id).value = '';
       form.querySelectorAll('[name="productTypes"]').forEach(input => { input.checked = false; });
     }
     audience = nextAudience;
@@ -178,12 +178,12 @@ export function initContactDialog({ t }) {
     let message;
     try {
       message = normalizeContactMessage({ audience, name: $('contact-name').value, email: $('contact-email').value, business: $('contact-business').value,
-        location: $('contact-location').value, phone: $('contact-phone').value,
+        location: $('contact-location').value, phone: $('contact-phone').value, businessType: $('contact-business-type').value,
         productTypes: [...form.querySelectorAll('[name="productTypes"]:checked')].map(input => input.value), message: $('contact-message').value });
     } catch (error) {
       errorField = error.field || 'message';
       render();
-      const field = errorField === 'productTypes' ? $('contact-product-types-field') : $('contact-' + errorField);
+      const field = errorField === 'productTypes' ? $('contact-product-types-field') : errorField === 'businessType' ? $('contact-business-type') : $('contact-' + errorField);
       field.setAttribute('aria-invalid', 'true');
       field.focus();
       return;

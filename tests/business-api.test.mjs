@@ -24,7 +24,7 @@ const product = { id: 'forged', group: 'pantry', category: 'produce', title: { h
 
 async function database(t) {
   const db = localD1();
-  for (const name of ['0001_joining_workflow', '0002_business_drafts']) {
+  for (const name of ['0001_joining_workflow', '0002_business_drafts', '0003_add_business_type']) {
     db.sqlite.exec(await readFile(new URL('../migrations/' + name + '.sql', import.meta.url), 'utf8'));
   }
   await captureJoiningRequest(db, { business: 'Fictional farm', location: 'Example area', productTypes: ['produce'],

@@ -579,3 +579,50 @@ html[dir=rtl] .category-title { font-family: var(--sans); font-weight: 300; font
 .contact-review-checklist ol { padding-inline-start: 24px; }
 .contact-review-checklist li { margin-bottom: 14px; }
 .contact-review-checklist .text-link { min-height: 44px; margin-block: 18px; }
+
+/* Partner page (for producers & farmers) */
+.grow-partner-link { margin-top: 6px; }
+.partner-page .partner-hero { text-align: center; padding-block: 64px; }
+.partner-page .partner-hero .breadcrumbs { justify-content: center; margin-bottom: 18px; }
+.partner-page .partner-hero h1, html[dir=rtl] .partner-page .partner-hero h1 { font-size: clamp(42px,4.4vw,66px); line-height: 1.1; margin: 10px 0 18px; }
+.partner-page .partner-hero h1 em { color: var(--orange); font-style: italic; }
+.partner-lede { max-width: 760px; margin: 0 auto 26px; font-size: 17px; line-height: 1.8; color: var(--muted); }
+.partner-cta-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.partner-cta-row .joining-dropdown { display: inline-block; }
+.partner-points { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
+.partner-points li { position: relative; padding-inline-start: 22px; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.partner-points li::before { content: ""; position: absolute; inset-inline-start: 0; top: 9px; width: 8px; height: 8px; border-radius: 999px; background: var(--orange); }
+.partner-audiences { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 1100px; margin-inline: auto; }
+.partner-audience { background: var(--paper); border: 1px solid var(--line); border-radius: 24px; padding: 28px; }
+.partner-audience h2 { font-size: clamp(24px,2.6vw,32px); line-height: 1.2; margin: 6px 0 4px; }
+.partner-why { text-align: center; }
+.partner-why > h2, .partner-stages > h2, .partner-founding > h2, .partner-faq > h2, .partner-apply > h2,
+html[dir=rtl] .partner-why > h2, html[dir=rtl] .partner-stages > h2, html[dir=rtl] .partner-founding > h2, html[dir=rtl] .partner-faq > h2, html[dir=rtl] .partner-apply > h2 { font-size: clamp(30px,3.2vw,44px); line-height: 1.15; margin-bottom: 24px; }
+.partner-why-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; text-align: start; max-width: 1100px; margin-inline: auto; }
+.partner-why-grid article { border-top: 1px solid var(--line); padding-top: 14px; }
+.partner-why-grid article > span { font-size: 12px; color: var(--orange); }
+.partner-why-grid h3 { font-size: 19px; margin: 8px 0; }
+.partner-why-grid p { font-size: 14px; line-height: 1.65; margin: 0; color: var(--muted); }
+.partner-stage-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 1000px; margin-inline: auto; }
+.partner-stage { border-radius: 24px; padding: 26px; }
+.partner-stage-now { background: var(--sage); border: 1px solid var(--line); }
+.partner-stage-before { background: var(--paper); border: 1px dashed var(--line); }
+.partner-stage h3 { font-size: 21px; margin: 0 0 6px; }
+.partner-stage-now h3 { color: var(--green); }
+.partner-stage-before h3 { color: var(--muted); }
+.partner-stage-note { max-width: 1000px; margin: 18px auto 0; font-size: 13px; line-height: 1.75; color: var(--muted); text-align: center; }
+.partner-founding { text-align: center; background: var(--green); color: var(--paper); border-radius: 28px; margin-inline: 7%; padding: 48px 6%; }
+.partner-founding > h2 { color: var(--paper); }
+.partner-founding .partner-lede { color: rgba(255,253,248,0.82); }
+.partner-founding .partner-points { max-width: 620px; margin-inline: auto; text-align: start; }
+.partner-founding .partner-points li { color: rgba(255,253,248,0.9); }
+.partner-faq { max-width: 860px; margin-inline: auto; }
+.partner-apply { text-align: center; }
+.partner-apply .partner-cta-row, .partner-apply .joining-dropdown { justify-content: center; }
+@media (max-width: 820px) {
+  .partner-audiences, .partner-why-grid, .partner-stage-groups { grid-template-columns: 1fr; }
+  .partner-why-grid { max-width: 420px; }
+}
+/* Headings inherit the site fonts from the global h1/h2/h3 rules (var(--serif), and
+   'Noto Serif Hebrew' under html[dir=rtl]); no per-section font-family is declared, matching
+   the existing category/cart/grow sections. */

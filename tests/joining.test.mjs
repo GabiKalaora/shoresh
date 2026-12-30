@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { normalizeContactMessage, contactEmailText, joiningProductTypes } from '../contact-model.js';
+import { normalizeContactMessage, contactEmailText, joiningProductTypes, joiningBusinessTypes } from '../contact-model.js';
 import { dynamicEnglish, hebrew } from '../translations.js';
 
 const input = { audience: 'producer', business: ' Example Store ', location: ' Example Town ',
@@ -33,6 +33,33 @@ for (const [field, value] of [['business', ''], ['business', 'x'.repeat(121)], [
   });
 }
 
+test('Optional business type stays out of the payload and email when absent or empty, preserving the idempotency shape', () => {
+  const legacy = normalizeContactMessage(input);
+  assert.equal('businessType' in legacy, false);
+  for (const businessType of [undefined, '', '   ']) {
+    const result = normalizeContactMessage({ ...input, businessType });
+    assert.equal('businessType' in result, false);
+    // Byte-identical serialization keeps the contact.js idempotency hash and ON CONFLICT dedup unchanged.
+    assert.equal(JSON.stringify(result), JSON.stringify(legacy));
+    assert.equal(contactEmailText(result, 'he'), contactEmailText(legacy, 'he'));
+    assert.equal(contactEmailText(result, 'en'), contactEmailText(legacy, 'en'));
+  }
+});
+
+test('A populated business type is validated, normalized stably and surfaced in the email', () => {
+  assert.equal(joiningBusinessTypes.length, 5);
+  assert.ok(joiningBusinessTypes.some(type => type.id === 'other'));
+  for (const type of joiningBusinessTypes) {
+    const result = normalizeContactMessage({ ...input, businessType: type.id });
+    assert.equal(result.businessType, type.id);
+    // Stable across retries → same idempotency key.
+    assert.equal(JSON.stringify(result), JSON.stringify(normalizeContactMessage({ ...input, businessType: type.id })));
+    for (const language of ['he', 'en']) assert.ok(contactEmailText(result, language).includes(type[language]));
+  }
+  assert.throws(() => normalizeContactMessage({ ...input, businessType: 'not-a-type' }), error => error.field === 'businessType');
+  assert.throws(() => normalizeContactMessage({ ...input, businessType: 'x'.repeat(21) }), error => error.field === 'businessType');
+});
+
 test('Customer payload and email remain unchanged and omit producer-only details', () => {
   const customer = normalizeContactMessage({ ...input, audience: 'customer' });
   assert.deepEqual(customer, { audience: 'customer', name: 'Example Owner', email: 'owner@example.invalid', business: '',
@@ -60,10 +87,16 @@ test('Joining markup has required business/location, optional phone and checkbox
   const phone = html.match(/<input id="contact-phone"[^>]*>/)?.[0];
   assert.ok(phone);
   assert.doesNotMatch(phone, /\brequired\b/);
+  const businessType = html.match(/<select id="contact-business-type"[^>]*>/)?.[0];
+  assert.ok(businessType);
+  assert.doesNotMatch(businessType, /\brequired\b/);
+  assert.equal(businessType.includes('data-producer-field'), false); // the wrapping div carries data-producer-field
+  for (const type of joiningBusinessTypes) assert.match(html, new RegExp('<option value="' + type.id + '"'));
   assert.equal([...html.matchAll(/name="productTypes"/g)].length, joiningProductTypes.length);
   assert.ok(html.includes('data-i18n="contactJoiningNotice"'));
   for (const key of ['contactLocationLabel', 'contactProductTypesLabel', 'contactPersonLabel', 'contactBusinessDescriptionLabel',
-    'contactJoiningAcceptedTitle', 'contactJoiningAcceptedText', 'contactErrorLocation', 'contactErrorProductTypes', 'contactErrorPhone']) {
+    'contactJoiningAcceptedTitle', 'contactJoiningAcceptedText', 'contactErrorLocation', 'contactErrorProductTypes', 'contactErrorPhone',
+    'contactBusinessTypeLabel', 'contactErrorBusinessType']) {
     assert.equal(typeof dynamicEnglish[key], 'string', key);
     assert.equal(typeof hebrew[key], 'string', key);
   }

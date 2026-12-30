@@ -1,6 +1,6 @@
 import { joiningWorkflowStages, joiningTransitions } from '../joining-workflow-model.js';
 import { products } from '../catalog-data.js';
-import { joiningProductTypes, emailLink } from '../contact-model.js';
+import { joiningProductTypes, joiningBusinessTypes, emailLink } from '../contact-model.js';
 import { initBusinesses } from './businesses.js';
 
 const $ = id => document.getElementById(id);
@@ -283,6 +283,7 @@ function renderDetail(reset = true) {
   const phoneURL = /^\+?\d{7,15}$/.test(phone) ? 'tel:' + encodeURIComponent(phone) : null;
   const fields = [
     ['contact', record.name], ['email', record.email, emailLink(record.email)], ['phone', record.phone, phoneURL],
+    ...(record.businessType ? [['businessType', joiningBusinessTypes.find(type => type.id === record.businessType)?.[language] || record.businessType]] : []),
     ['types', record.productTypes.map(id => joiningProductTypes.find(type => type.id === id)?.[language] || id).join(', ')],
     ['language', record.language === 'he' ? 'עברית' : record.language === 'en' ? 'English' : t('unspecified')],
     ['delivery', t(['pending', 'accepted', 'failed', 'unknown'].includes(record.delivery) ? record.delivery : 'unknown')],

@@ -9,7 +9,7 @@ const files = ['index.html', 'styles.css', 'theme.css', 'font.css', 'app.js', 'c
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
 for (const file of files) await copyFile(file, 'dist/' + file);
-for (const folder of ['categories','shop','cart']) await cp('generated/'+folder,'dist/'+folder,{recursive:true});
+for (const folder of ['categories','shop','cart','for-producers']) await cp('generated/'+folder,'dist/'+folder,{recursive:true});
 if (preview) await cp('generated/contact-review', 'dist/contact-review', { recursive: true });
 await cp('assets', 'dist/assets', { recursive: true, filter: file => !file.endsWith('.jpg') });
 if (!preview && !storeConfig.presentationMode) await cp('admin', 'dist/admin', { recursive: true });

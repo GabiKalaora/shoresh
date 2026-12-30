@@ -8,6 +8,9 @@ try {
   for (const [table, file] of [['joining_requests', '0001_joining_workflow.sql'], ['businesses', '0002_business_drafts.sql']]) {
     if (!db.sqlite.prepare('SELECT name FROM sqlite_master WHERE name = ?').get(table)) db.sqlite.exec(await readFile('migrations/' + file, 'utf8'));
   }
+  if (!db.sqlite.prepare('PRAGMA table_info(joining_requests)').all().some(column => column.name === 'business_type')) {
+    db.sqlite.exec(await readFile('migrations/0003_add_business_type.sql', 'utf8'));
+  }
   const id = 'b'.repeat(64);
   await captureJoiningRequest(db, { audience: 'producer', business: 'משק פיקטיבי לסקירה', location: 'אזור לדוגמה',
     productTypes: ['honey', 'produce'], name: 'איש קשר פיקטיבי', email: 'review@example.invalid', phone: '',

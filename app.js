@@ -184,7 +184,7 @@ function renderLanguage() {
   if($('delivery-area-chips'))$('delivery-area-chips').replaceChildren(...storeConfig.deliveryAreas.map(area=>{const span=document.createElement('span');span.textContent=area[language];return span;}));
   if($('delivery-city')){const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent=t('cityPlaceholder');$('delivery-city').replaceChildren(placeholder,...storeConfig.deliveryCities.map(city=>{const option=document.createElement('option');option.value=city.id;option.textContent=city[language];return option;}));}
   document.querySelectorAll('.payment-buttons button').forEach(el=>{el.setAttribute('aria-label',t('paymentNotConnected',{provider:el.textContent}));});
-  const title=document.body.dataset.page==='contact-review'?t('contactReviewTitle'):document.body.dataset.page==='cart'?t('cartTitle'):document.body.dataset.page==='category'?(pageCategory==='all'?t('categoryAllTitle'):categories.find(item=>item.id===pageCategory)?.[language]):t('siteTitle');
+  const title=document.body.dataset.page==='contact-review'?t('contactReviewTitle'):document.body.dataset.page==='partner'?t('partnerPageTitle'):document.body.dataset.page==='cart'?t('cartTitle'):document.body.dataset.page==='category'?(pageCategory==='all'?t('categoryAllTitle'):categories.find(item=>item.id===pageCategory)?.[language]):t('siteTitle');
   document.title=title+' — '+storeConfig.brandHebrew+' / SHORESH';
   renderCatalogControls();renderCart();renderModal();renderHomeSchedule();renderPolicy();contactDialog?.render();
 }

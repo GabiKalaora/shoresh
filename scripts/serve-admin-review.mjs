@@ -19,6 +19,10 @@ if (!db.sqlite.prepare("SELECT name FROM sqlite_master WHERE name = 'joining_req
 if (!db.sqlite.prepare("SELECT name FROM sqlite_master WHERE name = 'businesses'").get()) {
   db.sqlite.exec(await readFile('migrations/0002_business_drafts.sql', 'utf8'));
 }
+// Upgrade path: add business_type to an existing joining_requests table (column guard, not table guard).
+if (!db.sqlite.prepare("PRAGMA table_info(joining_requests)").all().some(column => column.name === 'business_type')) {
+  db.sqlite.exec(await readFile('migrations/0003_add_business_type.sql', 'utf8'));
+}
 const routes = { '/api/admin/requests': onRequest, '/api/admin/businesses': businesses, '/api/admin/publish': publish };
 const types = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css',
   '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ttf': 'font/ttf' };

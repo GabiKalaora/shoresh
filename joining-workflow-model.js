@@ -20,6 +20,7 @@ export function joiningTransitions(status) {
 export function workflowRecord(row) {
   return {
     id: row.id, reference: row.id.slice(-20).toUpperCase(), business: row.business, location: row.location,
+    businessType: row.business_type || '',
     productTypes: JSON.parse(row.product_types), name: row.name, email: row.email, phone: row.phone,
     message: row.message, language: row.language, status: row.status, version: row.version,
     createdAt: row.created_at, updatedAt: row.updated_at, delivery: row.delivery,
