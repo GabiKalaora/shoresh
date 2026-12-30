@@ -21,6 +21,7 @@ let instance = 0;
 async function database(t) {
   const db = localD1();
   db.sqlite.exec(await readFile(new URL('../migrations/0001_joining_workflow.sql', import.meta.url), 'utf8'));
+  db.sqlite.exec(await readFile(new URL('../migrations/0003_add_business_type.sql', import.meta.url), 'utf8'));
   t.after(() => db.sqlite.close());
   return db;
 }

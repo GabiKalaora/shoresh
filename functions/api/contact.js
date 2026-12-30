@@ -78,7 +78,8 @@ async function readContact(request) {
   if (!input || typeof input !== 'object' || Array.isArray(input) ||
       !['he', 'en'].includes(input.language) || typeof input.website !== 'string' ||
       typeof input.turnstileToken !== 'string' || !/^[^\s\u0000-\u001f\u007f]{1,2048}$/.test(input.turnstileToken) ||
-      (input.business !== undefined && (typeof input.business !== 'string' || input.business.length > 120 || /[\u0000-\u001f\u007f]/.test(input.business)))) {
+      (input.business !== undefined && (typeof input.business !== 'string' || input.business.length > 120 || /[\u0000-\u001f\u007f]/.test(input.business))) ||
+      (input.businessType !== undefined && (typeof input.businessType !== 'string' || input.businessType.length > 20 || /[\u0000-\u001f\u007f]/.test(input.businessType)))) {
     throw new Error('invalid_contact');
   }
   return { contact: normalizeContactMessage(input), language: input.language, website: input.website, token: input.turnstileToken };
